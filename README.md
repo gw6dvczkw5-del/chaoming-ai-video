@@ -13,9 +13,9 @@
 
 **1.1.0 全部软件功能免费，无需购买、发码、激活或续费。** 使用本地剪辑、字幕和导出不需要云端密钥。使用云端写稿、识别、配音或视频生成时，由使用者配置自己的服务并承担相应费用。
 
-- **Windows 64 位安装包**　从 [Releases](https://github.com/gw6dvczkw5-del/chaoming-ai-video-basic/releases) 下载开源版 EXE，核对发布页 SHA-256 后双击，选择「一键安装」。本版未附 Windows 发行者签名。安装程序面向当前用户，默认创建工作台快捷方式，并在开始菜单提供客户管理入口。
+- **Windows 64 位安装包**　打开[最新版下载页](https://github.com/gw6dvczkw5-del/chaoming-ai-video/releases/latest)，在页面下方的「Assets」中点击文件名以 .exe 结尾的安装包。下载后核对发布页上的 SHA-256，双击运行并选择「一键安装」。本版未附 Windows 发行者签名。安装程序面向当前用户，默认创建工作台快捷方式，并在开始菜单提供客户管理入口。
 - **已有 Python**　按下面的命令运行源码。完整功能和 Windows 安装器源码均在本仓库。
-- **只想拼接、加字幕和配乐**　原版单机剪辑器保留在 [basic](basic/README.md)，仍可直接使用。
+- **只想拼接、加字幕和配乐**　也可以使用[轻量单机剪辑器](basic/README.md)。
 
 首次打开完整工作台时，如未检测到 FFmpeg 和 ffprobe，请按页面提示下载并校验组件，或将带 libx264 和 libass 的 [FFmpeg](https://ffmpeg.org/download.html) 及 ffprobe 加入 PATH 后重新启动。自动下载约 114 MB，使用 GitHub 上的 GyanD Windows 构建。组件准备好后即可进入首页。
 
