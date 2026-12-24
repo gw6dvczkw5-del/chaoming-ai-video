@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="zh-CN" class="wb-ui"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>客户管理 · 朝明AI</title><link rel="stylesheet" href="/customer-ui/customer.css?v=20261218-ops1"><link rel="stylesheet" href="/customer-ui/customer-models.css?v=20261212-1"></head>
+<body class="admin-center"><header id="adminPageTop" tabindex="-1"><strong>朝明AI · 客户管理</strong><nav aria-label="管理导航"><a href="#apiCenter">多模型配置</a><a id="operationsLink" href="#customerOperations" hidden>运行状态</a><a href="#customerAccounts">客户账号</a><a href="#apiPricing">积分价格</a><a class="button" href="/">返回工作台</a></nav></header><main>
+<p id="status" role="status" aria-live="polite"></p>
+<section id="apiCenter" aria-labelledby="apiCenterTitle" hidden>
+<div class="admin-intro"><div><p class="model-eyebrow">客户 API 配置中心</p><h1 id="apiCenterTitle" tabindex="-1">多模型配置</h1></div><a href="#apiPricing">客户积分定价 →</a></div>
+<p id="liveRoute" class="admin-route" role="status">正在读取已保存的设置…</p>
+<details class="admin-local admin-budgets" id="supplierBudgets" hidden>
+<summary>查看已填的供应商预算</summary>
+<p>以下是已保存的云端预算。积分价格在下方单独设置。</p>
+<dl id="supplierBudgetList"></dl>
+</details>
+<div class="admin-config"><nav class="admin-service-menu" aria-label="选择要配置的 API 功能">
+<button type="button" id="tab_copy" aria-controls="panel_copy" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5h8M5 10h5M5 15h3M14 17l-4 1 1-4 8-8 3 3zM17 8l3 3"/></svg><strong>文案模型</strong><small id="state_copy">读取中</small></button>
+<button type="button" id="tab_writer" aria-controls="panel_writer" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h18v14H3zM3 16l5-5 4 4 3-3 6 6M16 8.5a1.5 1.5 0 1 1-3 0 1.5 1.5 0 1 1 3 0"/></svg><strong>视觉模型</strong><small id="state_writer">读取中</small></button>
+<button type="button" id="tab_h3" aria-controls="panel_h3" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h12v12H3zM15 10l6-4v12l-6-4"/></svg><strong>照片口播视频</strong><small id="state_h3">读取中</small></button>
+<button type="button" id="tab_promo" aria-controls="panel_promo" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10v4M7 6v12M12 3v18M17 7v10M21 10v4"/></svg><strong>宣传片默认配音</strong><small id="state_promo">读取中</small></button>
+<button type="button" id="tab_tts" aria-controls="panel_tts" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5a3 3 0 0 1 6 0v6a3 3 0 0 1-6 0zM5 10v1a7 7 0 0 0 14 0v-1M12 18v4M9 22h6"/></svg><strong>云端旁白</strong><small id="state_tts">读取中</small></button>
+<button type="button" id="tab_clone" aria-controls="panel_clone" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 8a4 4 0 1 1-8 0 4 4 0 1 1 8 0M2 20v-1a7 5 0 0 1 13-2M18 8v8M22 10v4"/></svg><strong>本人声音克隆</strong><small id="state_clone">读取中</small></button>
+<button type="button" id="tab_review" aria-controls="panel_review" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l9 4v5q0 7-9 11-9-4-9-11V6zM8 12l3 3 5-6"/></svg><strong>原片质检</strong><small id="state_review">读取中</small></button>
+</nav><div class="admin-config-content">
+<section class="admin-api-panel" id="panel_copy" aria-labelledby="title_copy" hidden>
+<h2 id="title_copy">文案模型</h2><p class="admin-panel-desc">用于制作端的「AI 写一版文案」和宣传片模板改写。手写台词保持原样。</p>
+<form id="copyForm">
+<label>写作服务<select id="copyMode"><option value="legacy">沿用原设置</option><option value="local_codex">本机 Codex</option><option value="dashscope">阿里云百炼</option><option value="deepseek">DeepSeek</option></select></label>
+<label id="copyLocalField" hidden>本机模型<select id="copyLocalModel"></select></label>
+<div id="copyCloud" hidden><label>文案模型 ID<input id="copyModel" type="text" maxlength="80" spellcheck="false" autocomplete="off" placeholder="填写该账户可用的模型 ID"></label>
+<label id="copyBaseField">百炼兼容接口地址<input id="copyBase" type="url" maxlength="300" autocomplete="off"></label>
+<label>文案 API Key<input id="copyKey" type="password" maxlength="1000" autocomplete="new-password" spellcheck="false" placeholder="首次使用请填写，已保存可留空"></label><p class="muted" id="copyKeyState"></p></div>
+<p id="copyHint" class="route-note"></p>
+<label>文案风格 <small>选填，按写作服务分别保存</small><textarea id="copyGuide" rows="3" maxlength="300" placeholder="例如，像店主和熟客聊天，开头先说顾客最关心的事。"></textarea></label>
+<div class="admin-save"><button class="primary" type="submit">保存文案配置</button><button type="button" id="clearCopyKey" class="admin-clear" hidden>移除该平台密钥</button></div></form>
+<p class="admin-feedback" id="result_copy" role="status" aria-live="polite"></p></section>
+<section class="admin-api-panel" id="panel_promo" aria-labelledby="title_promo" hidden>
+<h2 id="title_promo">宣传片默认配音</h2><p class="admin-panel-desc">只影响制作端新建的门店宣传片。已有作品、手动选定的音色和口播参考音都保留。</p>
+<form id="promoForm">
+<label>新作品使用的声音<select id="promoVoice"><option value="minimax">MiniMax Speech 2.8 HD · 温润男声</option><option value="cosyvoice">百炼 CosyVoice v3 Flash · 阳光男声</option></select></label>
+<p id="promoReady" class="route-note"></p><button type="button" id="editPromoVoice">管理该平台密钥和预算 →</button>
+<div class="admin-save"><button class="primary" type="submit">保存默认配音</button></div></form>
+<p class="admin-feedback" id="result_promo" role="status" aria-live="polite"></p></section>
+<section class="admin-api-panel" id="panel_review" aria-labelledby="title_review" hidden>
+<h2 id="title_review">原片质检</h2><p class="admin-panel-desc">在口播工作台检查原片时生效。由本机抽帧检查，不上传视频，也不会重做镜头。</p>
+<form id="reviewForm">
+<label>本机抽查精度<select id="reviewMode"><option value="standard">标准 · 每秒 5 帧</option><option value="detailed">精细 · 每秒 10 帧</option></select></label>
+<p class="route-note">日常检查选标准。需要排查嘴部闪动、画面突变时选精细，耗时会增加。抽查结果仅供复核。</p>
+<div class="admin-save"><button class="primary" type="submit">保存质检设置</button></div></form>
+<p class="admin-feedback" id="result_review" role="status" aria-live="polite"></p></section>
+
+<section class="admin-api-panel" id="panel_writer" aria-labelledby="title_writer" hidden><h2 id="title_writer">视觉模型</h2><p class="admin-panel-desc">用于照片口播识图、智能排镜和客户实拍推荐台词。参考视频拆解仍走本机。</p><form id="writerForm"><label>识图服务<select id="writerMode"><option value="local_codex">本机 Codex 账号</option><option value="dashscope">独立阿里云百炼 API</option></select></label>
+<label id="visionLocalField">本机图文模型<select id="visionLocalModel"></select></label>
+<label class="admin-enable"><input type="checkbox" id="promoVisionFollow">制作端「根据视频推荐台词」也用此设置</label>
+<p id="writerRouteHint" class="route-note"></p><div id="writerCloudFields"><p class="admin-console"><a target="_blank" rel="noopener noreferrer" href="https://bailian.console.aliyun.com/">打开百炼控制台 ↗</a></p><label>百炼 Base URL<input id="writerBaseUrl" type="url" maxlength="300" placeholder="https://dashscope.aliyuncs.com/compatible-mode/v1"></label><p class="muted">从百炼控制台复制与密钥同地域的兼容接口地址。更换地址时，请填写对应的新密钥。</p><label>视觉模型<input id="writerModel" type="text" maxlength="80"></label><label>百炼 API Key<input id="writerKey" type="password" autocomplete="new-password" maxlength="1000" spellcheck="false" placeholder="留空保留现有密钥"></label><p class="muted admin-key-state" id="writerKeyState"></p><label>每次推荐预算（元）<input id="writerBudget" type="number" inputmode="decimal" min="0" max="100000" step=".01" placeholder="填写预算金额"></label></div><div class="admin-save"><button class="primary" type="submit">保存视觉配置</button><button type="button" id="clearWriterKey" class="admin-clear">移除已存密钥</button></div></form><p class="admin-feedback" id="result_writer" role="status" aria-live="polite"></p></section>
+<section class="admin-api-panel" id="panel_h3" aria-labelledby="title_h3" hidden><h2 id="title_h3">照片口播视频</h2><p class="admin-panel-desc">制作端和客户共用 MiniMax-H3。两个平台分别保存密钥和预算。重做旧片的单个镜头时，请切回原平台。</p><p id="h3Limits" class="route-note"></p><form id="serviceForm"><label>H3 服务商<select id="provider"><option value="metaso">秘塔 metaso.cn</option><option value="minimax">MiniMax 官方</option></select></label><div class="admin-endpoint"><span>请求地址</span><code id="h3Endpoint"></code></div><p class="admin-console"><a target="_blank" rel="noopener noreferrer" id="h3Console" href="https://metaso.cn/minimax-h3">前往服务商平台 ↗</a></p><p class="muted">模型为 MiniMax-H3。密钥须与所选平台一致。</p><label>H3 API Key<input id="apiKey" type="password" autocomplete="new-password" maxlength="1000" spellcheck="false" placeholder="留空保留现有密钥"></label><p class="muted admin-key-state" id="keyState"></p><div class="row"><label>768P 预算（元 / 秒）<input id="rate768" type="number" inputmode="decimal" min="0" max="100000" step=".01" placeholder="填写预算金额"></label><label>2K 预算（元 / 秒）<input id="rate2k" type="number" inputmode="decimal" min="0" max="100000" step=".01" placeholder="填写预算金额"></label></div><div class="row" id="h3MetasoRates"><label>1080P 单镜 4～15 秒预算（元 / 秒）<input id="rate1080" type="number" inputmode="decimal" min="0" max="100000" step=".01" placeholder="参考 0.14"></label><label>1080P 单镜 16～30 秒预算（元 / 秒）<input id="rate1080Long" type="number" inputmode="decimal" min="0" max="100000" step=".01" placeholder="参考 0.28"></label></div><p class="muted"><span id="h3BudgetHint">某个画质的预算留空时，客户无法提交该画质。</span></p><div class="admin-save"><button class="primary" type="submit">保存照片人物口播配置</button><button type="button" id="clearKey" class="admin-clear">移除已存密钥</button></div></form><p class="admin-feedback" id="result_h3" role="status" aria-live="polite"></p></section>
+<section class="admin-api-panel" id="panel_tts" aria-labelledby="title_tts" hidden>
+<h2 id="title_tts">云端旁白</h2><p class="admin-panel-desc">管理两家的密钥、计价和客户配音平台。切换后会同时切换客户声音克隆服务。制作端的默认声音在「宣传片默认配音」单独选择。</p>
+<form id="ttsForm">
+<label>配音平台<select id="ttsProvider"><option value="minimax">MiniMax 中国</option><option value="cosyvoice">阿里云百炼 · 北京 · CosyVoice v3 Flash</option></select></label>
+<p class="muted" id="ttsProviderState"></p>
+<label class="admin-enable"><input type="checkbox" id="ttsEnabled">允许客户使用云端旁白</label>
+<div class="admin-endpoint"><span>请求地址</span><code id="ttsEndpoint">https://api.minimax.cn/v1/t2a_v2</code></div>
+<p class="admin-console"><a id="ttsConsole" target="_blank" rel="noopener noreferrer" href="https://platform.minimax.cn/console/keys">打开 MiniMax 密钥管理 ↗</a></p>
+<label><span id="ttsKeyLabel">MiniMax 语音 API Key</span><input id="ttsKey" type="password" autocomplete="new-password" maxlength="1000" spellcheck="false" placeholder="留空保留该平台已有密钥"></label>
+<p class="muted admin-key-state" id="ttsKeyState"></p>
+<label id="cosyWorkspaceField" hidden>北京业务空间 ID（可选）<input id="cosyWorkspace" maxlength="100" autocomplete="off" spellcheck="false" placeholder="默认空间可留空"></label>
+<label>语音模型<input id="ttsModel" maxlength="80" list="speechModels"><datalist id="speechModels"><option value="speech-2.8-hd"></option><option value="speech-2.8-turbo"></option></datalist></label>
+<label id="ttsCountingField">字符计数方式<select id="ttsCountMode"><option value="legacy">每个字符计 1 个（原有预算）</option><option value="minimax_billing">MiniMax 计费字符 · 汉字计 2 个，其他字符计 1 个</option><option value="cosy_billing" hidden>百炼计费字符 · 汉字计 2 个，其他字符计 1 个</option></select></label>
+<label>配音预算（元 / 千个计费字符）<input id="ttsRate" type="number" inputmode="decimal" min="0" max="100000" step=".01" placeholder="填写预算金额"></label>
+<p id="cosyPriceHint" class="muted" hidden>北京公开价为每万计费字符 1 元，折合每千 0.10 元。100 个纯汉字合成一次约 0.02 元。</p>
+<label>给客户选择的预设音色<textarea id="ttsVoices" rows="3" placeholder="音色ID | 给客户看的名称"></textarea></label>
+<p class="muted">每行填写一个预设音色。客户已创建的本人音色会出现在自己的声音库。</p>
+<div id="cosyCloneFields" hidden><label class="admin-enable"><input type="checkbox" id="cosyAllowClone">允许客户用自己的录音创建音色</label><p class="muted">百炼免费创建音色。首次试听和后续读新稿按文字计费，客户提交前可查看费用。</p></div>
+<div class="admin-save"><button class="primary" type="submit">保存云端旁白配置</button><button id="checkCosyConnection" type="button" class="admin-check" hidden disabled>检查百炼连接</button><button type="button" id="clearTtsKey" class="admin-clear">移除已存密钥</button></div></form>
+<p class="admin-feedback" id="result_tts" role="status" aria-live="polite"></p>
+<p class="admin-console"><a href="/customer" target="_blank" rel="noopener noreferrer">打开客户空间试音 ↗</a></p>
+<p class="muted">在客户空间新建「云端配旁白」作品，选择声音、填入台词，再查看费用和生成试听。</p></section>
+<section class="admin-api-panel" id="panel_clone" aria-labelledby="title_clone" hidden><h2 id="title_clone">本人声音克隆</h2><p class="admin-panel-desc">为客户保存的参考录音创建音色，供后续新台词使用。</p><form id="cloneForm"><label class="admin-enable"><input type="checkbox" id="cloneEnabled">允许客户创建本人音色</label><div class="admin-endpoint"><span>请求地址</span><code id="cloneEndpoint">https://api.minimax.cn/v1/voice_clone</code></div><p class="muted" id="cloneProviderInfo">共用「云端旁白」中已保存的配音平台、密钥与模型。</p><button type="button" id="jumpToTts" class="admin-link">打开云端旁白配置 →</button><label>首次创建音色预算（元 / 次）<input id="cloneBudget" type="number" inputmode="decimal" min="0" max="100000" step=".01" placeholder="填写预算金额"></label><p class="muted">填写首次激活的固定预算，试听的字符费用由配音单价另算。</p><div class="admin-save"><button class="primary" type="submit">保存本人声音克隆配置</button></div></form><p class="admin-feedback" id="result_clone" role="status" aria-live="polite"></p></section>
+</div></div>
+<details class="admin-local"><summary>还有哪些功能需要接口？</summary><p><strong>本机处理</strong>　客户录音、四种本机音色、素材库、字幕识别、FFmpeg 混剪和字幕包装，使用本机组件即可。</p><p><strong>制作方工具</strong>　画面与口播双来源标题推荐、CutVideo 的 15 种参考声音、旧工作室的封面生图和字幕翻译，以及导入换背景图片，目前从制作工作台使用。</p></details>
+<p class="muted admin-storage">密钥由后台加密保存。状态按已保存的配置判断，实际生成受供应商余额、模型权限和客户额度影响。</p>
+</section>
+<section id="customerOperations" class="card" aria-labelledby="operationsTitle" hidden>
+  <div class="ops-heading">
+    <h2 id="operationsTitle"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 12h5l3-8 4 16 3-8h5"/></svg>客户运行状态</h2>
+    <small id="opsUpdated"></small>
+    <button type="button" id="refreshOperations"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 10a8 8 0 1 0-2 8M20 4v6h-6"/></svg>刷新状态</button>
+  </div>
+  <p id="opsNotice" role="status" aria-live="polite">正在读取运行状态…</p>
+  <div id="opsDetails" hidden>
+    <dl class="ops-metrics" aria-label="客户任务队列">
+      <div><dt>正在制作</dt><dd id="opsRunning"></dd><dd id="opsAccounts"></dd></div>
+      <div><dt>排队中</dt><dd id="opsQueued"></dd><dd id="opsWait"></dd></div>
+      <div><dt>重任务</dt><dd id="opsHeavy"></dd><dd>本机合成、字幕等</dd></div>
+      <div><dt>待核对</dt><dd id="opsReview"></dd><dd>保留预占，不自动重发</dd></div>
+    </dl>
+    <div class="ops-columns">
+      <div>
+        <h3><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m12 3 8 3v6q0 6-8 9-8-3-8-9V6zM9 12l2 2 4-4"/></svg>客户备份<span id="opsVault"></span></h3>
+        <p id="opsCreated"></p><p id="opsVerified"></p><p id="opsVersion"></p>
+        <p id="backupState"></p>
+        <p id="opsError" role="status" aria-live="polite"></p>
+        <div class="actions">
+          <button id="backupNow" type="button" class="primary" disabled>立即备份</button>
+          <button id="verifyBackup" type="button" disabled>校验备份</button>
+        </div>
+      </div>
+      <div>
+        <h3><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M7 18a5 5 0 0 1 0-10 6 6 0 0 1 11 2 4 4 0 0 1-1 8z"/></svg>对象存储<span id="opsCloud"></span></h3>
+        <p id="opsStorage"></p><p id="opsSync"></p>
+      </div>
+      <div>
+        <h3><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3q-8 9 0 18 8-9 0-18"/></svg>公网入口<span id="opsGateway"></span></h3>
+        <p id="opsDeployment"></p>
+        <p>签发邀请码不会开放公网。管理后台仅限本机使用。</p>
+        <a href="#customerAccounts">管理客户邀请码 →</a>
+      </div>
+    </div>
+  </div>
+</section>
+<div class="layout" id="customerAccounts"><div><div class="section-head"><h2>客户账号管理</h2><a href="/customer">打开客户入口 →</a></div><p class="muted">本机客户通过手机号申请，审核后登录。公网客户需单独签发一次性邀请码。</p><section class="card review-card"><div class="section-head"><h2>待审核申请 <span id="reviewCount" class="tag">未加载</span></h2><button id="refresh">刷新</button></div><p class="muted">手机号用于账号登录，当前未接短信验证。核对客户身份后点“通过审核”；未通过的账号不能进入创作或提交任务。</p><p id="reviewLoadStatus" class="muted" role="status" aria-live="polite">正在载入待审核申请…</p><div id="reviewAccounts"></div></section><section class="card"><div class="section-head"><h2>客户账号与额度</h2><label class="filter-label">查看<select id="accountFilter"><option value="approved">已通过</option><option value="rejected">已拒绝</option><option value="deleted">已删除 · 可恢复</option></select></label></div><p class="muted">客户素材与作品独立保存。删除账号会立即停用登录，已保存作品保留，恢复后需要重新审核。</p><div id="accounts"></div><details class="admin-create"><summary>帮客户提交申请</summary><form id="accountForm"><label>设置登录密码<input id="accountPassword" type="password" minlength="12" maxlength="100" autocomplete="new-password" required placeholder="至少 12 位"></label><label>客户手机号<input id="accountPhone" type="tel" inputmode="tel" maxlength="20" required placeholder="请输入客户手机号"></label><label>客户 / 商家名称（可选）<input id="name" maxlength="80" placeholder="例如：阳光小店"></label><div class="row"><label>建议预算额度（元）<input id="budget" type="number" min="0" max="100000" step=".01" value="0" required></label><label>建议任务次数上限<input id="limit" type="number" min="1" max="10000" value="20" required></label></div><button class="primary">提交申请，待审核</button></form></details><div id="newCode" class="estimate" hidden><strong>旧账号登录码</strong><pre id="loginCode"></pre><p>只在重置时显示；请单独交付客户。</p></div></section>
+<section class="card"><h2>待核对的云端任务</h2><p class="muted">提交超时不代表供应商没有接单。先去对应供应商核对订单，再决定保留或释放预算；系统不会自动再生成。</p><div id="pending"></div></section></div><aside><section class="card" id="apiPricing">
+<h2>客户积分价格</h2>
+<p class="admin-price-exchange"><strong>1 元 = 1 积分</strong><span>仅适用于已启用积分钱包的客户。</span></p>
+<form id="pricingForm">
+<label>任务定价方式<select id="pricingMode"><option value="supplier_fen">按供应商预算换算积分</option><option value="manual">逐项手动设置积分</option></select></label>
+<div id="priceAutoSummary" hidden><h3>云服务预算与积分换算</h3><p class="muted">按整笔任务预算折算积分，有小数时向上取整。例如 1.50 元折合 2 积分。</p><dl id="priceCloudList"></dl><p class="muted" id="priceRouteInfo"></p></div>
+<h3 id="pricingGroupTitle">手动积分单价</h3>
+<p class="muted">每项填整数积分。留空暂停该项，填 0 表示免费。</p>
+<div class="pricing-grid">
+<label>本机旁白 / 次<input id="price_narration" type="number" min="0" step="1"></label>
+<label>实拍宣传片 / 次<input id="price_promo" type="number" min="0" step="1"></label>
+<label><span id="priceScriptLabel">推荐台词</span><input id="price_script" type="number" min="0" step="1"></label>
+<label>字幕识别 / 次<input id="price_captions" type="number" min="0" step="1"></label>
+<label>添加字幕 / 次<input id="price_caption_render" type="number" min="0" step="1"></label>
+</div>
+<fieldset id="manualCloudRates" class="pricing-grid" aria-label="云服务手动积分单价">
+<label>云端旁白 / 次<input id="price_cloud_narration" type="number" min="0" step="1"></label>
+<label>创建本人音色 / 次<input id="price_voice_clone" type="number" min="0" step="1"></label>
+<label>H3 768P / 秒<input id="price_h3_768_per_second" type="number" min="0" step="1"></label>
+<label>H3 1080P · 4～15 秒 / 秒<input id="price_h3_1080_per_second" type="number" min="0" step="1"></label><label>H3 1080P · 16～30 秒 / 秒<input id="price_h3_1080_long_per_second" type="number" min="0" step="1"></label><label>H3 2K / 秒<input id="price_h3_2k_per_second" type="number" min="0" step="1"></label>
+</fieldset>
+<p id="pricingState" class="muted"></p><button class="primary">保存积分价格</button>
+</form></section></aside></div>
+<dialog id="publicInviteDialog" aria-labelledby="inviteTitle" aria-describedby="inviteWarning">
+  <h2 id="inviteTitle">一次性公网邀请码</h2>
+  <p id="inviteAccount"></p>
+  <pre id="inviteCode" tabindex="0"></pre>
+  <p id="inviteExpiry"></p>
+  <p id="inviteWarning" class="muted">仅本次显示。请选中并复制给该客户，关闭后无法再次查看。客户使用一次后即失效。</p>
+  <div class="actions"><button id="closeInvite" class="primary" type="button">关闭并清除</button></div>
+</dialog>
+<dialog id="walletDialog" aria-labelledby="walletTitle"><h2 id="walletTitle">客户积分钱包</h2><p id="walletName"></p><p id="walletTotals" class="wallet-totals"></p><form id="walletForm"><label><input id="walletEnabled" type="checkbox">启用积分钱包计费</label><p class="muted">旧预算不会自动变成积分。启用前请配置积分价格；切换时已有任务按原报价结算。</p><button>保存计费方式</button></form>
+<div class="wallet-controls"><h3>人工核对后入账</h3><p class="muted">线下到账后，按 1 元 = 1 积分入账。赠送积分单独记录。</p>
+<form id="creditForm"><label>入账类型<select id="creditSource"><option value="manual_payment">已核实线下收款</option><option value="gift">赠送积分</option></select></label>
+<label id="creditPaidLabel">已核实金额（整数元）<input id="creditPaid" type="number" inputmode="numeric" min="1" max="100000" step="1" required></label>
+<label>本次入账积分<input id="creditPoints" type="number" min="1" step="1" required></label>
+<label>唯一业务 / 收款单号<input id="creditReference" minlength="6" maxlength="100" required autocomplete="off" placeholder="真实收款单号，或唯一赠送编号"></label>
+<label>核对记录<textarea id="creditNote" maxlength="300" required placeholder="填写入账原因与核对依据，不要填写密钥或完整银行卡号。"></textarea></label><label><input id="creditConfirmed" type="checkbox" required>我已核实，确认这次入账</label><button class="primary">确认记录并增加积分</button></form></div><details id="adminLedgerPanel"><summary>查看这个客户的积分流水</summary><div id="adminLedger"></div><div class="pager"><button id="adminLedgerPrev" type="button">上一页</button><span id="adminLedgerPage"></span><button id="adminLedgerNext" type="button">下一页</button></div></details><div class="actions"><button id="closeWallet" type="button">关闭</button></div></dialog>
+<dialog id="editDialog"><h2>修改客户额度</h2><form id="editForm"><p id="editName"></p><label>累计预算额度（元）<input id="editBudget" type="number" min="0" max="100000" step=".01" required></label><label>累计任务次数上限<input id="editLimit" type="number" min="1" max="10000" required></label><label><input id="enabled" type="checkbox">账号可以使用</label><div class="actions"><button class="primary">保存</button><button id="closeEdit" type="button">取消</button></div></form></dialog>
+<dialog id="reviewDialog"><h2>通过客户申请</h2><form id="approvalForm"><p id="reviewName"></p><p class="muted">确认后，客户可用手机号和注册时设置的密码登录。</p><label>累计预算额度（元）<input id="reviewBudget" type="number" min="0" max="100000" step=".01" value="0" required></label><label>累计任务次数上限<input id="reviewLimit" type="number" min="1" max="10000" value="20" required></label><div class="actions"><button class="primary">通过审核并启用</button><button id="closeReview" type="button">取消</button></div></form></dialog>
+<dialog id="resolveDialog"><h2>核对订单后结案</h2><form id="resolveForm"><p id="resolveInfo"></p><label>核对记录<textarea id="resolveNote" maxlength="300" required placeholder="填写核对时间、订单结果及处理理由，不要填写密钥。"></textarea></label><label>预算处理<select id="consume"><option value="false">确认未产生费用，释放预算</option><option value="true">确认已发生费用，按预估记用量</option></select></label><label><input id="confirmed" type="checkbox" required>我已核对供应商订单，确认可以结案</label><div class="actions"><button class="primary">确认结案</button><button id="closeResolve" type="button">取消</button></div></form></dialog>
+<dialog id="accountConfirmDialog" aria-labelledby="accountConfirmTitle" aria-describedby="accountConfirmText"><h2 id="accountConfirmTitle">确认账号操作</h2><p id="accountConfirmText"></p><div class="actions account-confirm-actions"><button id="accountConfirmCancel" type="button" autofocus>取消</button><button id="accountConfirmAccept" type="button" class="primary">确认</button></div></dialog>
+</main><button type="button" id="adminBackToTop" hidden><span aria-hidden="true">↑</span>回到顶部</button><script src="/customer-ui/customer-admin.js?v=20261219-ops2"></script></body></html>

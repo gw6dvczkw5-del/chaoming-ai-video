@@ -1,0 +1,22 @@
+.voice-performance {
+  margin: 12px 0;
+  min-width: 0;
+}
+.voice-performance[hidden], .voice-performance [hidden],
+#promoVisionFields[hidden], [data-script-vision-only][hidden] { display: none !important; }
+.voice-performance .voice-performance-switch {
+  display: flex; align-items: center; gap: 8px; width: fit-content;
+  min-height: 40px; margin: 0; cursor: pointer; font-weight: 650;
+}
+.voice-performance-switch input { width: 18px; height: 18px; margin: 0; flex: none; }
+.voice-performance-list { display: grid; gap: 6px; margin: 8px 0; }
+.voice-performance .voice-performance-row {
+  display: grid; grid-template-columns: minmax(0,1fr) minmax(112px,30%);
+  gap: 8px; align-items: center; margin: 0; padding: 5px 0;
+  border-bottom: 1px solid #dbe4df;
+}
+.voice-performance-row span { overflow-wrap: anywhere; white-space: pre-wrap; }
+.voice-performance-row select { min-width: 0; width: 100%; min-height: 40px; }
+@media(max-width: 420px) {
+  .voice-performance .voice-performance-row { grid-template-columns: minmax(0,1fr) minmax(104px,35%); }
+}

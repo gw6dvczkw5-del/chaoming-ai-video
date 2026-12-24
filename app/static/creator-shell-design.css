@@ -1,0 +1,240 @@
+/* Shared operator navigation and the spoken-video editor. */
+:root {
+  --ink: #172c25;
+  --muted: #52675f;
+  --green: #125d49;
+  --blue: #12634b;
+  --line: #d7e0da;
+  --paper: #f7f8f4;
+}
+body {font-family: Inter, "Microsoft YaHei UI", "PingFang SC", system-ui, sans-serif; color:var(--ink); background:var(--paper);}
+.app-header {box-sizing:border-box; height:72px; padding:0 max(24px,calc((100vw - 1320px)/2)); gap:24px; border-bottom:1px solid #dce3dc; background:#fcfdf9; position:relative; z-index:10;}
+.app-header .brand {min-width:0; gap:8px; text-decoration:none; align-items:center;}
+.app-header .brand img {display:block; width:36px; height:36px; object-fit:contain;}
+.app-header .brand strong {color:#172e42; font-size:23px; line-height:1; white-space:nowrap;}
+.app-header .brand span {display:inline; padding-left:16px; border-left:1px solid #ccd8cc; color:#334b40; font-size:14px; letter-spacing:.04em;}
+.app-header .studio-nav {display:flex; align-items:center; gap:5px; flex-wrap:nowrap;}
+.studio-nav .nav-button, .studio-nav-tools summary {display:inline-flex; align-items:center; justify-content:center; min-height:42px; box-sizing:border-box; padding:0 16px; border:1px solid transparent; border-radius:10px; color:#3f5149; font-family:inherit; font-size:14px; line-height:1.25; font-weight:600; white-space:nowrap; cursor:pointer; background:transparent;}
+.studio-nav .nav-button.active, .studio-nav-tools[open] summary {color:#134f3e; background:#e6eee6;}
+.studio-nav-tools {position:relative; margin:0; padding:0; border:none;}
+.studio-nav-tools summary {gap:9px; list-style:none;}
+.studio-nav-tools summary::-webkit-details-marker {display:none;}
+.studio-chevron {width:7px; height:7px; border:solid currentColor; border-width:0 1.6px 1.6px 0; transform:translateY(-2px) rotate(45deg);}
+.studio-nav-tools[open] .studio-chevron {transform:translateY(2px) rotate(225deg);}
+.studio-tools-panel {position:absolute; right:0; top:calc(100% + 8px); padding:6px; min-width:164px; background:#fff; border:1px solid #d5dfd6; border-radius:13px; box-shadow:0 12px 30px #233d3020;}
+.studio-tools-panel button {display:block; border:0; border-radius:8px; width:100%; min-height:44px; background:transparent; color:var(--ink); text-align:left; padding:8px 12px; font-size:14px;}
+.studio-nav :is(button,summary):focus-visible, .app-dialog :is(input,summary,button,a):focus-visible, #talkWorkspace :is(input,select,button,textarea,a):focus-visible {outline:3px solid #27805f; outline-offset:3px;}
+@media (hover:hover) {
+  .studio-nav :is(button,summary):hover {color:#124c3a; background:#edf2eb;}
+  .app-dialog .material-choice:hover {border-color:#83a998; background:#f2f7f2; transform:translateX(3px);}
+  .app-dialog .project-tile:hover {border-color:#83a998; box-shadow:0 3px 12px #2b563413;}
+}
+.app-dialog {font-family:inherit; color:var(--ink); border:1px solid #dbe3db; border-radius:20px; padding:26px; box-shadow:0 22px 100px #112c2540; max-height:86dvh;}
+.app-dialog::backdrop {background:#10271f79; backdrop-filter:blur(4px);}
+.app-dialog .dialog-top {align-items:flex-start; gap:12px;}
+.app-dialog .dialog-top h2 {font-size:clamp(21px,2.2vw,28px); line-height:1.26; color:#172e23; letter-spacing:-.045em; margin:5px 0 14px; font-weight:700;}
+.app-dialog .overline {color:#4a6856; font-size:12px; font-weight:650; letter-spacing:.02em;}
+.app-dialog .dialog-lead,.app-dialog .hint {color:#54685e; font-size:13px;}
+.app-dialog .icon-button {display:grid; place-items:center; min-width:42px; min-height:42px; color:#334b40; border:1px solid #d9e2d9; border-radius:50%; background:#f5f7f3; font-size:22px; font-weight:400;}
+.app-dialog .material-choice {display:grid; grid-template-columns:42px minmax(0,1fr) 20px; text-align:left; gap:14px; align-items:center; width:100%; margin:10px 0; padding:15px; border:1px solid #d9e2d9; border-radius:14px; background:#fff; color:#20392c; transition:background .16s,border-color .16s,transform .16s;}
+.app-dialog .material-choice b {font-size:16px; font-weight:700; color:#20392c;}
+.app-dialog .material-choice small {font-size:13px; line-height:1.6; color:#52675a; margin-top:3px;}
+.app-dialog .material-choice strong {color:#5c7868; font-size:18px;}
+.app-dialog .choice-glyph {position:relative; display:grid; place-items:center; width:42px; height:42px; border-radius:11px; color:#22694f; background:#eaf3ea;}
+.app-dialog .choice-glyph::before,.app-dialog .choice-glyph::after {content:""; box-sizing:border-box; position:absolute;}
+.photo-glyph::before {inset:12px 9px; border:1.7px solid currentColor; border-radius:4px;}
+.photo-glyph::after {height:9px; width:9px; top:20px; border:1.6px solid currentColor; border-width:1.6px 0 0 1.6px; transform:rotate(45deg);}
+.person-glyph::before {width:9px; height:9px; top:10px; border:1.7px solid currentColor; border-radius:50%;}
+.person-glyph::after {width:19px; height:10px; top:22px; border:1.7px solid currentColor; border-radius:12px 12px 4px 4px;}
+.app-dialog .advanced-choice {border-top:1px solid var(--line); margin:16px 0 0; padding:12px 0 0; color:#45604f;}
+.app-dialog .advanced-choice summary {cursor:pointer; padding:7px 0; font-weight:600;}
+.works-dialog .search-label {display:grid; gap:4px; font-size:13px; font-weight:600; color:#476050;}
+.works-dialog input[type=search] {min-height:46px; background:#f6f8f4; border-color:#c9d5ca; border-radius:9px; padding:8px 12px; width:100%;}
+.works-dialog .project-tile {border-radius:12px; border:1px solid #d9e2d9; color:#21392b; min-height:70px; padding:12px 14px;}
+.works-dialog .project-tile i {background:#eaf3ea; color:#2b684e;}
+.works-dialog .project-tile small {font-size:12px; color:#54695b;}
+.works-dialog .project-tile b {font-size:15px;}
+.works-dialog .project-tile:hover {background:#f4f8f3;}
+.settings-link b,.settings-link small {color:#294837;}
+#talkProjectBar {padding:12px max(24px,calc((100vw - 1320px)/2)); border-bottom:1px solid var(--line); background:#fff;}
+#talkProjectBar label,#talkProjectBar #saveStatus {font-size:12px; color:#526759;}
+#talkProjectBar input {font-size:16px; color:var(--ink);}
+#talkProjectBar button:not(.quiet-button),#talkWorkspace .flow-footer button {min-height:44px; font-size:14px;}
+button.primary,.download {background:#125d49; border-color:#125d49; color:white;}
+button.primary:hover,.download:hover {background:#0c4939; border-color:#0c4939;}
+#talkWorkspace {margin-inline:auto; padding-top:24px;}
+#talkWorkspace #steps button {border-radius:9px; color:#506358; min-height:42px;}
+#talkWorkspace #steps button.active {background:#dfede3; color:#164c36;}
+#talkWorkspace #steps .active i {background:#256446; color:#fff;}
+#talkWorkspace #steps small {color:#596e61;}
+#talkWorkspace .step,#talkWorkspace .monitor {border-color:#d9e2d9; border-radius:16px; box-shadow:0 2px 12px #28483407;}
+#talkWorkspace .step .section-head h1 {color:#1a3225; line-height:1.3; font-size:clamp(22px,2.35vw,34px);}
+#talkWorkspace .step .section-head small {color:#467057; font-weight:650; font-size:12px;}
+#talkWorkspace .step .section-head p,#talkWorkspace .step .hint {color:#53695b; font-size:13px;}
+#talkWorkspace label {color:#294332;}
+#talkWorkspace .flow-footer {padding-block:12px; background:var(--paper);}
+#talkWorkspace .flow-footer button:disabled {cursor:not-allowed;}
+#talkWorkspace {
+  --steps-left: max(14px, env(safe-area-inset-left), calc((100vw - 1390px) / 2));
+  --steps-bottom: calc(80px + env(safe-area-inset-bottom));
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 270px;
+}
+#talkWorkspace > #talkStepNavigator {
+  position: fixed; z-index: 20; left: var(--steps-left); bottom: var(--steps-bottom);
+  top: auto; width: auto; margin: 0; padding: 0;
+}
+#talkStepToggle {
+  display: inline-flex; align-items: center; gap: 10px; min-height: 48px;
+  border: 1px solid #ffffffab; border-radius: 16px; padding: 8px 12px;
+  color: #fff; background: #155640; box-shadow: 0 4px 16px #10382e40;
+}
+#talkStepToggle:hover, #talkStepToggle[aria-expanded="true"] {background: #0e4332;}
+#talkStepToggle .talk-step-label {display: grid; text-align: left; line-height: 1.35;}
+#talkStepToggle strong {font-size: 14px;}
+#talkStepToggle small {font-size: 11px; font-weight: 500; color: #d3eee0;}
+#talkStepPosition {
+  padding: 4px 7px; border-radius: 8px; color: #fff; background: #ffffff24;
+  font-size: 12px; font-variant-numeric: tabular-nums; white-space: nowrap;
+}
+.talk-step-icon {position: relative; width: 20px; height: 18px; flex: none;}
+.talk-step-icon::before, .talk-step-icon::after {
+  content: ""; position: absolute; top: 2px; height: 2px; border-radius: 2px;
+  background: currentColor; box-shadow: 0 6px currentColor, 0 12px currentColor;
+}
+.talk-step-icon::before {left: 0; width: 3px;}
+.talk-step-icon::after {left: 6px; width: 13px;}
+#talkStepMenu {
+  box-sizing: border-box; position: fixed; inset: auto auto calc(var(--steps-bottom) + 62px) var(--steps-left);
+  width: min(290px, calc(100vw - 30px)); max-height: calc(100dvh - var(--steps-bottom) - 76px);
+  margin: 0; overflow-y: auto; overscroll-behavior: contain; padding: 10px;
+  color: #1a382b; border: 1px solid #bdcec2; border-radius: 16px; background: #fff;
+  box-shadow: 0 14px 45px #173e312b, 0 2px 6px #173e3114;
+}
+#talkStepMenu .talk-step-menu-head {display: flex; align-items: center; justify-content: space-between; gap: 10px;}
+#talkStepMenu #flowName {display: block; margin: 0 0 0 7px; color: #214d3b; font-size: 15px;}
+#talkStepClose {width: 36px; height: 36px; padding: 0; border: 0; background: transparent; color: #425c50; font-size: 24px;}
+#talkStepMenu .flow-progress {display: block; margin: 5px 6px 8px;}
+#talkStepMenu #steps {display: grid; gap: 2px; padding: 0; overflow: visible;}
+#talkStepMenu #steps button {width: 100%; min-width: 0; min-height: 44px; padding: 7px 9px; align-items: center;}
+#talkStepMenu #steps button:hover {background: #f0f5f0;}
+#talkStepMenu #steps .active {background: #dceee4;}
+#talkStepMenu #steps i {flex: none;}
+#talkStepMenu #steps span {font-size: 14px;}
+#talkStepMenu #steps small {display: block; margin-top: 1px; font-size: 11px; line-height: 1.4;}
+@media (max-width:1200px) {
+  #talkWorkspace {grid-template-columns: minmax(0, 1fr);}
+  #talkWorkspace > .monitor {grid-column: 1;}
+}
+@media (max-height:420px) {
+  #talkWorkspace {--steps-bottom: calc(64px + env(safe-area-inset-bottom));}
+}
+@media (max-width:760px) {
+  .app-header {height:61px; padding:0 14px; gap:6px;}
+  .app-header .brand {gap:5px;}
+  .app-header .brand img {width:29px; height:29px;}
+  .app-header .brand strong {font-size:20px;}
+  .app-header .brand span {display:none;}
+  .app-header .studio-nav {gap:1px;}
+  .studio-nav .nav-button,.studio-nav-tools summary {padding:0 10px; font-size:13px; min-height:44px;}
+  #talkProjectBar {padding:12px 16px;}
+  #talkWorkspace {padding-top:14px;}
+  #talkWorkspace #steps button {flex-shrink:0;}
+  .app-dialog {padding:20px; border-radius:16px; max-height:88dvh;}
+  .app-dialog .material-choice {grid-template-columns:36px minmax(0,1fr) 16px; gap:11px; padding:12px;}
+  .app-dialog .choice-glyph {width:36px; height:38px;}
+}
+@media (max-width:370px) {
+  .app-header {padding:0 8px;}
+  .app-header .brand img {width:25px; height:25px;}
+  .app-header .brand strong {font-size:17px;}
+  .studio-nav .nav-button,.studio-nav-tools summary {padding:0 8px;}
+}
+@media (prefers-reduced-motion:reduce) {
+  .app-dialog .material-choice,.studio-nav button,.studio-nav summary {transition:none;}
+  .app-dialog .material-choice:hover {transform:none;}
+}
+
+#talkWorkspace > main:has(+ #projectPreview[hidden]) {grid-column: 1 / -1;}
+#projectPreview[hidden], #taskProgress[hidden] {display: none;}
+#operationStatus:empty {margin: 0;}
+
+#worksDialog .work-filters {display:flex; gap:6px; margin:0 0 16px;}
+#worksDialog .work-filters :is(#showActiveWorks,#showTrashedWorks) {min-height:42px; padding:7px 16px; border:1px solid #bdcec2; border-radius:999px; background:#fff; color:#395448;}
+#worksDialog .work-filters :is(#showActiveWorks,#showTrashedWorks)[aria-pressed="true"] {background:#194e3c; color:#fff; border-color:#194e3c;}
+.talk-merchant-dialog {width:min(920px,calc(100% - 32px)); max-height:90dvh; overflow:auto;}
+.talk-merchant-dialog h3 {margin:0; font-size:18px;}
+.talk-merchant-grid {display:grid; grid-template-columns:minmax(200px,.8fr) minmax(0,1.4fr); gap:28px; margin-top:20px;}
+.talk-merchant-list-head, .talk-merchant-selected {display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:14px;}
+.talk-merchant-list {display:grid; gap:10px; align-content:start;}
+.talk-merchant-list button {display:grid; gap:5px; width:100%; text-align:left; min-width:0; overflow-wrap:anywhere;}
+.talk-merchant-list button[aria-pressed=true] {background:#d9eee2; border-color:#176448; box-shadow:inset 3px 0 #176448;}
+.talk-merchant-list small {color:#42604f; line-height:1.5;}
+#talkMerchantForm {display:grid; gap:14px; min-width:0;}
+#talkMerchantForm label, #talkMerchantForm .row {margin:0;}
+#talkMerchantForm input, #talkMerchantForm textarea {box-sizing:border-box; max-width:100%;}
+#talkMerchantForm .primary {width:100%; min-height:48px;}
+#talkMerchantStatus {color:#8b3024; overflow-wrap:anywhere;}
+.talk-merchant-selected {padding:12px; border:1px solid #a4c7b0; border-radius:12px; background:#f1f7f2;}
+.talk-merchant-selected strong {min-width:0; overflow-wrap:anywhere;}
+.talk-merchant-selected button {flex:none;}
+@media (max-width:640px) {
+  .talk-merchant-dialog {padding:18px;}
+  .talk-merchant-grid {grid-template-columns:minmax(0,1fr); gap:22px;}
+  .talk-merchant-list {max-height:200px; overflow:auto; padding:4px;}
+}
+#worksFeedback {margin:8px 0; color:#254f3d; font-size:14px; overflow-wrap:anywhere;}
+#worksFeedback:empty {margin:0;}
+#worksDialog #worksList {padding:5px; margin:8px -5px 0; overscroll-behavior:contain;}
+#worksDialog #worksList .work-item {display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:center; gap:12px; padding:5px 12px 5px 5px; min-width:0; border:1px solid #d1dfd5; border-radius:14px; background:#fafcf9;}
+#worksDialog #worksList .project-tile {width:100%; min-width:0; min-height:62px; padding:8px; border:0; background:transparent; box-shadow:none; translate:none;}
+#worksDialog #worksList button.project-tile:hover {background:#edf4ee;}
+#worksDialog #worksList .project-tile small {display:block; overflow-wrap:anywhere; line-height:1.45;}
+#worksDialog #worksList .project-tile > em {color:#446b56;}
+#worksDialog #worksList :is(.work-delete,.work-purge,.work-restore), #workDeleteDialog #confirmWorkDelete {
+  display:inline-flex; align-items:center; justify-content:center; gap:8px; min-height:44px; padding:8px 12px;
+  white-space:nowrap; border-radius:10px; font-size:14px; line-height:1.2; font-weight:650;
+  color:#8a302a; background:#fff1ec; border:1px solid #bf8074; box-shadow:0 2px 5px #6737291c;
+  transition:transform .16s ease, box-shadow .16s ease, background-color .16s ease;
+}
+#worksDialog #worksList .work-restore {color:#19533c; background:#ebf5eb; border-color:#81a78c;}
+#worksDialog #worksList .work-trash-actions {display:flex; flex-wrap:wrap; justify-content:flex-end; gap:8px;}
+.work-bin {display:inline-block; position:relative; width:12px; height:13px; border:1.7px solid currentColor; border-top:0; border-radius:0 0 3px 3px; margin-top:2px; flex:none;}
+.work-bin::before, .work-bin::after {content:""; position:absolute; left:50%; transform:translateX(-50%);}
+.work-bin::before {width:16px; top:-3px; border-top:2px solid;}
+.work-bin::after {width:6px; top:-6px; border-top:2px solid; border-radius:2px;}
+#workDeleteDialog {width:min(410px,calc(100% - 32px));}
+#workDeleteDialog h2 {margin:0 0 12px; font-size:21px; line-height:1.4;}
+#workDeleteName {display:block; color:#243a30; overflow-wrap:anywhere;}
+#workDeleteMeta {display:block; margin-top:4px; color:#516457; overflow-wrap:anywhere;}
+#workDeleteNote {color:#4e6056; line-height:1.6; margin:8px 0 20px;}
+.work-confirm-actions {display:flex; justify-content:flex-end; flex-wrap:wrap; gap:8px;}
+.work-confirm-actions button {min-height:44px; padding:8px 16px;}
+#workDeleteDialog #confirmWorkDelete {background:#923d31; border-color:#7e3027; color:white;}
+#worksDialog :is(.work-delete,.work-purge,.work-restore):focus-visible, #workDeleteDialog button:focus-visible {outline:3px solid #164f7c; outline-offset:3px;}
+@media (hover:hover) and (pointer:fine) {
+  #worksDialog #worksList :is(.work-delete,.work-purge):hover:enabled, #workDeleteDialog #confirmWorkDelete:hover:enabled {color:white; background:#8e3229; border-color:#73251f; transform:translateY(-3px); translate:none; box-shadow:0 6px 13px #75332940;}
+  #worksDialog #worksList .work-restore:hover:enabled {color:white; background:#20543c; border-color:#20543c; transform:translateY(-3px); translate:none; box-shadow:0 6px 13px #1e503840;}
+}
+@media (max-width:480px) {
+  #worksDialog {padding:16px;}
+  #worksDialog #worksList .work-item {gap:4px; padding:4px 6px 4px 2px;}
+  #worksDialog #worksList .project-tile {padding:7px; gap:0;}
+  #worksDialog #worksList .project-tile > i, #worksDialog #worksList .project-tile > em {display:none;}
+  #worksDialog #worksList :is(.work-delete,.work-purge,.work-restore) {gap:6px; padding:8px;}
+  #worksDialog #worksList .work-trash-actions {grid-column:1/-1; padding:0 0 4px;}
+}
+@media (prefers-reduced-motion:reduce) {
+  #worksDialog #worksList :is(.work-delete,.work-purge,.work-restore), #workDeleteDialog #confirmWorkDelete {transition:none;}
+  #worksDialog #worksList :is(.work-delete,.work-purge,.work-restore):hover:enabled, #workDeleteDialog #confirmWorkDelete:hover:enabled {transform:none; translate:none;}
+}
+
+@media (max-width: 760px) {
+  #talkWorkspace > #talkStepNavigator {
+    position: sticky; top: max(8px, env(safe-area-inset-top)); bottom: auto;
+    left: auto; align-self: flex-start;
+  }
+  #talkStepMenu {
+    inset: 0; margin: auto; height: fit-content; max-height: 80dvh;
+  }
+}

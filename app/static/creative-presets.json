@@ -1,0 +1,1228 @@
+{
+  "groups": {
+    "traffic": "吸引顾客",
+    "sale": "促进消费",
+    "person": "建立信任",
+    "industry": "行业模板"
+  },
+  "roles": {
+    "人": {
+      "label": "主理人出镜",
+      "category": "testimonial",
+      "keywords": "主理人|老板|店长|出镜|本人",
+      "strict": true
+    },
+    "门": {
+      "label": "招牌与入口",
+      "category": "storefront",
+      "keywords": "门头|招牌|入口|大门|圆门|柜台"
+    },
+    "做": {
+      "label": "真实制作过程",
+      "category": "process",
+      "keywords": "备菜|出锅|制作|手冲|打包|加工|清洗|分拣|操作"
+    },
+    "服": {
+      "label": "接待或交付",
+      "category": "service",
+      "keywords": "接待|服务|上桌|交付|落座|就餐|预约"
+    },
+    "品": {
+      "label": "产品或成品",
+      "category": "product",
+      "keywords": "菜品|成品|产品|试吃|出餐|陈列|套餐"
+    },
+    "境": {
+      "label": "环境与空间",
+      "category": "environment",
+      "keywords": "庭院|院中|院内|鱼池|池水|绿植|空间|车间|大堂|客席|工厂"
+    },
+    "旧": {
+      "label": "历史照片或变化前",
+      "category": "other",
+      "keywords": "旧照|开业前|整改前|处理前|清洗前|前后",
+      "strict": true
+    },
+    "细": {
+      "label": "能看清的细节",
+      "category": "other",
+      "keywords": "细节|特写|面料|局部|资质|报告|工具"
+    },
+    "评": {
+      "label": "获授权的顾客原话",
+      "category": "testimonial",
+      "keywords": "顾客评价|顾客反馈|回访|顾客原话",
+      "strict": true
+    },
+    "夜": {
+      "label": "灯光与夜间实拍",
+      "category": "environment",
+      "keywords": "傍晚|夜景|灯笼|灯光|亮灯|夜晚",
+      "strict": true
+    },
+    "惠": {
+      "label": "已核实的活动信息",
+      "category": "other",
+      "keywords": "活动说明|券规则|价目|活动条件|价格牌",
+      "strict": true
+    },
+    "房": {
+      "label": "房间或已拍房型",
+      "category": "environment",
+      "keywords": "房型|客房|标间|双床|大床|套房",
+      "strict": true
+    },
+    "穿": {
+      "label": "穿搭或试用",
+      "category": "service",
+      "keywords": "试穿|穿搭|上身|试用",
+      "strict": true
+    }
+  },
+  "presets": [
+    {
+      "group": "person",
+      "id": "owner-intro",
+      "guide": {"title":"老板介绍自己","how":"老板露个脸，带大家看看平时怎么招呼客人。","opening":"经常路过这家店，还没见过老板吧？","steps":["老板打招呼","店招","亮手艺","招呼顾客"],"fields":[{"key":"owner","label":"怎么称呼你","placeholder":"例如，大家叫我阿林"},{"key":"specialty","label":"你最拿手的事","placeholder":"例如，我每天早起熬面汤"}]},
+      "name": "老板介绍自己",
+      "goal": "story",
+      "summary": "用本人出镜或本人录音介绍店、日常和待客方式。",
+      "shots": [
+        "人",
+        "门",
+        "做",
+        "服"
+      ],
+      "music": "my-music-3604bd8fc888a6961a7",
+      "style": "wg-visit",
+      "voice": "Serena",
+      "tone": "warm",
+      "headline": "认识一下这家店的老板"
+    },
+    {
+      "group": "person",
+      "id": "founding",
+      "guide": {"title":"讲讲为什么开店","how":"用老照片和现在的店，讲一件开店时的事。","opening":"当初为什么要开这家店？我跟你聊两句。","steps":["老板讲述","老照片","忙碌日常","现在的店","招呼顾客"],"fields":[{"key":"reason","label":"为什么开店","placeholder":"例如，想把妈妈的手艺留下来"},{"key":"memory","label":"开店时的一件事","placeholder":"例如，第一张桌子是爸爸亲手做的"}]},
+      "name": "开店故事",
+      "goal": "story",
+      "summary": "需要老板亲述或真实的开店资料，照片和旧物可以帮助讲清变化。",
+      "shots": [
+        "人",
+        "旧",
+        "做",
+        "境",
+        "服"
+      ],
+      "music": "my-music-17c584f62ca07865ce3",
+      "style": "wg-023",
+      "voice": "Dylan",
+      "tone": "warm",
+      "headline": "这家店是怎么开起来的"
+    },
+    {
+      "group": "person",
+      "id": "first-camera",
+      "guide": {"title":"第一次露脸怎么拍","how":"先拍手上忙的活，再抬头跟顾客打个招呼。","opening":"平时你们看我忙，今天咱们认识一下。","steps":["手上忙活","老板露脸","店招","迎客"],"fields":[{"key":"owner","label":"怎么称呼你","placeholder":"例如，我是店主小周"},{"key":"task","label":"你平时忙什么","placeholder":"例如，给客人搭配花束"}]},
+      "name": "第一次出镜",
+      "goal": "story",
+      "summary": "用一个真实工作动作带出主理人，适合平时少出镜的老板。",
+      "shots": [
+        "做",
+        "人",
+        "门",
+        "服"
+      ],
+      "music": "my-music-782c2307b32afae536f6",
+      "style": "wg-visit",
+      "voice": "Serena",
+      "tone": "natural",
+      "headline": "平时忙着做事，今天聊两句"
+    },
+    {
+      "group": "person",
+      "id": "daily",
+      "guide": {"title":"店里的一天","how":"从开门拍到忙完，看看一天都在忙什么。","opening":"店门刚打开，今天的活就开始了。","steps":["开门","准备工作","成品","接待顾客","店里全景"],"fields":[{"key":"start","label":"开门先做什么","placeholder":"例如，磨豆子、试一杯咖啡"},{"key":"routine","label":"一天里最忙的事","placeholder":"例如，午饭前给附近上班族送餐"}]},
+      "name": "门店日常",
+      "goal": "story",
+      "summary": "跟拍准备、营业、交付，把忙碌的一天剪成有顺序的故事。",
+      "shots": [
+        "门",
+        "做",
+        "品",
+        "服",
+        "境"
+      ],
+      "music": "my-music-e7fab87ec699fbb94e0a",
+      "style": "wg-visit",
+      "voice": "Dylan",
+      "tone": "natural",
+      "headline": "今天店里忙些什么"
+    },
+    {
+      "group": "person",
+      "id": "craft",
+      "guide": {"title":"手艺与服务","how":"拍清楚手上的功夫，再给顾客看做好的样子。","opening":"这一步得凑近看，才知道功夫花在哪儿。","steps":["动手做","手上细节","成品","交给顾客"],"fields":[{"key":"craft","label":"要介绍的手艺","placeholder":"例如，手工缝皮包"},{"key":"detail","label":"最讲究哪一步","placeholder":"例如，转角处用双针收边"}]},
+      "name": "手艺与服务",
+      "goal": "service",
+      "summary": "用可以看见的工序、手部动作和成品讲本事。",
+      "shots": [
+        "做",
+        "细",
+        "品",
+        "服"
+      ],
+      "music": "my-music-d78b27c5efab74e796a",
+      "style": "wg-000",
+      "voice": "Uncle_fu",
+      "tone": "steady",
+      "headline": "这份手艺，细节看得见"
+    },
+    {
+      "group": "person",
+      "id": "team",
+      "guide": {"title":"认识店里的伙计","how":"拍大家怎么分工，一起把一件事做好。","opening":"今天带你认识一下店里这几位。","steps":["店员亮相","分工干活","互相配合","一起完工"],"fields":[{"key":"roles","label":"谁负责什么","placeholder":"例如，小陈和面，小林烤面包"},{"key":"teamwork","label":"一起做的一件事","placeholder":"例如，赶在早市前烤好第一炉"}]},
+      "name": "团队的一天",
+      "goal": "story",
+      "summary": "用岗位交接或协作实拍，介绍店里在做事的人。",
+      "shots": [
+        "人",
+        "做",
+        "服",
+        "品"
+      ],
+      "music": "my-music-9fb98d133678e0d2fdf",
+      "style": "wg-visit",
+      "voice": "Serena",
+      "tone": "warm",
+      "headline": "这家店的一天怎么开始"
+    },
+    {
+      "group": "person",
+      "id": "regular-guest",
+      "guide": {"title":"新客老客都欢迎","how":"从进门到招呼客人，拍出店里的人情味。","opening":"头一回来？别见外，进来坐坐。","steps":["门口迎客","招呼顾客","店里环境","顾客感受"],"fields":[{"key":"first_visit","label":"怎么招呼新客","placeholder":"例如，先问口味，再推荐菜"},{"key":"return_visit","label":"怎么招呼老客","placeholder":"例如，问问今天还坐不坐老位置"}]},
+      "name": "新客老客都欢迎",
+      "goal": "visit",
+      "summary": "用真实接待、用餐或顾客授权反馈表达门店温度。",
+      "shots": [
+        "门",
+        "服",
+        "境",
+        "评"
+      ],
+      "music": "my-music-17c584f62ca07865ce3",
+      "style": "wg-visit",
+      "voice": "Serena",
+      "tone": "warm",
+      "headline": "新客老客，都欢迎来坐坐"
+    },
+    {
+      "group": "person",
+      "id": "greeting",
+      "guide": {"title":"跟大家打个招呼","how":"拍下换季后的店面，老板聊两句近况。","opening":"换季了，带你看看店里最近的样子。","steps":["店主问候","季节变化","忙碌日常","门头"],"fields":[{"key":"news","label":"店里最近的变化","placeholder":"例如，入冬后换上了厚坐垫"},{"key":"message","label":"想跟大家说的话","placeholder":"例如，路过就进来喝杯热茶"}]},
+      "name": "店主问候与节气",
+      "goal": "story",
+      "summary": "用店主问候和真实的季节画面做一条日常更新。",
+      "shots": [
+        "人",
+        "境",
+        "做",
+        "门"
+      ],
+      "music": "my-music-def206f128e57899978",
+      "style": "wg-023",
+      "voice": "Serena",
+      "tone": "warm",
+      "headline": "今天，和你打个招呼"
+    },
+    {
+      "group": "traffic",
+      "id": "first-visit",
+      "guide": {"title":"第一次到店怎么逛","how":"从招牌拍到店里，带新顾客认认路。","opening":"头一回来，认准这个门头就找对了。","steps":["认店招","走进店里","看特色","招呼顾客"],"fields":[{"key":"entrance","label":"怎么找到店门","placeholder":"例如，从广场东边的巷子进来"},{"key":"route","label":"进店后怎么逛","placeholder":"例如，先在一楼看样品，再上楼试用"}]},
+      "name": "第一次到店怎么逛",
+      "goal": "visit",
+      "summary": "先认门，再跟着实拍路线看看店里有什么。",
+      "shots": [
+        "门",
+        "境",
+        "细",
+        "服"
+      ],
+      "music": "my-music-e7fab87ec699fbb94e0a",
+      "style": "wg-visit",
+      "voice": "Serena",
+      "tone": "curious",
+      "headline": "第一次来，这家店怎么逛"
+    },
+    {
+      "group": "traffic",
+      "id": "night-visit",
+      "guide": {"title":"晚上去哪儿吃饭","how":"从亮灯的招牌拍到餐桌，看看晚饭坐哪儿。","opening":"今晚跟朋友吃饭，想坐哪一桌？","industry":"餐饮 家常菜 饭店 酒楼 餐厅 小吃 烧烤 火锅 夜宵 美食 农家乐 私房菜 中餐 西餐 饭馆","steps":["门头","走进店里","晚上亮灯","带客入座"],"fields":[{"key":"seating","label":"晚饭可以坐哪儿","placeholder":"例如，院子里有圆桌，屋里有小桌"},{"key":"feature","label":"晚上有什么特色","placeholder":"例如，天黑后廊下会亮起灯笼"}]},
+      "name": "今晚约饭去哪儿",
+      "goal": "visit",
+      "summary": "用招牌、庭院、灯光和落座场景讲用餐氛围。",
+      "shots": [
+        "门",
+        "境",
+        "夜",
+        "服"
+      ],
+      "music": "my-music-9ad63b2258585c38295c",
+      "style": "wg-visit",
+      "voice": "Serena",
+      "tone": "relaxed",
+      "headline": "今晚约饭去哪儿"
+    },
+    {
+      "group": "traffic",
+      "id": "one-detail",
+      "guide": {"title":"给招牌产品拍个特写","how":"先拍最有特色的地方，再拍做法和成品。","opening":"你看这个小地方，有没有发现什么？","steps":["近拍特色","制作过程","成品展示","交到顾客手里"],"fields":[{"key":"product","label":"招牌产品名","placeholder":"例如，手工藤椅"},{"key":"feature","label":"最特别的细节","placeholder":"例如，扶手用整根藤弯成"}]},
+      "name": "一个细节看懂",
+      "goal": "product",
+      "summary": "从可见的细节切入，用过程和成品回答为什么值得关注。",
+      "shots": [
+        "细",
+        "做",
+        "品",
+        "服"
+      ],
+      "music": "my-music-593a23fdbacaa38adaa",
+      "style": "wg-014",
+      "voice": "Vivian",
+      "tone": "curious",
+      "headline": "这个细节，值得看一眼"
+    },
+    {
+      "group": "traffic",
+      "id": "question",
+      "guide": {"title":"回答顾客常问的问题","how":"挑一个顾客常问的问题，边演示边回答。","opening":"来店里经常有人问，到底该怎么选？","steps":["引出问题","店员解答","动手演示","看结果"],"fields":[{"key":"question","label":"顾客常问什么","placeholder":"例如，带孩子来有地方坐吗？"},{"key":"answer","label":"店里怎么答","placeholder":"例如，有儿童椅，进门和店员说一声"}]},
+      "name": "顾客常问的问题",
+      "goal": "service",
+      "summary": "先给一个商家确认的常见问题，再用相关画面和事实回答。",
+      "shots": [
+        "细",
+        "服",
+        "做",
+        "品"
+      ],
+      "music": "my-music-3604bd8fc888a6961a7",
+      "style": "wg-visit",
+      "voice": "Dylan",
+      "tone": "natural",
+      "headline": "第一次来，你可能想问"
+    },
+    {
+      "group": "traffic",
+      "id": "behind-scenes",
+      "guide": {"title":"看看东西是怎么做的","how":"从准备、动手做到交给顾客，按顺序展示。","opening":"你拿到手之前，它得经过哪几步？","steps":["准备工作","近拍细节","动手做","成品","交给顾客"],"fields":[{"key":"product","label":"做的是什么","placeholder":"例如，桂花米糕"},{"key":"process","label":"主要做法","placeholder":"例如，先磨米，再拌桂花，上笼蒸"}]},
+      "name": "幕后真实过程",
+      "goal": "service",
+      "summary": "顺着拍得到的工作流程，让顾客看到制作和交付。",
+      "shots": [
+        "做",
+        "细",
+        "做",
+        "品",
+        "服"
+      ],
+      "music": "my-music-dedc296476dda001041",
+      "style": "wg-000",
+      "voice": "Uncle_fu",
+      "tone": "steady",
+      "headline": "镜头往里走，看看怎么做"
+    },
+    {
+      "group": "traffic",
+      "id": "before-after",
+      "guide": {"title":"看看前后变化","how":"同一个角度拍两次，让人一眼看清变化。","opening":"还记得它原来的样子吗？再看看现在。","steps":["原来的样子","动手处理","局部变化","完成效果"],"fields":[{"key":"before","label":"原来是什么样","placeholder":"例如，旧木椅的漆面开裂了"},{"key":"after","label":"做完有什么变化","placeholder":"例如，打磨上蜡后露出了原木纹"}]},
+      "name": "实拍前后变化",
+      "goal": "service",
+      "summary": "需要同一对象的前后对照，画面角度尽量一致。",
+      "shots": [
+        "旧",
+        "做",
+        "细",
+        "品"
+      ],
+      "music": "my-music-fe07b8044b3aaa461c7",
+      "style": "wg-016",
+      "voice": "Vivian",
+      "tone": "bright",
+      "headline": "前后看看，变化在哪里"
+    },
+    {
+      "group": "traffic",
+      "id": "tips",
+      "guide": {"title":"来店前要知道的事","how":"讲清从哪儿进、进店找谁、有什么可选。","opening":"第一次来，进门以后先找谁？","steps":["找入口","看店内","找店员","看细节"],"fields":[{"key":"arrival","label":"到店先找谁","placeholder":"例如，进门左手边找前台登记"},{"key":"tip","label":"来之前要注意什么","placeholder":"例如，带上预约时收到的取件码"}]},
+      "name": "到店之前先看",
+      "goal": "visit",
+      "summary": "用入口、环境和服务实拍回答到店动线和选择。",
+      "shots": [
+        "门",
+        "境",
+        "服",
+        "细"
+      ],
+      "music": "my-music-9fb98d133678e0d2fdf",
+      "style": "wg-visit",
+      "voice": "Dylan",
+      "tone": "natural",
+      "headline": "来之前先看这一条"
+    },
+    {
+      "group": "traffic",
+      "id": "atmosphere",
+      "guide": {"title":"看看店里环境","how":"拍几个好看的角落，带顾客看看店里。","opening":"进来看看，你最喜欢哪个角落？","steps":["店内全景","特色角落","晚上亮灯","店外招牌"],"fields":[{"key":"place","label":"店里想介绍的地方","placeholder":"例如，靠窗的长桌"},{"key":"feature","label":"这里有什么特别","placeholder":"例如，坐下能看到院子里的花"}]},
+      "name": "氛围速览",
+      "goal": "visit",
+      "summary": "选有光线、空间和活动感的实拍，短句带过环境。",
+      "shots": [
+        "境",
+        "细",
+        "夜",
+        "门"
+      ],
+      "music": "my-music-c1d7e13c5aa5fadf330",
+      "style": "wg-visit",
+      "voice": "Serena",
+      "tone": "relaxed",
+      "headline": "带你看看这儿的氛围"
+    },
+    {
+      "group": "traffic",
+      "id": "product-compare",
+      "guide": {"title":"两款产品怎么选","how":"把两款摆在一起，讲清区别和各自用途。","opening":"这两款看着像，用起来差在哪儿？","steps":["第一款","近拍差别","第二款","帮顾客挑选"],"fields":[{"key":"first","label":"第一款名称和用途","placeholder":"例如，小号帆布包，适合日常通勤"},{"key":"second","label":"第二款名称和用途","placeholder":"例如，大号旅行包，适合周末出游"}]},
+      "name": "两种产品怎么选",
+      "goal": "product",
+      "summary": "需要两款实物和已确认的区别，围绕适用场景比较。",
+      "shots": [
+        "品",
+        "细",
+        "品",
+        "服"
+      ],
+      "music": "my-music-f4309d4b90b8cf476b7",
+      "style": "wg-014",
+      "voice": "Dylan",
+      "tone": "natural",
+      "headline": "这两种，怎么选更合适"
+    },
+    {
+      "group": "sale",
+      "id": "bundle",
+      "guide": {"title":"介绍团购套餐","how":"摆出套餐里的东西，讲清多少钱、怎么用。","opening":"这份团购里到底都有些什么？","steps":["套餐全貌","单品细节","准备过程","使用条件","到店位置"],"fields":[{"key":"bundle","label":"套餐内容","placeholder":"例如，双人餐含两道热菜和一份汤"},{"key":"price","label":"团购价","placeholder":"例如，每套 88 元"},{"key":"conditions","label":"使用条件","placeholder":"填有效期、适用时段、预约和限制"}]},
+      "name": "团购套餐",
+      "goal": "offer",
+      "summary": "拍齐套餐实物和使用场景，准备已确认的价格与使用条件。",
+      "shots": [
+        "品",
+        "细",
+        "做",
+        "惠",
+        "门"
+      ],
+      "music": "my-music-bd19ba90c784de2e944",
+      "style": "wg-014",
+      "voice": "Vivian",
+      "tone": "bright",
+      "headline": "这份到店套餐包含什么"
+    },
+    {
+      "group": "sale",
+      "id": "limited",
+      "guide": {"title":"告诉大家最近的优惠","how":"展示活动商品，讲明哪天来、谁能参加。","opening":"最近店里的活动，哪几天能参加？","steps":["活动商品","优惠条件","参与方式","门头"],"fields":[{"key":"offer","label":"优惠内容","placeholder":"例如，指定饮品第二杯半价"},{"key":"dates","label":"活动日期","placeholder":"填开始和结束日期"},{"key":"conditions","label":"参加条件","placeholder":"填适用人群、时段和次数限制"}]},
+      "name": "限时活动",
+      "goal": "offer",
+      "summary": "展示实际商品或服务，活动范围、日期和条件由商家填写。",
+      "shots": [
+        "品",
+        "惠",
+        "服",
+        "门"
+      ],
+      "music": "my-music-c3474c7ac71a62d74a9",
+      "style": "wg-014",
+      "voice": "Vivian",
+      "tone": "bright",
+      "headline": "这次活动，怎么参加"
+    },
+    {
+      "group": "sale",
+      "id": "first-order",
+      "guide": {"title":"介绍新客优惠","how":"带新客走一遍流程，说清优惠怎么用。","opening":"第一次到店，怎么用上新客优惠？","steps":["找到店门","体验服务","新客优惠","店里环境"],"fields":[{"key":"offer","label":"新客能享受什么","placeholder":"例如，首次体验可领一份试用装"},{"key":"conditions","label":"谁能用、怎么用","placeholder":"填新客范围、有效期和领取方式"}]},
+      "name": "新客首次体验",
+      "goal": "offer",
+      "summary": "适合有真实新客规则的店，讲清项目、流程和预约方式。",
+      "shots": [
+        "门",
+        "服",
+        "惠",
+        "境"
+      ],
+      "music": "my-music-593a23fdbacaa38adaa",
+      "style": "wg-visit",
+      "voice": "Serena",
+      "tone": "warm",
+      "headline": "第一次来，可以先体验什么"
+    },
+    {
+      "group": "sale",
+      "id": "repeat",
+      "guide": {"title":"推荐老顾客再来试试","how":"给来过的顾客看看，下次还有什么值得试。","opening":"上回试过了？这次换个花样。","steps":["推荐单品","特色细节","使用演示","顾客感受"],"fields":[{"key":"product","label":"推荐老客试什么","placeholder":"例如，换季新出的桂花拿铁"},{"key":"feature","label":"这次有什么不同","placeholder":"例如，用桂花蜜替代原来的焦糖"}]},
+      "name": "再次到店推荐",
+      "goal": "product",
+      "summary": "把适合再次体验的产品和原因讲清楚，顾客反馈须有授权。",
+      "shots": [
+        "品",
+        "细",
+        "服",
+        "评"
+      ],
+      "music": "my-music-782c2307b32afae536f6",
+      "style": "wg-visit",
+      "voice": "Serena",
+      "tone": "natural",
+      "headline": "下次来，可以试试这一款"
+    },
+    {
+      "group": "sale",
+      "id": "launch",
+      "guide": {"title":"给新品亮个相","how":"拍清新品的样子、特色和用法。","opening":"今天新到的这款，先带你看个仔细。","steps":["新品亮相","近拍特色","使用方法","店员介绍"],"fields":[{"key":"product","label":"新品名称","placeholder":"例如，可折叠露营桌"},{"key":"feature","label":"新品特色和用法","placeholder":"例如，桌腿收起后能放进后备箱"}]},
+      "name": "新品上架",
+      "goal": "product",
+      "summary": "用开箱、陈列和特色细节展示本次上新的实物。",
+      "shots": [
+        "品",
+        "细",
+        "做",
+        "服"
+      ],
+      "music": "my-music-fe07b8044b3aaa461c7",
+      "style": "wg-014",
+      "voice": "Vivian",
+      "tone": "bright",
+      "headline": "这次上新，先看实物"
+    },
+    {
+      "group": "sale",
+      "id": "booking",
+      "guide": {"title":"教顾客怎么预约","how":"先看环境和服务，再讲怎么约时间。","opening":"想来之前先约个时间？我教你怎么约。","steps":["认门头","店内环境","服务过程","预约办法"],"fields":[{"key":"service","label":"预约什么项目","placeholder":"例如，周末亲子陶艺课"},{"key":"method","label":"怎么预约","placeholder":"例如，提前一天到店里选时段"}]},
+      "name": "预约到店",
+      "goal": "service",
+      "summary": "展示服务和环境，结尾引导询问时段或到店信息。",
+      "shots": [
+        "门",
+        "境",
+        "服",
+        "细"
+      ],
+      "music": "my-music-3604bd8fc888a6961a7",
+      "style": "wg-visit",
+      "voice": "Serena",
+      "tone": "warm",
+      "headline": "想来体验，怎么预约"
+    },
+    {
+      "group": "sale",
+      "id": "review",
+      "guide": {"title":"听听顾客怎么说","how":"经顾客同意后，把真实评价配上店内实拍。","opening":"来过的顾客怎么说？听听这段原话。","steps":["顾客原话","体验项目","服务过程","门店位置"],"fields":[{"key":"service","label":"顾客体验了什么","placeholder":"例如，西装改袖长"},{"key":"quote","label":"顾客同意公开的原话","placeholder":"粘贴真实评价，隐去姓名和联系方式"}]},
+      "name": "真实顾客反馈",
+      "goal": "story",
+      "summary": "用获授权的顾客体验原话配实拍，避免编写顾客评价。",
+      "shots": [
+        "评",
+        "品",
+        "服",
+        "门"
+      ],
+      "music": "my-music-17c584f62ca07865ce3",
+      "style": "wg-023",
+      "voice": "Serena",
+      "tone": "warm",
+      "headline": "听听真实到店体验"
+    },
+    {
+      "group": "industry",
+      "id": "restaurant",
+      "guide": {"title":"介绍招牌菜","how":"从下锅拍到上桌，看看招牌菜是怎么做的。","opening":"这道招牌菜，刚出锅是什么样？","industry":"餐饮 餐厅 美食 小吃 烧烤 火锅 饭店 酒楼 饭馆 农家乐 特色菜 家常菜 私房菜 中餐 西餐 快餐 夜宵 面馆 饺子 川菜 湘菜","steps":["掌勺下锅","锅里特写","起锅上桌","用餐环境","门头"],"fields":[{"key":"dish","label":"招牌菜名","placeholder":"例如，汽锅鸡"},{"key":"feature","label":"这道菜的特色","placeholder":"例如，用蒸汽慢慢炖，汤清味鲜"}]},
+      "name": "餐饮出锅上桌",
+      "goal": "product",
+      "summary": "拍齐备料、制作、上桌和用餐环境，优先选动作连贯的画面。",
+      "shots": [
+        "做",
+        "细",
+        "品",
+        "境",
+        "门"
+      ],
+      "music": "my-music-d78b27c5efab74e796a",
+      "style": "wg-014",
+      "voice": "Vivian",
+      "tone": "bright",
+      "headline": "这一口，从后厨做到桌上"
+    },
+    {
+      "group": "industry",
+      "id": "hotel",
+      "guide": {"title":"带客人看客房","how":"从大堂走进房间，看看床铺和房内设施。","opening":"订房之前，先跟我看看房间里面。","industry":"酒店 民宿 宾馆 住宿 旅店 客栈 旅馆","steps":["酒店门口","大堂","走进客房","房间设施","前台接待"],"fields":[{"key":"room","label":"房型名称","placeholder":"例如，庭院双床房"},{"key":"feature","label":"房间特色","placeholder":"例如，带独立小院，窗边有茶桌"}]},
+      "name": "酒店民宿看房",
+      "goal": "visit",
+      "summary": "用入口、公共区和实际拍到的房型介绍住宿体验。",
+      "shots": [
+        "门",
+        "境",
+        "房",
+        "细",
+        "服"
+      ],
+      "music": "my-music-c1d7e13c5aa5fadf330",
+      "style": "wg-visit",
+      "voice": "Serena",
+      "tone": "warm",
+      "headline": "入住前，先看看这里"
+    },
+    {
+      "group": "industry",
+      "id": "coffee",
+      "guide": {"title":"拍咖啡和刚出炉的点心","how":"拍手冲、拉花或烘焙，再看看成品。","opening":"刚做好的这一份，你想来尝尝吗？","industry":"咖啡 甜品 烘焙 面包 蛋糕 西点 茶饮 奶茶","steps":["动手做","近拍手法","成品","店内环境"],"fields":[{"key":"product","label":"咖啡或点心名称","placeholder":"例如，橙香手冲咖啡"},{"key":"feature","label":"口味或做法","placeholder":"例如，喝起来有淡淡的橙皮香"}]},
+      "name": "咖啡烘焙制作",
+      "goal": "product",
+      "summary": "以手冲、拉花或出炉画面带到成品和店里环境。",
+      "shots": [
+        "做",
+        "细",
+        "品",
+        "境"
+      ],
+      "music": "my-music-e7fab87ec699fbb94e0a",
+      "style": "wg-visit",
+      "voice": "Serena",
+      "tone": "relaxed",
+      "headline": "从第一步，做到这一口"
+    },
+    {
+      "group": "industry",
+      "id": "beauty",
+      "guide": {"title":"到店体验一次护理","how":"拍进店接待、用的工具和护理过程。","opening":"第一次来做护理，都有哪些步骤？","industry":"美业 美容 美发 美甲 美睫 理发 皮肤护理 造型","steps":["门头","接待","工具","护理过程","店里环境"],"fields":[{"key":"service","label":"护理项目","placeholder":"例如，手部护理"},{"key":"process","label":"护理步骤","placeholder":"例如，先清洁双手，再涂护手霜"}]},
+      "name": "美业服务体验",
+      "goal": "service",
+      "summary": "展示实际服务步骤和工具，效果与承诺按已核实信息写。",
+      "shots": [
+        "门",
+        "服",
+        "细",
+        "做",
+        "境"
+      ],
+      "music": "my-music-782c2307b32afae536f6",
+      "style": "wg-023",
+      "voice": "Serena",
+      "tone": "warm",
+      "headline": "跟着看看这次护理怎么做"
+    },
+    {
+      "group": "industry",
+      "id": "fashion",
+      "guide": {"title":"试穿给顾客看","how":"拍面料和上身效果，再换个搭配给人看。","opening":"这件穿上身是什么样？我来试一下。","industry":"服饰 服装 服装店 男装 女装 鞋帽 穿搭 童装","steps":["挑一件衣服","面料细节","上身试穿","整身搭配"],"fields":[{"key":"product","label":"试穿哪一款","placeholder":"例如，亚麻短袖衬衫"},{"key":"styling","label":"版型和搭配","placeholder":"例如，宽松落肩，适合配直筒裤"}]},
+      "name": "服装搭配与试穿",
+      "goal": "product",
+      "summary": "用同款试穿、面料与搭配对比讲清选择。",
+      "shots": [
+        "品",
+        "细",
+        "穿",
+        "品"
+      ],
+      "music": "my-music-bd19ba90c784de2e944",
+      "style": "wg-014",
+      "voice": "Vivian",
+      "tone": "bright",
+      "headline": "这套上身，搭给你看"
+    },
+    {
+      "group": "industry",
+      "id": "fresh",
+      "guide": {"title":"看看今天到的鲜货","how":"拍到货、分拣和上架，顺便教顾客怎么挑。","opening":"今天到了些什么？咱们一块儿挑挑。","industry":"生鲜 水果 蔬菜 果蔬 海鲜 水产 农产品 菜市场","steps":["到货分拣","近拍鲜货","摆上货架","帮顾客挑选"],"fields":[{"key":"product","label":"这批鲜货是什么","placeholder":"例如，今天到店的本地草莓"},{"key":"tip","label":"特点和挑选方法","placeholder":"例如，挑果蒂鲜绿、果面饱满的"}]},
+      "name": "生鲜到货和挑选",
+      "goal": "product",
+      "summary": "从到货、分拣到陈列，每一段用真实批次实拍。",
+      "shots": [
+        "做",
+        "细",
+        "品",
+        "服"
+      ],
+      "music": "my-music-f4309d4b90b8cf476b7",
+      "style": "wg-014",
+      "voice": "Dylan",
+      "tone": "bright",
+      "headline": "这批生鲜到店，怎么挑"
+    },
+    {
+      "group": "industry",
+      "id": "pets",
+      "guide": {"title":"记录宠物到店的一天","how":"主人同意后，拍下准备、护理和接回的过程。","opening":"小家伙到店以后，先做什么呢？","industry":"宠物 猫舍 犬舍 萌宠","steps":["店内环境","接待宠物","准备工具","护理过程","护理后"],"fields":[{"key":"service","label":"宠物来做什么","placeholder":"例如，长毛猫梳毛"},{"key":"process","label":"实际照护过程","placeholder":"例如，先让猫熟悉环境，再分区梳毛"}]},
+      "name": "宠物服务记录",
+      "goal": "service",
+      "summary": "用获授权的服务过程展示准备、护理到交接。",
+      "shots": [
+        "境",
+        "服",
+        "细",
+        "做",
+        "品"
+      ],
+      "music": "my-music-def206f128e57899978",
+      "style": "wg-visit",
+      "voice": "Serena",
+      "tone": "warm",
+      "headline": "看看毛孩子怎么做护理"
+    },
+    {
+      "group": "industry",
+      "id": "housekeeping",
+      "guide": {"title":"看看上门保洁怎么做","how":"同一个地方，拍下打扫前、清洁时和完工后。","opening":"这个角落怎么打扫？带你从头看一遍。","industry":"家政 保洁 清洁","steps":["打扫前","清洁过程","边角细节","打扫后","客户验收"],"fields":[{"key":"area","label":"保洁范围","placeholder":"例如，厨房灶台和墙面"},{"key":"process","label":"怎么清洁和验收","placeholder":"例如，分区去油，擦干后请住户检查"}]},
+      "name": "家政上门流程",
+      "goal": "service",
+      "summary": "用同一现场的准备、清洁和交接记录服务。",
+      "shots": [
+        "旧",
+        "做",
+        "细",
+        "品",
+        "服"
+      ],
+      "music": "my-music-9fb98d133678e0d2fdf",
+      "style": "wg-000",
+      "voice": "Uncle_fu",
+      "tone": "steady",
+      "headline": "一次上门服务，怎么做完"
+    },
+    {
+      "group": "industry",
+      "id": "laundry",
+      "guide": {"title":"看看衣服怎么洗护","how":"从检查衣物拍到清洗、熨烫和交还。","opening":"一件衣服送到店里，洗之前要先看哪里？","industry":"洗护 干洗 洗衣 洗涤","steps":["检查衣物","登记收衣","洗护熨烫","整理好的衣服"],"fields":[{"key":"garment","label":"洗护的衣物","placeholder":"例如，羊毛大衣"},{"key":"process","label":"洗护要点","placeholder":"例如，先核对洗标，再单独处理领口"}]},
+      "name": "洗衣护理全过程",
+      "goal": "service",
+      "summary": "从衣物检查、实拍处理到整理交付，解释适用范围。",
+      "shots": [
+        "细",
+        "服",
+        "做",
+        "品"
+      ],
+      "music": "my-music-3604bd8fc888a6961a7",
+      "style": "wg-000",
+      "voice": "Uncle_fu",
+      "tone": "steady",
+      "headline": "一件衣物送来，会经历什么"
+    },
+    {
+      "group": "industry",
+      "id": "laundry-pickup",
+      "guide": {"title":"衣服怎么送洗和取回","how":"展示收衣、登记、洗护和取衣的步骤。","opening":"衣服送过来以后，怎么认领、怎么取？","industry":"洗护 干洗 洗衣 洗涤","steps":["接收衣物","核对标签","洗护过程","打包归还"],"fields":[{"key":"dropoff","label":"衣服怎么送洗","placeholder":"例如，到前台登记衣物，留好取衣单"},{"key":"pickup","label":"怎么取回","placeholder":"例如，收到通知后凭取衣单到店取"}]},
+      "name": "洗护取送与验收",
+      "goal": "service",
+      "summary": "拍接收、记录、护理和交付，介绍实际支持的取送方式。",
+      "shots": [
+        "服",
+        "细",
+        "做",
+        "品"
+      ],
+      "music": "my-music-f4309d4b90b8cf476b7",
+      "style": "wg-visit",
+      "voice": "Dylan",
+      "tone": "natural",
+      "headline": "洗护从收件到取件"
+    },
+    {
+      "group": "industry",
+      "id": "used-car",
+      "guide": {"title":"带顾客看二手车","how":"从车身拍到内饰，展示能核实的车况。","opening":"看二手车，先跟我把这辆车看一圈。","industry":"二手车 车行 汽车销售","steps":["车身外观","内饰细节","车内空间","车况展示","现场看车"],"fields":[{"key":"vehicle","label":"车型和年份","placeholder":"填车辆品牌、车型和上牌年份"},{"key":"condition","label":"已核实的车况","placeholder":"填表显里程、检测记录和已知瑕疵"}]},
+      "name": "二手车实拍验看",
+      "goal": "product",
+      "summary": "逐镜展示外观、内饰和可核实的车况细节。",
+      "shots": [
+        "品",
+        "细",
+        "境",
+        "细",
+        "服"
+      ],
+      "music": "my-music-dedc296476dda001041",
+      "style": "wg-000",
+      "voice": "Uncle_fu",
+      "tone": "steady",
+      "headline": "看这台车，先看这几个地方"
+    },
+    {
+      "group": "industry",
+      "id": "tour",
+      "guide": {"title":"带游客走一条路线","how":"沿着实际路线拍入口、景点和沿途风景。","opening":"第一次来这儿玩，怎么走比较顺？","industry":"旅游 景区 文旅 旅行社 导游 景点 观光","steps":["景点入口","沿途风景","近拍特色","下一站","夜景"],"fields":[{"key":"route","label":"路线怎么走","placeholder":"例如，从南门出发，沿湖走到观景台"},{"key":"highlight","label":"沿途看点","placeholder":"例如，木桥边能看到远山倒影"}]},
+      "name": "本地旅游带逛",
+      "goal": "visit",
+      "summary": "使用实际路线、入口与景点素材，按可确认的行程编排。",
+      "shots": [
+        "门",
+        "境",
+        "细",
+        "境",
+        "夜"
+      ],
+      "music": "my-music-bd19ba90c784de2e944",
+      "style": "wg-visit",
+      "voice": "Dylan",
+      "tone": "curious",
+      "headline": "第一次来，跟着这条路线逛"
+    },
+    {
+      "group": "industry",
+      "id": "factory",
+      "guide": {"title":"带人参观工厂","how":"从原料进车间拍到做成成品、装箱发货。","opening":"走进车间，看看它是怎么做出来的。","industry":"工厂 加工厂 工业 生产制造 制造 车间","steps":["车间全景","加工过程","检查细节","成品","装车发货"],"fields":[{"key":"product","label":"工厂生产什么","placeholder":"例如，实木餐桌"},{"key":"process","label":"主要生产步骤","placeholder":"例如，选木料、切割、打磨、组装"}]},
+      "name": "工厂与车间实拍",
+      "goal": "service",
+      "summary": "依原料、工序、检验和出货组织，资质使用已确认的资料。",
+      "shots": [
+        "境",
+        "做",
+        "细",
+        "品",
+        "服"
+      ],
+      "music": "my-music-d78b27c5efab74e796a",
+      "style": "wg-000",
+      "voice": "Uncle_fu",
+      "tone": "steady",
+      "headline": "从车间到出货，带你看一遍"
+    },
+    {
+      "group": "industry",
+      "id": "factory-qc",
+      "guide": {"title":"看看出厂前怎么检查","how":"近拍检查细节，再拍打包和发货。","opening":"装箱之前，这几处是怎么检查的？","industry":"工厂 加工厂 工业 制造 质检 车间","steps":["检查细节","实测过程","包装发货","成品展示"],"fields":[{"key":"product","label":"检查什么产品","placeholder":"例如，保温杯"},{"key":"check","label":"怎么检查","placeholder":"例如，装水拧紧杯盖，倒置检查渗漏"}]},
+      "name": "质检与包装记录",
+      "goal": "service",
+      "summary": "用真实检验和包装视频讲质量细节和交付过程。",
+      "shots": [
+        "细",
+        "做",
+        "服",
+        "品"
+      ],
+      "music": "my-music-9ad63b2258585c38295c",
+      "style": "wg-000",
+      "voice": "Uncle_fu",
+      "tone": "steady",
+      "headline": "一批产品，怎么验收和打包"
+    },
+    {
+      "group": "industry",
+      "id": "live",
+      "guide": {"title":"截一段直播演示","how":"挑出有权使用的直播片段，展示产品怎么用。","opening":"刚才没看清用法？咱们再看一遍。","industry":"直播 带货","steps":["主播出镜","亮出产品","上手演示","近拍细节","现场答疑"],"fields":[{"key":"product","label":"直播演示的产品","placeholder":"例如，便携榨汁杯"},{"key":"demo","label":"演示了什么用法","placeholder":"例如，放入切好的水果，加水搅打"}]},
+      "name": "直播精华与产品演示",
+      "goal": "product",
+      "summary": "用获授权的口播和实物操作节选，保留可核对的信息。",
+      "shots": [
+        "人",
+        "品",
+        "做",
+        "细",
+        "服"
+      ],
+      "music": "my-music-3c237306a1ca631c0b2",
+      "style": "wg-014",
+      "voice": "Vivian",
+      "tone": "bright",
+      "headline": "把直播这段演示讲明白"
+    },
+    {
+      "group": "industry",
+      "id": "unboxing",
+      "guide": {"title":"拆开包裹给顾客看","how":"从拆箱开始，拍清里面有什么、怎么用。","opening":"收到包裹打开以后，里面都有什么？","industry":"电商 网店 网购 带货","steps":["收到包裹","拆开包装","近拍细节","上手体验"],"fields":[{"key":"contents","label":"包裹里有什么","placeholder":"例如，手冲壶、滤杯和滤纸"},{"key":"usage","label":"拆开后怎么用","placeholder":"例如，把滤纸放进滤杯，先用热水润湿"}]},
+      "name": "电商实物开箱",
+      "goal": "product",
+      "summary": "使用真实收货、拆封、细节和使用画面。",
+      "shots": [
+        "品",
+        "做",
+        "细",
+        "服"
+      ],
+      "music": "my-music-45e7746a0f05f414115",
+      "style": "wg-014",
+      "voice": "Vivian",
+      "tone": "curious",
+      "headline": "打开包装，看看实物"
+    },
+    {
+      "group": "industry",
+      "id": "course",
+      "guide": {"title":"带大家体验一节课","how":"看看上课的地方，再拍老师示范和学员练习。","opening":"第一节课怎么上？带你进去看看。","industry":"教育 运动 培训 健身 瑜伽 课程 体育 舞蹈 教学","steps":["场馆门口","教室环境","老师讲解","学员练习","动作细节"],"fields":[{"key":"lesson","label":"课程和适合人群","placeholder":"例如，给初学者的水彩课"},{"key":"practice","label":"这节课练什么","placeholder":"例如，先练调色，再画一片树叶"}]},
+      "name": "课程或运动体验",
+      "goal": "service",
+      "summary": "展示实际场地和教学过程，按已核实信息写适用条件。",
+      "shots": [
+        "门",
+        "境",
+        "服",
+        "做",
+        "细"
+      ],
+      "music": "my-music-593a23fdbacaa38adaa",
+      "style": "wg-visit",
+      "voice": "Dylan",
+      "tone": "bright",
+      "headline": "第一次体验，会做些什么"
+    },
+    {
+      "group": "industry",
+      "id": "retail",
+      "guide": {"title":"到店挑一件好物","how":"从货架拍到实物细节，再给顾客试用看看。","opening":"逛到这一排，先看看这件怎么用。","industry":"零售 商超 超市 百货 商店 便利店 精品店","steps":["门店橱窗","店里货架","挑件商品","近拍细节","店员演示"],"fields":[{"key":"product","label":"推荐哪件商品","placeholder":"例如，便携折叠伞"},{"key":"feature","label":"挑选时看什么","placeholder":"例如，收起来很短，放得进小挎包"}]},
+      "name": "零售到店选购",
+      "goal": "product",
+      "summary": "从橱窗或货架进入，选陈列、试用及收尾服务。",
+      "shots": [
+        "门",
+        "境",
+        "品",
+        "细",
+        "服"
+      ],
+      "music": "my-music-e7fab87ec699fbb94e0a",
+      "style": "wg-visit",
+      "voice": "Serena",
+      "tone": "natural",
+      "headline": "进店逛一圈，看看怎么挑"
+    },
+    {
+      "group": "traffic",
+      "id": "local-gem",
+      "series": "merchant-20261215",
+      "guide": {"title":"本地隐藏好店","how":"从认路的标志，带到店里最值得看的一处。","opening":"在这条街上，你注意过这扇门吗？","steps":["街边认路","走进店里","停在特色细节","迎客收尾"],"fields":[{"key":"location","label":"店在什么地方","placeholder":"填商圈、路口或好认的地标"},{"key":"highlight","label":"最值得看的一处","placeholder":"例如，进门能看见小院里的木廊"}]},
+      "name": "本地隐藏好店",
+      "goal": "visit",
+      "summary": "以本地路过者的视角留一个悬念，再用实拍或店主填写的特色揭晓。地名、路线和口碑须经确认。",
+      "shots": [
+        "门",
+        "境",
+        "细",
+        "服"
+      ],
+      "music": "my-music-e7fab87ec699fbb94e0a",
+      "style": "wg-visit",
+      "voice": "Dylan",
+      "tone": "curious",
+      "headline": "转进来，看看这家店"
+    },
+    {
+      "group": "traffic",
+      "id": "visiting-friends",
+      "series": "merchant-20261215",
+      "guide": {"title":"外地朋友来了去哪儿","how":"从朋友的喜好说起，给出带他来这里的理由。","opening":"外地朋友来了，第一站你会带他去哪儿？","steps":["门口碰面","进门招呼","找处落座","介绍特色","近看细节"],"fields":[{"key":"visitors","label":"招待什么样的朋友","placeholder":"例如，第一次到本地玩的大学同学"},{"key":"plan","label":"想带他们体验什么","placeholder":"填本店能安排的体验或想推荐的菜"}]},
+      "name": "外地朋友来了去哪儿",
+      "goal": "visit",
+      "summary": "围绕来客喜好安排一次到店体验，讲清朋友来了可以做什么。只讲有依据的特色，不编造接待经历和顾客评价。",
+      "shots": [
+        "门",
+        "服",
+        "境",
+        "品",
+        "细"
+      ],
+      "music": "my-music-3604bd8fc888a6961a7",
+      "style": "wg-000",
+      "voice": "Dylan",
+      "tone": "warm",
+      "headline": "朋友来了，带他去哪儿"
+    },
+    {
+      "group": "traffic",
+      "id": "weekend",
+      "series": "merchant-20261215",
+      "guide": {"title":"周末不知道去哪儿","how":"从周末想做的事开始，带顾客看看怎么安排。","opening":"这个周末，你想怎么过？","steps":["最放松的角落","进店路线","体验活动","感受细节","店内全景"],"fields":[{"key":"activity","label":"周末可以做什么","placeholder":"例如，在院子里喝茶、聊天"},{"key":"hours","label":"开放时间和参加条件","placeholder":"填周末实际时段，是否需要预约"}]},
+      "name": "周末不知道去哪儿",
+      "goal": "visit",
+      "summary": "用周末的一个小愿望引入，展示进店后的具体体验。仅在店主确认后提活动、开放时间和参加条件。",
+      "shots": [
+        "境",
+        "门",
+        "服",
+        "细",
+        "境"
+      ],
+      "music": "my-music-def206f128e57899978",
+      "style": "wg-023",
+      "voice": "Serena",
+      "tone": "relaxed",
+      "headline": "这个周末，去哪里"
+    },
+    {
+      "group": "traffic",
+      "id": "surprise-visit",
+      "series": "merchant-20261215",
+      "guide": {"title":"反差探店","how":"门外和门里各拍一段，带顾客看进门后的变化。","opening":"你猜，推开这扇门会看见什么？","steps":["门外一瞥","推门揭晓","走近细节","拉开看全貌"],"fields":[{"key":"outside","label":"从外面看是什么样","placeholder":"例如，街边的一扇小木门"},{"key":"inside","label":"进门后有什么惊喜","placeholder":"例如，里面是一整个露天院子"}]},
+      "name": "反差探店",
+      "goal": "visit",
+      "summary": "用门外到门里的视觉变化制造悬念，后面揭晓差别。只写能看见或老板确认的反差，不夸大面积和档次。",
+      "shots": [
+        "门",
+        "境",
+        "细",
+        "境"
+      ],
+      "music": "my-music-fe07b8044b3aaa461c7",
+      "style": "wg-014",
+      "voice": "Vivian",
+      "tone": "curious",
+      "headline": "这扇门里有什么"
+    },
+    {
+      "group": "traffic",
+      "id": "immersive-visit",
+      "series": "merchant-20261215",
+      "musicOnly": true,
+      "guide": {"title":"沉浸式探店","how":"不用旁白，让画面跟着音乐带顾客进店。","opening":"跟着音乐，安静地逛一圈。","steps":["推门进店","空间全景","光影细节","动作近景","灯下收尾"],"fields":[{"key":"focus","label":"最想留住的画面","placeholder":"例如，木门、陶罐流水、廊下的灯"},{"key":"mood","label":"想要什么氛围","placeholder":"例如，安静、松弛、适合慢逛"}]},
+      "name": "沉浸式探店",
+      "goal": "visit",
+      "summary": "沿着进店路线从全景过渡到细节，动作和空间衔接自然。让画面本身讲故事，优先采用老板标出的重点和氛围。",
+      "shots": [
+        "门",
+        "境",
+        "细",
+        "做",
+        "夜"
+      ],
+      "music": "my-music-17c584f62ca07865ce3",
+      "style": "wg-023",
+      "voice": "Serena",
+      "tone": "relaxed",
+      "headline": "跟着音乐逛一圈"
+    },
+    {
+      "group": "sale",
+      "id": "meal-budget",
+      "series": "merchant-20261215",
+      "guide": {"title":"100元能吃什么","how":"填一个真实预算，讲清几个人能点哪些菜。","opening":"给你一份预算，你会怎么点这一桌？","industry":"餐饮 餐厅 美食 小吃 烧烤 火锅 饭店 酒楼 饭馆 农家乐 特色菜 家常菜 私房菜 中餐 西餐 夜宵 川菜 湘菜","steps":["看菜单","看搭配","单品细节","用餐位置","到店入口"],"fields":[{"key":"budget","label":"预算和用餐人数","placeholder":"填实际预算，注明总价还是每人预算"},{"key":"menu","label":"可点的菜和价格","placeholder":"填菜名、份量和实际单价"},{"key":"conditions","label":"适用条件","placeholder":"填供应时段、额外费用或限制"}]},
+      "name": "按预算点菜",
+      "goal": "offer",
+      "summary": "模板标题里的金额仅作选题示例。按老板填写的真实预算、菜品单价与适用条件介绍点法。缺价格时略去金额，不猜总价、人均、折扣或套餐。",
+      "shots": [
+        "惠",
+        "品",
+        "细",
+        "境",
+        "门"
+      ],
+      "music": "my-music-bd19ba90c784de2e944",
+      "style": "wg-014",
+      "voice": "Vivian",
+      "tone": "bright",
+      "headline": "按预算，怎么点菜"
+    },
+    {
+      "group": "sale",
+      "id": "meal-for-two",
+      "series": "merchant-20261215",
+      "guide": {"title":"两个人怎么点","how":"按人数和口味，介绍菜与菜怎么搭配。","opening":"两个人下馆子，怎么点才合口味？","industry":"餐饮 餐厅 美食 小吃 烧烤 火锅 饭店 酒楼 饭馆 农家乐 特色菜 家常菜 私房菜 中餐 西餐 夜宵 川菜 湘菜","steps":["找到座位","推荐主菜","近看口感","看看搭配","点菜收尾"],"fields":[{"key":"party","label":"几个人、喜欢什么口味","placeholder":"例如，两个人，一位不吃辣"},{"key":"pairing","label":"建议怎么搭配","placeholder":"填真实菜名、份量和搭配理由"}]},
+      "name": "两个人怎么点",
+      "goal": "product",
+      "summary": "先说顾客的口味和人数，再讲为什么这样搭配。以填写的人数为准，缺菜名时给出询问口味的建议，不假定套餐、份量或价格。",
+      "shots": [
+        "境",
+        "品",
+        "细",
+        "品",
+        "服"
+      ],
+      "music": "my-music-593a23fdbacaa38adaa",
+      "style": "wg-visit",
+      "voice": "Dylan",
+      "tone": "natural",
+      "headline": "这一桌怎么搭配"
+    },
+    {
+      "group": "sale",
+      "id": "three-dishes",
+      "series": "merchant-20261215",
+      "guide": {"title":"老板推荐必点三道菜","how":"每道菜说一个亮点，让客人更好选。","opening":"头一回来，想听听老板怎么点菜吗？","industry":"餐饮 餐厅 美食 小吃 烧烤 火锅 饭店 酒楼 饭馆 农家乐 特色菜 家常菜 私房菜 中餐 西餐 夜宵 川菜 湘菜","steps":["老板推荐","第一道","第二道","第三道","用餐全景"],"fields":[{"key":"first","label":"第一道菜和特色","placeholder":"填菜名、口感或做法"},{"key":"second","label":"第二道菜和特色","placeholder":"填菜名和推荐理由"},{"key":"third","label":"第三道菜和特色","placeholder":"填菜名和适合的口味"}]},
+      "name": "老板推荐必点三道菜",
+      "goal": "product",
+      "summary": "按店主填写的顺序介绍每道菜的特色，突出各自差别。只讲已核实的菜名，资料不足时少讲几道，标题和旁白不凑数量、不编销量。",
+      "shots": [
+        "人",
+        "品",
+        "细",
+        "品",
+        "境"
+      ],
+      "music": "my-music-d78b27c5efab74e796a",
+      "style": "wg-014",
+      "voice": "Vivian",
+      "tone": "bright",
+      "headline": "老板推荐怎么点"
+    },
+    {
+      "group": "sale",
+      "id": "birthday-party",
+      "series": "merchant-20261215",
+      "guide": {"title":"生日聚会怎么安排","how":"告诉顾客能坐几个人，庆生要提前准备什么。","opening":"想在这里过生日，提前要问清哪些事？","industry":"餐饮 餐厅 美食 小吃 烧烤 火锅 饭店 酒楼 饭馆 农家乐 特色菜 家常菜 私房菜 中餐 西餐 夜宵 川菜 湘菜","steps":["聚会座位","桌面细节","接待过程","餐食或布置","门口会合"],"fields":[{"key":"capacity","label":"位置和可坐人数","placeholder":"填桌型、容纳人数，是否有包间"},{"key":"service","label":"能提供哪些生日服务","placeholder":"填布置、蛋糕规定和收费条件"},{"key":"booking","label":"怎么提前订","placeholder":"填预订方式和提前多久联系"}]},
+      "name": "生日聚会怎么安排",
+      "goal": "service",
+      "summary": "围绕生日聚会，讲实际能坐多少人、有哪些服务以及如何安排。包间、布置、蛋糕、费用和赠送项目只按确认的条件写。",
+      "shots": [
+        "境",
+        "细",
+        "服",
+        "品",
+        "门"
+      ],
+      "music": "my-music-782c2307b32afae536f6",
+      "style": "wg-016",
+      "voice": "Vivian",
+      "tone": "warm",
+      "headline": "一起过生日"
+    },
+    {
+      "group": "sale",
+      "id": "family-meal",
+      "series": "merchant-20261215",
+      "guide": {"title":"带爸妈来吃饭","how":"从爸妈爱吃什么、坐哪里舒服讲起。","opening":"跟爸妈出来吃饭，你先看菜单还是先找座位？","industry":"餐饮 餐厅 美食 小吃 烧烤 火锅 饭店 酒楼 饭馆 农家乐 特色菜 家常菜 私房菜 中餐 西餐 夜宵 川菜 湘菜","steps":["进门路线","选座位","介绍家人爱吃的菜","菜品细节","点菜招呼"],"fields":[{"key":"dishes","label":"爸妈喜欢的口味和菜","placeholder":"填菜名和可提供的口味选择"},{"key":"access","label":"进店和落座方便吗","placeholder":"填楼层、台阶、座位等实际情况"}]},
+      "name": "带爸妈来吃饭",
+      "goal": "visit",
+      "summary": "从家人聚餐的需求切入，介绍合适的口味和进店便利。只用店主确认的菜品、调味方式和设施，不作健康、无障碍或停车保证。",
+      "shots": [
+        "门",
+        "境",
+        "品",
+        "细",
+        "服"
+      ],
+      "music": "my-music-c1d7e13c5aa5fadf330",
+      "style": "wg-023",
+      "voice": "Serena",
+      "tone": "warm",
+      "headline": "陪爸妈吃顿饭"
+    },
+    {
+      "group": "sale",
+      "id": "team-meal",
+      "series": "merchant-20261215",
+      "guide": {"title":"公司聚餐好去处","how":"帮负责订餐的同事问清桌数、餐标和停车。","opening":"轮到你订聚餐，最想先问清哪件事？","industry":"餐饮 餐厅 美食 小吃 烧烤 火锅 饭店 酒楼 饭馆 农家乐 特色菜 家常菜 私房菜 中餐 西餐 夜宵 川菜 湘菜","steps":["餐区全景","桌数与布置","餐食搭配","到店位置","认路标志"],"fields":[{"key":"capacity","label":"能接待多少人","placeholder":"填可用桌数、座位和预订要求"},{"key":"menu","label":"餐标和适用条件","placeholder":"注明每桌或每人价格、含哪些菜"},{"key":"parking","label":"开车来怎么停","placeholder":"填停车位置、收费和可用时段"}]},
+      "name": "公司聚餐好去处",
+      "goal": "service",
+      "summary": "依次回应人数、餐标、交通等团体聚餐的实际问题。容纳人数、价格、包场和停车只按已核实的资料讲，未知条件请顾客提前确认。",
+      "shots": [
+        "境",
+        "服",
+        "品",
+        "门",
+        "细"
+      ],
+      "music": "my-music-9fb98d133678e0d2fdf",
+      "style": "wg-000",
+      "voice": "Uncle_fu",
+      "tone": "steady",
+      "headline": "公司聚餐怎么订"
+    },
+    {
+      "group": "person",
+      "id": "owner-honest",
+      "series": "merchant-20261215",
+      "guide": {"title":"老板说实话","how":"讲一件亲身经历，让大家知道你坚持什么。","opening":"开店这件事，我有句话想直接跟你说。","steps":["老板开场","日常做法","细节佐证","招呼顾客"],"fields":[{"key":"principle","label":"你坚持的原则","placeholder":"填你想对顾客说的一句实在话"},{"key":"example","label":"能举个例子吗","placeholder":"讲一件真正发生过的小事"}]},
+      "name": "老板说实话",
+      "goal": "story",
+      "summary": "用店主口吻说一个坚持和一个支撑它的真实事例。缺少事例时只说确认过的原则，不编顾客对话或个人经历。",
+      "shots": [
+        "人",
+        "做",
+        "细",
+        "服"
+      ],
+      "music": "my-music-3604bd8fc888a6961a7",
+      "style": "wg-visit",
+      "voice": "Dylan",
+      "tone": "natural",
+      "headline": "老板说句心里话"
+    },
+    {
+      "group": "person",
+      "id": "price-story",
+      "series": "merchant-20261215",
+      "guide": {"title":"为什么卖这个价格","how":"从材料、工序和服务讲清钱花在哪里。","opening":"这一份的价格，究竟花在哪儿了？","steps":["看成品","用料细节","关键工序","交付服务"],"fields":[{"key":"product","label":"产品名称和实际售价","placeholder":"填名称、规格和对应价格"},{"key":"reason","label":"钱主要花在哪儿","placeholder":"填用料、工序或包含的服务"}]},
+      "name": "为什么卖这个价格",
+      "goal": "product",
+      "summary": "先介绍产品，再解释实际用料、工艺或服务内容。只引用店主确认的售价和成本，不估算利润、编造价格对比或贬低同行。",
+      "shots": [
+        "品",
+        "细",
+        "做",
+        "服"
+      ],
+      "music": "my-music-dedc296476dda001041",
+      "style": "wg-000",
+      "voice": "Uncle_fu",
+      "tone": "steady",
+      "headline": "这份价格怎么算"
+    },
+    {
+      "group": "person",
+      "id": "buy-less",
+      "series": "merchant-20261215",
+      "guide": {"title":"老板劝你别多买","how":"按照真实需求给建议，帮顾客少买不合适的东西。","opening":"如果只需要这一点，先别急着多买。","steps":["了解需求","看商品","比较细节","老板总结"],"fields":[{"key":"needs","label":"哪种情况容易多买","placeholder":"填顾客的用途、人数或实际需求"},{"key":"advice","label":"怎样选就够了","placeholder":"填推荐数量、搭配和理由"}]},
+      "name": "老板劝你别多买",
+      "goal": "service",
+      "summary": "以店主口吻给出容易多买的场景和够用的方案，解释选择理由。只写可以落实的建议，不编优惠或节省金额。",
+      "shots": [
+        "服",
+        "品",
+        "细",
+        "人"
+      ],
+      "music": "my-music-f4309d4b90b8cf476b7",
+      "style": "wg-visit",
+      "voice": "Dylan",
+      "tone": "natural",
+      "headline": "先别急着多买"
+    },
+    {
+      "group": "person",
+      "id": "shop-years",
+      "series": "merchant-20261215",
+      "guide": {"title":"一家店坚持了多少年","how":"从开店那会儿讲到今天，聊聊哪些事一直在做。","opening":"从开门那天到今天，店里什么变了？","steps":["旧照或门头","今天的店面","一直在做的事","如今的店里","店主收尾"],"fields":[{"key":"since","label":"什么时候开的店","placeholder":"填确切的开店年月或经营年数"},{"key":"change","label":"什么变了，什么没变","placeholder":"填一处变化和一件一直在做的事"}]},
+      "name": "一家店坚持了多少年",
+      "goal": "story",
+      "summary": "用开店时间和变化讲一件持续在做的事。只引用已确认的年份或年数，不自行计算店龄。缺少旧照可以用今天的实拍，不把现拍说成旧画面。",
+      "shots": [
+        "旧",
+        "门",
+        "做",
+        "境",
+        "人"
+      ],
+      "music": "my-music-17c584f62ca07865ce3",
+      "style": "wg-023",
+      "voice": "Uncle_fu",
+      "tone": "warm",
+      "headline": "从开店那天到今天"
+    },
+    {
+      "group": "person",
+      "id": "hidden-work",
+      "series": "merchant-20261215",
+      "guide": {"title":"顾客看不到的细节","how":"带顾客看看交付前多做了哪一步。","opening":"交到你手里之前，我们还会做什么？","steps":["拉近看细节","展示操作","看看结果","交到顾客手中"],"fields":[{"key":"detail","label":"容易被忽略的步骤","placeholder":"例如，打包前再核对一次清单"},{"key":"benefit","label":"这样做对顾客有什么用","placeholder":"填这个步骤能处理的具体问题"}]},
+      "name": "顾客看不到的细节",
+      "goal": "service",
+      "summary": "选一个平常不容易注意的工作细节，说清怎么做、对顾客有什么用。只讲实际流程，不捏造质检数据、卫生等级或效果承诺。",
+      "shots": [
+        "细",
+        "做",
+        "品",
+        "服"
+      ],
+      "music": "my-music-3c237306a1ca631c0b2",
+      "style": "wg-000",
+      "voice": "Dylan",
+      "tone": "steady",
+      "headline": "交到你手里之前"
+    }
+  ]
+}

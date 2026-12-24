@@ -1,0 +1,369 @@
+/* Producer promotion only. Existing talk, shop owner and legacy editors remain separate. */
+#promoView {
+  --promo-ink:#152e28;--promo-green:#075e49;--promo-line:#dce8e2;--promo-tint:#eff8f3;
+  --pu-muted:#567069;--pu-soft:#f6faf8;
+  padding-block:14px 26px;
+}
+#promoView :is(.pu-dock,.shop-flow-panel,.pu-progress,.pu-batch) button {
+  border:1px solid #c2d8ce;background:#fff;color:#175744;border-radius:10px;min-height:40px;
+  font:inherit;font-size:13px;font-weight:650;box-shadow:none;padding:8px 14px;line-height:1.4;
+  transition:background .14s ease,border-color .14s ease,box-shadow .14s ease;
+}
+#promoView :is(.pu-dock,.shop-flow-panel,.pu-progress,.pu-batch) button:hover:not(:disabled){
+  background:#edf8f2;border-color:#6ca896;box-shadow:0 2px 5px #10533f0b;
+}
+#promoView :is(.pu-dock,.shop-flow-panel,.pu-progress,.pu-batch) button:disabled{
+  color:#647a71;background:#eff4f1;border-color:#dce6e0;opacity:1;cursor:not-allowed;
+}
+#promoView :is(.pu-dock,.shop-flow-panel,.pu-batch) button.primary:enabled {
+  background:var(--promo-green);color:white;border-color:var(--promo-green);box-shadow:0 3px 8px #075e491c;
+}
+#promoView :is(.pu-dock,.shop-flow-panel,.pu-batch) button.primary:enabled:hover{background:#034333}
+#promoView :is(.shop-flow-panel,.pu-batch) :is(input:not([type=file],[type=checkbox]),select,textarea){
+  background:white;border:1px solid #cadbd4;border-radius:9px;min-width:0;color:#173930;line-height:1.55;font-size:14px;
+}
+#promoView :is(.shop-flow-panel,.pu-batch) label{color:#365449;font-size:13px}
+#promoView .shop-flow-panel h1{font-size:clamp(22px,2vw,29px);letter-spacing:-.03em}
+#promoView .shop-flow-panel h2{font-size:17px}
+#promoView .shop-flow-panel h1+p{font-size:13px;color:var(--pu-muted);margin:4px 0 0}
+#promoView:not([data-shop-stage=edit]) .promo-top{display:inline-flex;border:0;padding:0}
+#promoView:not([data-shop-stage=edit]) #promoBackHome{min-height:32px;padding:4px 8px;background:transparent;box-shadow:none;border:none}
+#promoView:not([data-shop-stage=edit]) .shop-flow-nav {display:inline-flex;margin:2px 0 16px 14px;padding:0;border:none}
+#promoView .shop-flow-nav button{border:0;background:transparent;color:#435e55;box-shadow:none;font-size:14px}
+#promoView .shop-flow-nav button[aria-current=step]{background:#d9eee4;color:#06523c}
+#promoView .shop-flow-nav button:disabled{opacity:.56}
+#promoView .shop-flow-nav button span{font-size:11px;letter-spacing:.05em;opacity:.8}
+#promoView .shop-flow-nav #shopFlowCurrent{display:none}
+#promoView[data-shop-stage=edit] .shop-flow-nav {margin:6px 0 0;padding:0;gap:2px;border:0}
+#promoView[data-shop-stage=edit] .shop-flow-nav button span{display:none}
+#promoView[data-shop-stage=edit] .shop-flow-nav button{min-height:32px;font-size:13px;padding:5px 10px}
+#promoView[data-shop-stage=edit] .shop-flow-nav button:not(:first-child)::before{content:'›';font-size:15px;color:#6a8f82}
+#promoView[data-shop-stage=edit] .shop-flow-nav button[aria-current=step]{background:transparent}
+#promoView[data-shop-stage=edit] .promo-top{padding-bottom:8px}
+#promoView[data-shop-stage=edit] .promo-tools {padding-block:9px;margin-bottom:12px}
+#promoView[data-shop-stage=edit] .promo-step-nav{padding:0}
+#promoView .shop-flow-panel{
+  padding:clamp(18px,2vw,30px);box-shadow:0 4px 16px #13352705;border-radius:20px;
+}
+#promoView .shop-flow-profile-grid{grid-template-columns:minmax(200px,.85fr) minmax(0,1.7fr);gap:clamp(18px,3vw,40px)}
+#promoView #shopFlowProfiles button {padding:14px 16px;min-width:0}
+#promoView #shopFlowProfiles button strong{font-size:15px}
+#promoView #shopFlowProfiles button small{font-size:12px;line-height:1.6;font-weight:400}
+#promoView #shopFlowProfiles button[aria-pressed=true] {background:#edfaf3;border-color:#1e835c;box-shadow:inset 3px 0 #0d7955}
+#promoView #shopFlowForm {align-self:start;border-left:1px solid var(--promo-line);padding-left:clamp(18px,3vw,40px)}
+#promoView #shopFlowForm details{padding:12px 15px;background:var(--pu-soft);border:1px solid var(--promo-line);border-radius:12px}
+#promoView #shopFlowForm details[open] label{margin-top:12px}
+#promoView #shopFlowForm #shopFlowContinue {min-height:46px;padding-inline:22px}
+#promoView #shopReference{background:#f5faf7;margin:14px 0 22px;padding:clamp(12px,1.5vw,20px);border-color:#d6e7dd}
+#promoView .pu-reference-top{display:flex;align-items:start;justify-content:space-between;flex-wrap:wrap;gap:4px 16px}
+#promoView .pu-reference-top header{padding:0;margin:0;border:none;background:none;display:block;position:static;box-shadow:none}
+#promoView .pu-reference-top p{font-size:13px;margin:4px 0}
+#promoView #shopReferenceSource {margin:0;min-width:0}
+#promoView #shopReferenceSource[open]{flex-basis:100%}
+#promoView #shopReferenceSource>summary,#promoView #shopReferenceSavedSource>summary,#promoView .pu-reference-info>summary{font-size:13px}
+#promoView #shopReferenceSavedSource{border:none!important;background:transparent!important;margin:0!important;padding:0!important}
+#promoView .shop-reference-summary{margin-top:4px;font-size:15px;padding-top:10px}
+#promoView .shop-footage-actions{margin:10px 0;align-items:center;gap:6px 14px}
+#promoView .shop-footage-actions label{margin:0;display:flex;align-items:center;gap:8px;white-space:nowrap}
+#promoView .shop-footage-actions input[type=number]{max-width:178px;margin:0;padding:6px 8px;min-height:40px;font-size:13px}
+#promoView .shop-footage-actions small,#promoView #shopReferenceFootageStatus{font-size:12px;color:var(--pu-muted);margin:0}
+#promoView :is(#shopReferenceFilter,#shopReferenceNext,#shopReferenceMatchCount),#promoView .pu-ready #shopReferenceUse{display:none}
+#promoView #shopReferenceGuide .shop-reference-summary{font-size:14px}
+#promoView #shopReferenceGuide .shop-footage-actions label:first-child{max-width:none;flex:0 1 auto}
+#promoView #shopReferenceGuide .shop-footage-actions label:first-child input{width:152px}
+#promoView .pu-filters{display:flex;flex-wrap:wrap;gap:4px 6px;padding-top:12px}
+#promoView .pu-filters button{font-size:13px;padding:5px 12px;border-radius:9px;min-height:34px;border:1px solid transparent;background:transparent}
+#promoView #shopFlowMedia .pu-filters button[aria-pressed=true]{background:#115643;color:white}
+#shopFlowMedia[data-mode=reference] > .shop-flow-actions{display:none}
+#shopFlowMedia #shopToolWarning{color:#943f13;background:#fff2e9;padding:10px;border-radius:9px}
+#promoView .pu-filters button[data-mode=missing]:enabled:not([aria-pressed=true]){color:#90551a;background:#fff1df}
+#promoView .pu-filters button[data-mode=all]:not([aria-pressed=true]){margin-inline-start:auto;background:white;border:1px solid #afc9ba}
+#promoView .pu-strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:12px 0}
+#promoView .pu-strip article{min-width:0;padding:0;overflow:hidden}
+#promoView .pu-strip article button{border:0;display:block;width:100%;background:none;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:left;padding:4px 2px;min-height:30px;color:#174338}
+#promoView .pu-thumb{
+  display:grid;place-items:center;background:#e2ede7;aspect-ratio:16/9;overflow:hidden;
+  border-radius:10px;color:var(--pu-muted);font-size:13px;
+}
+#promoView .pu-thumb video{display:block;width:100%;height:100%;object-fit:contain;min-height:0;min-width:0;max-height:none;background:#142720;margin:0;border:none}
+#promoView .pu-thumb{position:relative}
+#promoView .pu-thumb button.pu-play{
+  position:absolute;left:8px;bottom:8px;display:grid;place-items:center;
+  width:32px;height:32px;min-height:0;border-radius:50%;padding:0 0 0 2px;
+  color:white;background:#0a241dcc;border:1px solid #ffffff90;font-size:12px;
+}
+#promoView .pu-thumb button.pu-play:hover{background:#0c624d;color:white}
+#promoView #shopReferenceRows li{
+  grid-template-columns:minmax(122px,20%) minmax(0,1fr) minmax(145px,23%);gap:16px;
+  padding:15px;border-radius:12px;position:relative;
+}
+#promoView #shopReferenceRows li::before{position:absolute;top:20px;left:20px;z-index:1;pointer-events:none;background:#0a3529e6;color:white;font-size:12px}
+#promoView #shopReferenceRows li[data-matched=false]::before{display:none}
+#promoView #shopReferenceRows li small{display:block;margin:3px 0;color:var(--pu-muted)}
+#promoView #shopReferenceRows li .pu-row-content p{font-size:13px;line-height:1.6;overflow-wrap:anywhere}
+#promoView #shopReferenceRows li .pu-row-content strong{display:block;line-height:1.55}
+#promoView #shopReferenceRows li .pu-row-content p:first-of-type{margin-top:2px}
+#promoView #shopReferenceRows li details{margin:2px 0}
+#promoView #shopReferenceRows li summary{padding:4px 0;font-size:13px}
+#promoView #shopReferenceRows li select{font-size:13px}
+#promoView #shopReferenceRows .pu-picker{min-width:0}
+#promoView .pu-description{margin:10px 0 2px;font-size:13px;color:#455e52}
+#promoView .pu-reference-info{margin:0}
+#promoView .shop-reference-actions{gap:8px;flex-wrap:wrap}
+#promoView .shop-reference-actions button{font-size:13px;padding:7px 12px;min-height:36px}
+#promoView #shopReferenceUse:enabled{background:#e0f2e9;color:#0e5944;border-color:#acd2be;box-shadow:none}
+#promoView #shopReferenceNarrationStatus:empty{display:none}
+#promoView #shopReferenceNarrationStatus{margin-inline-end:auto}
+#promoView .shop-flow-upload{gap:10px 20px;margin:12px 0 18px}
+#promoView .shop-flow-grid article:has(input:checked){border:1px solid #197455;box-shadow:0 0 0 1px #197455}
+#promoView .shop-flow-grid label{overflow-wrap:anywhere}
+#promoView .shop-flow-grid input[type=checkbox]{min-width:17px;height:17px}
+#promoView .shop-flow-grid video{max-height:none}
+#promoView .pu-dock {
+  display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px 16px;
+  border:1px solid #cbddd4;border-radius:15px;padding:12px 16px;position:sticky;bottom:10px;
+  z-index:15;box-shadow:0 -3px 24px #0c362311,0 5px 14px #0c362312;background:#fff;margin-top:18px;
+}
+#promoView .pu-dock-text{flex:1 1 180px;min-width:0;display:grid;gap:2px}
+#promoView .pu-dock-actions{display:flex;flex-wrap:wrap;gap:8px}
+#promoView .pu-dock #quickMixFineTune{width:auto;align-self:stretch}
+#promoView:has(> .pu-dock:not([hidden])) .promo-prepare > .promo-footer,
+#promoView:has(> .pu-dock:not([hidden])) .quick-mix-summary :is(button,#quickMixStatus){display:none}
+#promoView:has(> .pu-dock:not([hidden])) .quick-mix-summary dl{grid-row:auto}
+#promoView .pu-dock-text :is(strong,span){font-size:15px;color:#113a2e;font-weight:700}
+#promoView .pu-dock-text :is(strong,small):empty,#promoView .pu-notice:empty{display:none}
+#promoView .pu-dock-text small{font-size:12px;line-height:1.45;color:#426150;overflow-wrap:anywhere}
+#promoView .pu-notice{font-size:13px;font-weight:600;color:#98391f;margin:0}
+#promoView .pu-dock button.primary{min-width:145px;min-height:45px}
+#promoView .pu-batch{border:1px solid #d7e3dc;max-width:min(96vw,850px);width:92vw;max-height:92vh;color:#132d24;box-shadow:0 20px 96px #05231738;padding:24px;border-radius:22px}
+#promoView .pu-batch::backdrop{background:#07291f70;backdrop-filter:blur(3px)}
+#promoView .pu-batch :is(header,footer),#promoView .pu-progress-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0;border:0;box-shadow:none;position:static}
+#promoView .pu-batch h2{margin:0;font-size:21px}
+#promoView .pu-variants {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr));gap:12px}
+#promoView .pu-batch fieldset{display:grid;gap:12px;margin:0;padding:14px;border-radius:12px;min-width:0;border:1px solid #cce1d7;background:#f4faf7}
+#promoView .pu-batch legend{font-weight:700;color:#075640}
+#promoView .pu-batch label{display:grid;gap:5px;margin:0}
+#promoView .pu-batch label :is(select,input){box-sizing:border-box;width:100%}
+#promoView .pu-batch .pu-tip{font-size:13px;color:var(--pu-muted)}
+#promoView .pu-progress{background:white;border:1px solid #ceded6;padding:16px;border-radius:14px;margin-bottom:14px}
+#promoView .pu-progress-head{justify-content:start}
+#promoView .pu-jobs{display:grid;gap:6px;margin-top:8px}
+#promoView .pu-job{display:grid;grid-template-columns:minmax(0,1fr) minmax(70px,17%) minmax(0,1fr);align-items:center;gap:14px}
+#promoView .pu-job button{overflow-wrap:anywhere;text-align:left}
+#promoView .pu-job progress{max-width:100%;accent-color:var(--promo-green)}
+#promoView .pu-job small{font-size:13px}
+#promoView .pu-job progress{width:100%}
+#promoView:not([data-shop-stage=edit]) .pu-progress{display:none}
+@media(max-width:850px){
+  #promoView #shopReferenceRows li{grid-template-columns:minmax(130px,28%) minmax(0,1fr);gap:8px 12px}
+  #promoView #shopReferenceRows li .pu-picker{grid-column:2}
+  #promoView .pu-strip{gap:7px}
+}
+@media(max-width:720px){
+  #promoView #shopFlowForm{border-left:none;border-top:1px solid var(--promo-line);padding:18px 0 0}
+  #promoView .shop-flow-profile-grid{grid-template-columns:1fr}
+  #promoView:not([data-shop-stage=edit]) .shop-flow-nav{display:flex;margin-left:0;gap:2px}
+  #promoView .shop-flow-nav button{font-size:13px;padding:7px 6px;gap:4px}
+  #promoView .pu-filters button{font-size:12px;padding:5px 7px}
+  #promoView .pu-strip{grid-template-columns:repeat(2,minmax(0,1fr))}
+  #promoView .pu-dock{padding:10px;bottom:6px;gap:6px}
+  #promoView .pu-dock-actions{gap:4px;width:100%;justify-content:end}
+  #promoView .pu-dock-actions button{font-size:12px;padding:6px 8px}
+  #promoView .pu-dock button.primary{min-width:0;min-height:40px}
+  #promoView .pu-dock-text{flex-basis:100%}
+  #promoView .pu-dock-text :is(strong,span){font-size:13px}
+  #promoView .shop-footage-actions label{flex-wrap:wrap}
+  #promoView .shop-reference-heading p{display:none}
+  #promoView .shop-flow-heading:has(#shopFlowBack){margin:0;gap:0}
+  #promoView #shopFlowBack{display:none}
+  #promoView #shopFlowMedia .shop-flow-heading h1 + p{display:none}
+  #promoView .pu-reference-top{gap:0}
+  #promoView #shopReferenceSource{width:100%}
+  #promoView .shop-footage-actions label.shop-reference-ai{white-space:normal}
+  #promoView #shopReferenceGuide .shop-footage-actions label:first-child{max-width:100%;white-space:normal}
+  #promoView #shopReferenceGuide .shop-footage-actions label:first-child input{width:150px}
+  #promoView #shopReferenceGuide .shop-footage-actions{gap:8px}
+  #promoView #shopReferenceRows li{grid-template-columns:minmax(0,1fr);padding:10px}
+  #promoView #shopReferenceRows li .pu-picker{grid-column:1}
+  #promoView #shopReferenceRows li .pu-thumb{max-height:170px;width:100%}
+  #promoView .pu-batch {padding:16px}
+  #promoView .pu-batch h2{font-size:17px}
+  #promoView .pu-job{gap:7px;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  #promoView .pu-job progress{grid-column:1;grid-row:2}
+  #promoView .pu-job small{grid-row:1/3;grid-column:2}
+}
+
+/* One mode at a time, with a single store library below it. */
+#shopFlowMedia [hidden]{display:none!important}
+#shopFlowMedia .shop-modes{
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:18px 0;
+}
+#promoView #shopFlowMedia .shop-modes button{
+  display:flex;align-items:center;gap:13px;padding:16px 18px;text-align:left;
+  min-width:0;min-height:84px;border:1px solid #cbded6;border-radius:14px;
+  background:#fff;color:#213d36;box-shadow:0 2px 4px #102e2305;
+}
+#shopFlowMedia .shop-modes button span{display:grid;gap:4px;flex:1}
+#shopFlowMedia .shop-modes strong{font-size:17px;line-height:1.35;color:inherit}
+#shopFlowMedia .shop-modes small{font-size:13px;font-weight:400;line-height:1.5;color:#506b62}
+#shopFlowMedia .shop-modes svg{
+  width:42px;height:42px;padding:9px;box-sizing:border-box;border-radius:12px;
+  color:#296451;background:#edf5f1;stroke:currentColor;stroke-width:1.7;fill:none;
+  stroke-linecap:round;stroke-linejoin:round;
+}
+#shopFlowMedia .shop-modes button::after{
+  content:"";flex:none;box-sizing:border-box;width:19px;height:19px;border-radius:50%;
+  border:1.5px solid #b4c9bf;text-align:center;font:700 13px/17px system-ui;
+}
+#promoView #shopFlowMedia .shop-modes button:hover:enabled{background:#f5faf7;border-color:#479578}
+#promoView #shopFlowMedia .shop-modes button[aria-pressed=true]{
+  color:#064c39;border-color:#137254;background:#eef9f3;box-shadow:inset 0 0 0 1px #137254;
+}
+#shopFlowMedia .shop-modes button[aria-pressed=true] small{color:#295e4e}
+#shopFlowMedia .shop-modes button[aria-pressed=true] svg,
+#shopFlowMedia .shop-modes button[aria-pressed=true]::after{
+  background:#086149;color:white;border-color:#086149;
+}
+#shopFlowMedia .shop-modes button[aria-pressed=true]::after{content:"✓"}
+#promoView #shopFlowMedia :is(.shop-modes,.shop-library-tools) button:focus-visible{
+  outline:3px solid #22896c;outline-offset:3px;
+}
+#shopLibrary{margin-top:18px;min-width:0}
+#shopLibrary .shop-library-head{margin-bottom:12px;gap:10px}
+#shopLibraryCount{color:var(--pu-muted);font-size:13px;font-weight:500;white-space:nowrap}
+#shopLibrary .shop-library-tools{display:flex;gap:8px;flex-wrap:wrap}
+#promoView #shopLibrary .shop-library-tools button{min-height:36px;padding:7px 12px}
+#promoView #shopLibrary #shopUploadToggle{background:#e6f5ef;border-color:#94c4b0;color:#08523d}
+#promoView #shopLibrary #shopUploadToggle:hover{background:#d1ecdf}
+#promoView #shopFlowGrid{grid-template-columns:repeat(auto-fill,minmax(min(172px,100%),1fr));gap:12px}
+#promoView #shopFlowGrid video{aspect-ratio:4/5;object-fit:contain;background:#132820}
+#promoView #shopFlowGrid small{padding-top:9px}
+#promoView #shopFlowGrid input[type=checkbox]{accent-color:#075e49;flex:none}
+#promoView #shopFlowGrid label{margin:0;min-height:42px;box-sizing:border-box}
+#promoView #shopFlowGrid input:enabled{cursor:pointer}
+#promoView #shopLibraryClips .merchant-shoot-guide{margin-block:14px 6px}
+#promoView #shopFlowMedia .shop-library-tools #shopPickAll{color:#075e49;border-color:transparent;text-decoration:underline;text-underline-offset:3px}
+#promoView #shopFlowMedia .shop-library-tools #shopPickAll:hover{border-color:#a2c7b7}
+#promoView #shopFlowGrid label strong{min-width:0;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+#promoView #shopFlowGrid label:has(input:enabled){cursor:pointer}
+#promoView #shopFlowGrid article:focus-within{outline:2px solid #2a896b;outline-offset:2px}
+#promoView #shopFlowMedia[data-mode=reference] #shopFlowGrid article{
+  background:#fff;border:1px solid #dce8e2;box-shadow:none;
+}
+#shopFlowMedia[data-mode=reference] #shopFlowGrid input{display:none}
+#shopFlowMedia[data-mode=reference] #shopFlowGrid label{cursor:default}
+#promoView #shopFlowMedia #shopReferenceStatus:empty{display:none}
+#promoView #shopFlowMedia .shop-reference-heading p{margin-bottom:0}
+#promoView #shopFlowMedia .shop-footage-actions small{flex:1 1 265px;line-height:1.5}
+#promoView #shopFlowMedia .shop-footage-actions{row-gap:6px}
+#promoView #shopFlowMedia .shop-reference-actions:not(:has(button:not([hidden],#shopReferenceUse))):has(#shopReferenceNarrationStatus:empty){
+  margin:0;
+}
+#promoView #shopFlowMedia #shopFlowEdit{background:transparent;box-shadow:none;border-color:transparent}
+@media(max-width:700px){
+  #shopFlowMedia .shop-modes{gap:8px;margin:12px 0}
+  #promoView #shopFlowMedia .shop-modes button{position:relative;align-items:start;gap:6px;padding:12px;min-height:0}
+  #shopFlowMedia .shop-modes svg{display:none}
+  #shopFlowMedia .shop-modes strong{font-size:15px;padding-right:17px}
+  #shopFlowMedia .shop-modes button::after{position:absolute;right:9px;top:14px;width:16px;height:16px;font-size:11px;line-height:14px}
+  #shopFlowMedia .shop-modes small{font-size:12px}
+  #promoView #shopFlowGrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+  #promoView #shopLibrary .shop-library-tools button{font-size:12px;padding:6px 8px}
+  #shopLibrary .shop-library-tools{gap:5px}
+  #promoView #shopFlowMedia .pu-dock-actions{align-items:center;gap:3px}
+  #promoView #shopFlowMedia .pu-dock-actions button{font-size:12px;padding:7px}
+  #promoView #shopFlowMedia .pu-dock-actions:has(#promoAutoOpen:enabled) #promoAutoOpen{padding-inline:12px}
+}
+@media(max-width:370px){
+  #promoView #shopFlowMedia .shop-modes button{padding:10px 8px}
+  #shopFlowMedia .shop-modes strong{font-size:13px}
+  #shopFlowMedia .shop-modes button::after{top:11px;right:6px}
+}
+
+/* Shot-by-shot comparison. Match the actual panel width inside both studios. */
+#shopReferenceGuide{container:shotlist / inline-size}
+#promoView .pu-overview{margin-top:12px;min-width:0}
+#promoView .pu-compare-nav,#promoView .pu-compare-stage{
+  display:grid;align-items:center;gap:12px;
+  padding:14px;background:white;border:1px solid #d1e4d9;border-radius:14px
+}
+#promoView .pu-compare-nav{grid-template-columns:minmax(0,1fr) auto auto;border-bottom:0;border-radius:14px 14px 0 0;padding-bottom:4px}
+#promoView .pu-compare-nav select{
+  min-width:0;max-width:100%;width:100%;font:inherit;font-size:15px;font-weight:700;
+  background-color:#f6faf7;color:#103b31;margin:0;padding:7px 32px 7px 11px;min-height:38px;
+  border:1px solid #c7ded0;border-radius:9px;text-overflow:ellipsis
+}
+#promoView .pu-compare-stage{border-top:0;border-radius:0 0 14px 14px;grid-template-columns:minmax(0,2.15fr) minmax(190px,1fr);gap:18px;align-items:start}
+#promoView .pu-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));min-width:0;gap:10px 12px;align-items:start}
+#promoView .pu-side{min-width:0;display:grid;gap:7px;margin:0;background:none;padding:0;border:none}
+#promoView .pu-side-label{
+  display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:3px 6px;
+  font-size:14px;line-height:1.4;color:#144f40
+}
+#promoView .pu-side-label time{font-size:12px;line-height:1.4;font-variant-numeric:tabular-nums;color:#526c61;white-space:nowrap}
+#promoView #shopReferenceGuide .pu-pair .pu-thumb{
+  width:100%;aspect-ratio:auto;height:clamp(200px,29cqi,320px);max-height:none;
+  grid-template-rows:minmax(0,1fr);grid-template-columns:minmax(0,1fr);background:#132620
+}
+#promoView .pu-pair .pu-thumb button.pu-play{height:38px;width:38px;font-size:14px;left:10px;bottom:10px}
+#promoView #shopReferenceGuide .pu-pair .pu-empty{
+  display:flex;flex-direction:column;justify-content:center;align-items:start;gap:7px;padding:clamp(10px,1.6cqi,20px);
+  font-size:14px;line-height:1.65;text-align:left;background:#f2f6f4;border:1px dashed #bacfc2;
+  color:#355347;overflow-wrap:anywhere;overflow-y:auto
+}
+#promoView #shopReferenceGuide .pu-empty b{font-size:12px;font-weight:700;color:#336654}
+#promoView #shopReferenceGuide .pu-empty>div{min-height:0;max-width:100%}
+#promoView .pu-caption{font-size:13px;line-height:1.55;color:#344f43;overflow-wrap:anywhere}
+#promoView .pu-caption b{display:inline-block;font-size:12px;padding:1px 6px;border-radius:5px;margin-right:6px;vertical-align:1px}
+#promoView .pu-check{color:#885515;background:#fff1d9}
+#promoView .pu-match{color:#095541;background:#def4ea}
+#promoView .pu-pair-actions{display:flex;grid-column:1 / -1;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap}
+#promoView #shopReferenceGuide :is(.pu-compare-nav,.pu-pair-actions,#shopReferenceLocal) button{padding:7px 13px;min-height:38px;font-size:13px}
+#promoView #shopReferenceGuide button.pu-both{background:#125a46;border-color:#125a46;color:white}
+#promoView #shopReferenceGuide button.pu-both:hover{background:#064434}
+#promoView .pu-coach{align-self:stretch;align-content:center;margin:24px 0 0;padding:18px;border-radius:12px;background:#f0f8f3;overflow-wrap:anywhere}
+#promoView .pu-shoot-tip{color:#224d3c;font-size:14px;line-height:1.75;overflow-wrap:anywhere}
+#promoView .pu-shoot-tip b{display:block;color:#09503e;margin-bottom:5px;font-size:15px;line-height:1.5}
+#promoView .pu-shot-role{font-size:13px;color:#527164;line-height:1.7;border-top:1px solid #cde3d7;padding-top:10px;margin-top:12px}
+#promoView .pu-sequence{background:transparent;border:none;margin:6px 0 0;padding:0}
+#promoView .pu-sequence .pu-description{color:#155641;font-size:13px;padding:9px 0;cursor:pointer;margin:0}
+#promoView #shopReferenceRows li{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:10px 18px;align-items:start}
+#promoView #shopReferenceRows li::before{display:none}
+#promoView #shopReferenceRows li .pu-pair{grid-row:1 / span 2;gap:9px}
+/* The legacy mobile picker rule targets every last div inside a list item. */
+#promoView #shopReferenceRows .pu-side div:last-child{grid-column:auto}
+#promoView #shopReferenceRows .pu-pair-actions{grid-column:1 / -1}
+#promoView #shopReferenceRows li .pu-picker{grid-column:2}
+#promoView #shopReferenceRows li .pu-row-content{min-width:0}
+#promoView #shopReferenceRows li .pu-shoot-tip{background:#f0f8f3;padding:10px 12px;border-radius:9px;font-size:13px;margin-bottom:10px}
+#promoView #shopReferenceRows li .pu-shoot-tip b{font-size:13px}
+#promoView #shopReferenceLocal{background:#fdf3df;margin:6px 0;color:#7a4b15;border-radius:9px;padding:8px 10px;font-size:13px;line-height:1.6;overflow-wrap:anywhere}
+#promoView #shopReferenceLocalRemove{margin-left:8px}
+@container shotlist (max-width:880px){
+  #promoView .pu-compare-stage{grid-template-columns:minmax(0,1fr);gap:12px}
+  #promoView .pu-coach{margin:0;padding:12px 14px}
+  #promoView .pu-shot-role{margin-top:7px;padding-top:7px}
+  #promoView #shopReferenceRows li{grid-template-columns:minmax(0,1fr)}
+  #promoView #shopReferenceRows li .pu-pair{grid-row:auto}
+  #promoView #shopReferenceRows li .pu-picker{grid-column:1}
+  #promoView #shopReferenceGuide .pu-pair .pu-thumb{height:clamp(170px,50cqi,290px)}
+}
+@container shotlist (max-width:540px){
+  #promoView .pu-compare-nav,#promoView .pu-compare-stage{padding:10px;gap:8px}
+  #promoView .pu-compare-nav{padding-bottom:1px;gap:4px}
+  #promoView .pu-compare-nav select{font-size:13px;padding-left:6px;padding-right:16px}
+  #promoView #shopReferenceGuide :is(.pu-compare-nav,.pu-pair-actions) button{font-size:12px;padding:6px 8px;min-height:36px}
+  #promoView .pu-pair{gap:8px}
+  #promoView .pu-side-label{font-size:12px;display:grid;gap:1px;grid-template-rows:auto 16px}
+  #promoView .pu-side-label time{font-size:11px}
+  #promoView #shopReferenceGuide .pu-pair .pu-thumb{height:clamp(176px,68cqi,254px)}
+  #promoView #shopReferenceGuide .pu-pair .pu-empty{font-size:12px;line-height:1.55;padding:8px}
+  #promoView .pu-caption{font-size:12px}
+  #promoView .pu-shoot-tip,#promoView .pu-shot-role{font-size:13px;line-height:1.6}
+  #promoView .pu-shoot-tip b{font-size:14px}
+  #promoView .pu-pair .pu-thumb button.pu-play{left:5px;bottom:5px;height:32px;width:32px}
+}
+@container shotlist (max-width:450px){
+  #promoView .pu-compare-nav{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+  #promoView .pu-compare-nav select{grid-column:1 / -1;font-size:14px;padding-right:28px}
+}

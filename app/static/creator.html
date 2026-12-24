@@ -1,0 +1,443 @@
+<!doctype html><html lang="zh-CN" class="wb-ui"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>朝明AI · 商家视频创作 v6</title><link rel="stylesheet" href="/static/creator.css?v=20261128-talk-choice-cleanup1"><link rel="stylesheet" href="/static/creator-ui.css?v=20261207-talk-caption-toggle1"><style>.title-methods{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:12px}.title-methods button{width:100%}.title-methods .hint{margin:7px 0 0}.title-assist{padding:16px;margin:0 0 20px;border:1px solid #dbe6f6;border-radius:14px;background:#f7faff}#titleSuggestions:not([hidden]){display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:12px;margin-top:14px}.title-suggestion{padding:16px;border:1px solid #d8e1ed;border-radius:12px;background:white;min-width:0}.title-suggestion h3{font-size:17px;line-height:1.6;margin:0 0 8px;overflow-wrap:anywhere}.title-suggestion p{font-size:14px;line-height:1.5}.title-suggestion small{display:block;margin:10px 0;color:#65758c;overflow-wrap:anywhere}.title-suggestion button{width:100%;margin-top:8px}#undoVideoRemoval{margin-bottom:12px}#videoActions[hidden]{display:none}</style><link rel="stylesheet" href="/static/creator-home-design.css?v=20261122-studio1-6663270f81">
+<link rel="stylesheet" href="/static/creator-shell-design.css?v=20261207-talk-merchant1">
+<script src="/static/footage-upload.js?v=20261204-footage1"></script><script src="/static/promo-device-video.js?v=20261204-footage1"></script><link rel="stylesheet" href="/static/media-playback.css?v=20261203-media-preview3"><script src="/static/media-playback.js?v=20261203-media-preview3"></script>
+<link rel="stylesheet" href="/static/promo-autopilot.css?v=20261215-autopilot1"><link rel="stylesheet" href="/static/promo-final-check.css?v=20261215-autopilot1"></head>
+<body>
+<header class="app-header">
+  <a class="brand" href="#home" id="brandHome" aria-label="朝明AI · 返回创作首页"><img src="/static/brand.svg" alt=""><strong>朝明AI</strong><span>商家视频开源版</span></a>
+  <nav aria-label="主导航" class="studio-nav">
+    <button type="button" id="homeButton" class="nav-button active" aria-current="page">开始创作</button>
+    <button type="button" id="worksButton" class="nav-button" aria-haspopup="dialog">我的作品</button>
+    <details class="studio-nav-tools" id="studioNavTools">
+      <summary>工具<span class="studio-chevron" aria-hidden="true"></span></summary>
+      <div class="studio-tools-panel">
+        <button type="button" id="openVoiceLibrary" aria-haspopup="dialog">我的音色</button>
+        <button type="button" id="settingsButton" aria-haspopup="dialog">设置与帮助</button>
+      </div>
+    </details>
+  </nav>
+</header>
+<div id="previewNotice" class="notice" hidden>开源版拥有独立的本机项目和客户资料。</div>
+<section id="homeView" class="home-view" aria-labelledby="homeTitle">
+  <div class="home-heading">
+    <h1 id="homeTitle">开始创作</h1>
+    <button id="howButton" class="home-guide" type="button"><span aria-hidden="true">?</span> 使用指南</button>
+  </div>
+  <div class="home-modes">
+    <article class="home-mode home-mode-talk">
+      <picture class="home-mode-photo">
+        <source media="(max-width:640px)" srcset="/static/camera.svg">
+        <img src="/static/camera.svg" width="1200" height="801" alt="" fetchpriority="high">
+      </picture>
+      <div class="home-mode-body">
+        <h2><button id="startTalk" type="button" aria-label="制作人物口播" aria-describedby="homeTalkHint">人物口播</button></h2>
+        <p id="homeTalkHint">上传照片，写台词，让人物开口讲。</p>
+        <span class="home-mode-action" aria-hidden="true">制作口播<span class="home-arrow">→</span></span>
+      </div>
+    </article>
+    <article class="home-mode home-mode-promo">
+      <div class="home-mode-photo"><img src="/static/cafe.svg" alt="" fetchpriority="high"></div>
+      <div class="home-mode-body">
+        <h2><button id="startPromo" type="button" aria-label="制作门店宣传片" aria-describedby="homePromoHint">门店宣传片</button></h2>
+        <p id="homePromoHint">用门店实拍，跟着参考视频自动剪辑。</p>
+        <span class="home-mode-action" aria-hidden="true">用实拍剪片<span class="home-arrow">→</span></span>
+      </div>
+    </article>
+  </div>
+  <button id="homeReferenceSync" type="button" data-open-sync>
+    <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 14v4M10 8v16M16 4v24M22 10v12M28 14v4"/></svg>
+    <span><b>参考视频对口型</b><small id="rsHomeStatus">一张照片，跟着参考视频说话。保留原声和配乐。</small></span><strong>开始制作 <span aria-hidden="true">→</span></strong>
+  </button>
+  <div id="hubWelcome" hidden></div>
+  <div class="hub-split">
+  <section class="home-recent" aria-labelledby="homeRecentTitle">
+    <div class="home-recent-head"><h2 id="homeRecentTitle">最近编辑</h2><button id="allWorks" class="home-all" type="button">查看全部作品 <span id="recentCount"></span><span aria-hidden="true"> →</span></button></div>
+    <div id="recentProjects" class="recent-projects"><p class="empty-projects">正在读取已保存的作品…</p></div>
+  </section>
+  <section id="hubActivity" aria-labelledby="hubActivityTitle">
+    <div class="home-recent-head"><h2 id="hubActivityTitle">任务动态</h2><button id="hubMore" type="button" class="home-all">任务中心 →</button></div>
+    <div id="hubFeed"></div>
+  </section></div>
+</section>
+<dialog id="talkMerchantDialog" class="app-dialog talk-merchant-dialog" aria-labelledby="talkMerchantHeading">
+  <div class="dialog-top"><div><span class="overline">人物口播 · 商家档案</span><h2 id="talkMerchantHeading">先选择商家，再制作口播</h2></div><button type="button" data-close="talkMerchantDialog" class="icon-button" aria-label="关闭商家选择">×</button></div>
+  <p class="dialog-lead">选择已有商家，或先建立档案。店名、行业和真实卖点会带入这次的口播文案。</p>
+  <div class="talk-merchant-grid">
+    <section aria-labelledby="talkMerchantListHeading"><div class="talk-merchant-list-head"><h3 id="talkMerchantListHeading">我的商家</h3><button id="talkMerchantNew" type="button">＋ 新建商家</button></div><div id="talkMerchantList" class="talk-merchant-list"></div></section>
+    <form id="talkMerchantForm">
+      <h3 id="talkMerchantFormTitle">新建商家档案</h3>
+      <div class="row"><label>商家名称<input id="talkMerchantName" required maxlength="100" placeholder="填写准确的门店或商家名称"></label><label>所属行业<input id="talkMerchantIndustry" maxlength="60" placeholder="例如：餐饮、酒店、AI服务"></label></div>
+      <label>真实卖点<textarea id="talkMerchantFacts" maxlength="2000" rows="3" placeholder="这家商家有哪些产品、服务或特色？"></textarea></label>
+      <details><summary>地址与活动条件（可选）</summary><label>商家地址<input id="talkMerchantAddress" maxlength="300"></label><label>已核实的活动条件<textarea id="talkMerchantOffer" maxlength="1000" rows="2"></textarea></label></details>
+      <button id="talkMerchantContinue" type="submit" class="primary">确认商家，写口播文案 →</button>
+    </form>
+  </div>
+  <p id="talkMerchantStatus" role="status" aria-live="polite"></p><button id="talkMerchantRetry" type="button" hidden>重新加载商家</button>
+</dialog>
+<dialog id="talkModeDialog" class="app-dialog mode-dialog" aria-labelledby="talkModeHeading">
+  <div class="dialog-top"><div><span class="overline">人物口播</span><h2 id="talkModeHeading">选你的出镜素材</h2></div><button type="button" data-close="talkModeDialog" class="icon-button" aria-label="关闭素材选择">×</button></div>
+  <div class="talk-merchant-selected"><strong id="talkMerchantSelected"></strong><button id="talkMerchantChange" type="button">更换商家</button></div>
+  <button type="button" class="material-choice" data-route-start="photo"><i class="choice-glyph photo-glyph" aria-hidden="true"></i><span><b>只有人物照片</b><small>上传照片，写好台词，让照片中的人开口。</small></span><strong aria-hidden="true">→</strong></button>
+</dialog>
+<dialog id="worksDialog" class="app-dialog works-dialog" aria-labelledby="studioWorksHeading">
+  <div class="dialog-top"><h2 id="studioWorksHeading">我的作品</h2><button type="button" data-close="worksDialog" class="icon-button" aria-label="关闭我的作品">×</button></div>
+  <div class="work-filters" role="group" aria-label="作品范围">
+    <button id="showActiveWorks" type="button" aria-pressed="true" aria-controls="worksList">全部作品</button>
+    <button id="showTrashedWorks" type="button" aria-pressed="false" aria-controls="worksList">回收站</button>
+  </div>
+  <label class="search-label"><span>查找作品</span><input id="projectSearch" type="search" aria-label="搜索作品或门店名称" placeholder="输入作品名或门店名"></label>
+  <p id="worksFeedback" role="status"></p>
+  <div id="worksList" class="works-list"></div>
+</dialog>
+<dialog id="workDeleteDialog" class="app-dialog" aria-labelledby="workDeleteTitle" aria-describedby="workDeleteName workDeleteMeta workDeleteNote">
+  <h2 id="workDeleteTitle">把这份作品移到回收站？</h2>
+  <strong id="workDeleteName"></strong>
+  <small id="workDeleteMeta"></small>
+  <p id="workDeleteNote">之后可在「我的作品 → 回收站」恢复。</p>
+  <div class="work-confirm-actions">
+    <button id="cancelWorkDelete" type="button" autofocus>取消</button>
+    <button id="confirmWorkDelete" type="button" class="work-delete">确认删除</button>
+  </div>
+</dialog>
+<dialog id="settingsDialog" class="app-dialog"><div class="dialog-top"><div><span class="overline">设置与帮助</span><h2>制作服务与更多工具</h2></div><button data-close="settingsDialog" class="icon-button" aria-label="关闭设置与帮助">×</button></div><p class="dialog-lead">日常制作从首页的两个入口开始。下面是制作方配置服务、处理复杂剪辑时使用的工具。</p><a href="/customers" target="_blank" class="settings-link"><b>客户管理与服务配置 ↗</b><small>独立客户空间、预算额度、任务核对与后台密钥。</small></a><a href="/lab" target="_blank" class="settings-link"><b>AI文案与素材设置 ↗</b><small>配置文字服务；未配置也可以自己填写台词。</small></a><a href="/studio" target="_blank" class="settings-link"><b>高级剪辑与发布 ↗</b><small>画中画、更多排版、发布与商家分享。</small></a><a href="/classic" target="_blank" class="settings-link"><b>完整口播工具 ↗</b><small>多段口播、更换背景、口播与实拍组合。</small></a><div id="serviceSummary" class="notice">正在检查制作服务…</div><p class="hint">这里仍是本机工作台，尚未上线为多客户小程序。请勿把本机地址当作公开客户入口。</p></dialog>
+<dialog id="howDialog" class="app-dialog"><div class="dialog-top"><h2>选对入口，就能开始。</h2><button data-close="howDialog" class="icon-button" aria-label="关闭使用说明">×</button></div><div class="help-case"><b>老板对着镜头讲，选「人物口播」</b><p>选好门店，写台词，上传人物照和参考声音。生成原片后，可以调整标题、字幕和配乐。</p></div><div class="help-case"><b>想展示环境和商品，选「门店宣传片」</b><p>先选门店，再上传实拍。可以添加参考视频，请 AI 按画面选镜头，也可以自己剪。</p></div><div class="help-case"><b>下次从「最近编辑」继续</b><p>编辑时留意顶部的保存状态，也可以手动保存。到任务中心查看进度、播放和下载。想沿用原设置，可以选「再做一条」。</p></div><button data-close="howDialog" class="primary">知道了，开始创作</button></dialog>
+<div id="toast" role="status" class="toast" hidden></div>
+<section class="project-strip" id="talkProjectBar" hidden><button id="talkBackHome" class="quiet-button">← 返回首页</button><div><label for="projectName">作品名称</label><input id="projectName" placeholder="例如：张记面馆 · 老板介绍"></div><div id="projectInternals" hidden><select id="projectList" aria-label="已保存项目"><option value="">打开已有项目…</option></select><button id="openProject">打开</button></div><button id="saveProject" class="primary">保存作品</button><span id="saveStatus" role="status">素材上传后保存在本机，制作稿请保存项目。</span></section>
+<div class="workspace" id="talkWorkspace" hidden>
+<nav id="tkSteps" aria-label="口播制作流程">
+  <div class="tk-column-title">照片口播</div>
+  <button data-tk="0"><i>01</i><span>商家与文案<small>资料 · 台词</small></span></button>
+  <button data-tk="3"><i>02</i><span>人物与声音<small>照片 · 录音</small></span></button>
+  <button data-tk="1"><i>03</i><span>生成与包装<small>标题 · 配乐 · 封面</small></span></button>
+  <button data-tk="6"><i>04</i><span>预览与下载<small>对比 · 导出</small></span></button>
+</nav>
+<aside id="talkStepNavigator" aria-label="口播步骤导航">
+  <button type="button" id="talkStepToggle" popovertarget="talkStepMenu" aria-controls="talkStepMenu" aria-expanded="false">
+    <i class="talk-step-icon" aria-hidden="true"></i>
+    <span class="talk-step-label"><strong>制作步骤</strong><small id="talkStepName"></small></span>
+    <span id="talkStepPosition"></span>
+  </button>
+  <div id="talkStepMenu" popover="auto" aria-label="制作步骤">
+    <div class="talk-step-menu-head"><p class="eyebrow" id="flowName">人物口播</p>
+    <button type="button" id="talkStepClose" popovertarget="talkStepMenu" popovertargetaction="hide" aria-label="收起制作步骤">×</button></div><div class="flow-progress"><i id="flowProgress"></i></div><nav id="steps" aria-label="选择制作步骤"><button data-step="0"><i>01</i><span>商家与文案<small>目标、事实、直接说的话</small></span></button><button data-step="1"><i>02</i><span>标题与标签<small>这条内容怎么介绍</small></span></button><button data-step="2"><i>03</i><span>客户声音<small>录音、旁白与音色试听</small></span></button><button data-step="3"><i>04</i><span>人物与视频<small>真实口播、视频换词或照片</small></span></button><button data-step="4"><i>05</i><span>字幕与包装<small>按人声计时，先预览再出片</small></span></button><button data-step="5"><i>06</i><span>视频封面<small>用这条视频的真实画面</small></span></button><button data-step="6"><i>07</i><span>检查与交付<small>确认版本，准备发布</small></span></button></nav><div id="capabilities" class="aside-note" hidden>正在检查本机制作能力…</div></div></aside>
+<main>
+<div id="talkPackTabs" hidden aria-label="包装设置">
+<button data-pack="1">标题与标签</button><button data-pack="4">字幕与配乐</button><button data-pack="5">视频封面</button>
+</div>
+<section class="step" data-panel="0"><div class="section-head"><small>01 / BRIEF & SCRIPT</small><h1>商家与文案</h1></div>
+<div class="tk-store"><b id="talkStoreBadge"></b><button id="editTalkBrief" type="button">编辑资料</button></div>
+<label>人物要说的话<textarea id="speech" rows="6" placeholder="输入或粘贴台词，例如：欢迎来我们店，我带你逛一圈。"></textarea></label><p id="scriptCount" class="hint"></p><p id="scriptDurationHint" class="hint" hidden></p><div class="actions"><button id="draft">按资料整理草稿</button><button id="aiDraft">AI 写一版文案</button><button id="openTalkReference" aria-controls="talkReference" aria-expanded="false">参考视频改写</button><button id="openSyncFromScript" type="button" data-open-sync>参考视频对口型</button></div>
+<span id="llmState" class="hint" role="status"></span>
+<section id="talkReference" hidden>
+ <h3>拆解参考口播</h3>
+ <label>抖音分享文字或视频直链<input id="talkRefLink" type="text" placeholder="粘贴分享内容，或选择本地参考片"></label>
+ <label>本地参考片<input type="file" accept="video/*" id="talkRefFile"></label>
+ <label class="check"><input id="talkRefAI" checked type="checkbox">AI 看画面、读转写并改写 · 使用本机 Codex 额度</label>
+ <button type="button" id="talkAnalyze">拆解并改写</button>
+ <p role="status" id="talkRefStatus"></p><div id="talkRefResult" hidden>
+ <div id="talkRefRhythm"></div>
+ <label id="talkDraftLabel">参考改写稿<textarea rows="5" id="talkRefScript"></textarea></label>
+ <button type="button" id="talkRefUse">采用这版台词</button>
+ </div>
+</section><div id="tkBrief">
+<div class="row"><label>门店名称<input id="merchant" placeholder="按门店招牌填写"></label><label>行业<select id="industry"><option>餐饮</option><option>美业</option><option>零售</option><option>生活服务</option><option>其他</option></select></label></div><label>已核实商品、服务与活动条件<textarea id="facts" rows="3" placeholder="只填这条视频要讲的真实内容；价格、优惠要带完整条件"></textarea></label><div class="row"><label>希望顾客做什么<input id="goal" placeholder="例如：到店看实物，先咨询再预约"></label><label>主要观众<input id="audience" placeholder="例如：附近的上班族"></label><div class="talk-duration"><label>目标秒数<input id="seconds" type="number" min="4" max="180" value="15" aria-describedby="scriptCount scriptDurationHint"></label><label class="check"><input id="auto_seconds" type="checkbox" checked>按台词自动估算</label></div></div></div></section>
+<section class="step" data-panel="1" hidden><div class="section-head"><small>02 / TITLE & TAGS</small><h1>标题与标签</h1><p>标题会用于视频包装和封面。副标题、标签可以留空；修改标题后，重新制作对应成片和封面。</p></div><section class="title-assist" aria-label="推荐标题"><div class="title-methods"><div><button id="recommendVisualTitles" type="button" class="primary">根据视频画面推荐</button><p class="hint">看人物、场景和可见动作；无声视频也能用。</p></div><div><button id="recommendTitles" type="button">根据口播内容推荐</button><p class="hint">听视频里说的话，或使用当前口播台词。</p></div></div><p id="titleRecommendationStatus" class="hint" role="status" aria-live="polite">选择推荐依据，生成3组标题后再采用；不会直接覆盖手写标题。</p><small class="hint">画面模式会把抽样图片交给写作服务；口播模式先在本机转写，再发送文字。请核对店名、地名和活动条件。</small><p id="titleResultMode" class="hint"></p><div id="titleSuggestions" hidden></div><p id="titleRecommendationBasis" class="hint"></p><details id="titleVisualPanel" hidden><summary>查看抽样画面的观察依据</summary><p class="hint">这是视频抽样画面的分析，不是逐帧完整观看，也不依据原声推断画面。</p><p id="titleVisualSummary"></p><ul id="titleVisualObservations"></ul></details><details id="titleTranscriptPanel" hidden><summary>查看识别的口播文字</summary><p class="hint">识别可能有同音错字，请重点核对店名、地名和数字。这段文字只供核对，不会覆盖你的台词。</p><pre id="titleTranscript" style="white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;font-size:14px;line-height:1.7"></pre></details></section><label>主标题<input id="title" maxlength="80" placeholder="建议20字以内"></label><label>副标题<input id="subtitle" maxlength="120" placeholder="补充真实利益点或条件"></label><label>话题标签<input id="tags" placeholder="例如：本地美食、午餐、门店日常"></label><div class="notice">标题、台词和封面共用一个项目。没有核实的效果、价格或顾客评价请先删掉。</div></section>
+<section class="step" data-panel="2" hidden><div class="section-head"><small>03 / VOICE</small><h1>给这次台词配音</h1><p>选一个音色，让它读这次写的台词。已经录好整段旁白也可以直接使用。</p></div><details open id="talkNarrationSettings"><summary>用音色朗读台词</summary><div class="row"><label>语音来源<select id="tts_provider"><option value="local">系统测试音 · 有机械感</option><option value="natural">本机自然音色 · 请先试听</option><option value="minimax">MiniMax 官方 · 支持客户音色 ID</option><option value="cosyvoice">百炼 · 已保存的本人音色</option></select></label><label>语速<select id="speed"><option value="0.85">稍慢 0.85×</option><option value="1" selected>自然 1×</option><option value="1.15">稍快 1.15×</option></select></label></div><div class="row"><label>选一个声音<select id="voicePreset"><option value="" disabled>选择已保存的音色</option><optgroup label="我的音色" id="talkSavedVoiceOptions"></optgroup><optgroup label="本机音色"><option value="Serena">温柔女声</option><option value="Vivian">明快女声</option><option value="Uncle_fu">沉稳男声</option><option value="Dylan">亲切男声</option></optgroup></select></label><button id="pickSavedVoice" type="button">管理或录制音色</button></div><p id="selectedVoiceInfo" class="hint" role="status"></p><label id="talkDeliveryField" hidden>说话方式<select id="talk_voice_style"><option value="conversation" selected>面对面聊天</option><option value="bright">热情招呼</option><option value="steady">沉稳介绍</option><option value="natural">沿用音色原来的读法</option></select></label><button id="retryTalkVoices" type="button" hidden>重新读取我的音色</button><label>音色 ID<input id="voice_id" value="female-shaonv" placeholder="MiniMax系统音色或已创建的客户voice_id"></label><label>MiniMax 官方语音 Key<input id="minimaxKey" type="password" autocomplete="off" placeholder="仅本次请求使用，不写入项目"></label><p class="hint" id="legacyVoiceHelp">系统音适合测流程，正式成片优先使用客户实录或已试听确认的自然音色。MiniMax 会将台词提交至官方服务并按其标准计费，不使用秘塔/H3 Key 代替。</p><p id="talkVoiceQuote" class="hint" aria-live="polite" hidden></p><button type="button" id="generateVoice" class="primary">生成本次旁白</button><div id="talkProfileAudition" hidden><label for="talkProfilePreview">音色示例（固定样音）</label><audio id="talkProfilePreview" controls preload="none"></audio></div><details><summary>创建客户音色（需配置服务与授权样本）</summary><label>10秒～5分钟清晰声音样本<input id="sampleUpload" type="file" accept=".mp3,.wav,.m4a"></label><label class="check"><input type="checkbox" id="cloneConsent">客户已授权将声音样本上传至 MiniMax 创建音色；服务调用可能计费</label><button id="cloneVoice">创建本人音色</button><button id="saveClonedVoice" type="button">将创建成功的音色存入音色库</button><p id="voiceLibraryHint" class="hint">先在“我的音色”保存声音样本，再创建；录音不等于已克隆。</p><p class="hint">配置服务并创建成功后才会填入音色ID；参考样本不会直接变成完整旁白。再生成当前台词并试听，相似度未经实际确认不能作为可用结论。</p></details></details><section id="talkNarrationResult" hidden aria-labelledby="talkNarrationHeading"><h2 id="talkNarrationHeading" tabindex="-1">试听本次旁白</h2><audio id="voicePreview" aria-label="本次台词的完整旁白" controls hidden></audio><p id="voiceInfo" class="hint"></p></section><details id="talkNarrationUpload"><summary>已有完整旁白？上传录音</summary><label class="upload">上传客户录好的完整旁白<input id="audioUpload" type="file" accept="audio/*,video/mp4,video/webm"></label></details></section>
+<section class="step" data-panel="3" hidden><div class="section-head"><small>04 / PERSON & VIDEO</small><h1>人物怎么出镜，由素材决定。</h1><p>使用这份作品保存的人物素材。</p></div><div id="realVideoFields"><label class="upload">上传客户授权的真实人物视频<input id="videoUpload" type="file" accept="video/*"></label><div id="videoActions" class="actions" hidden><button id="replaceVideo" type="button">重新选择</button><button id="removeVideo" type="button">移除视频</button></div><button id="undoVideoRemoval" type="button" hidden>撤销移除</button><video id="rawPreview" controls playsinline preload="metadata" hidden></video><p id="videoInfo" class="hint"></p></div><div id="photoFields" hidden><p class="notice">上传清晰原图和参考声音。成片按上半身取景，生成后可预览并制作字幕和封面。</p><button id="openPhoto">展开照片口播工具</button><iframe id="photoFrame" allowfullscreen title="H3照片口播" hidden></iframe><button id="adoptPhoto">采用下方工具生成的口播结果</button></div></section>
+<section class="step" data-panel="4" hidden><div class="section-head"><small>05 / CAPTIONS & EDIT</small><h1>字幕与配乐</h1><p>为当前成片选择字幕、画幅和配乐。</p></div><div class="talk-caption-setting"><label class="talk-caption-toggle" for="captions_enabled"><span>使用人声字幕</span><input id="captions_enabled" type="checkbox" role="switch" aria-describedby="captionInfo"></label><p id="captionInfo" class="hint" role="status">已关闭。本次导出不加人声字幕。</p>
+<div id="tkCaptionTools" hidden>
+  <label for="talk_caption_layout">字幕排版</label>
+  <select id="talk_caption_layout"><option value="clear">清晰 · 下方居中</option><option value="large">大字 · 下方居中</option><option value="template">沿用模板字号与位置</option></select>
+  <button type="button" id="tkMatchScript">按原台词校字</button>
+</div>
+<div id="tkCorrections" hidden>
+  <strong id="tkCorrectionCount"></strong><div id="tkCorrectionList"></div>
+  <p class="hint">保留每句起止时间。采用后请试听核对，再重新生成包装成片。</p>
+  <div class="actions"><button class="primary" type="button" id="tkCorrectionUse">采用校字</button><button type="button" id="tkCorrectionCancel">保留当前字幕</button></div>
+</div>
+</div>
+<section id="tkStylePicker" aria-label="字幕与包装">
+  <button type="button" id="tkStyleToggle" aria-expanded="false" aria-controls="tkStyleOptions">
+    <span id="tkStyleDemo" aria-hidden="true"><b>主标题</b><em>副标题</em></span>
+    <span class="tk-style-meta"><strong>字幕与包装</strong><span id="tkStyleCurrent" aria-live="polite">当前 · 简洁原片</span></span>
+    <span class="tk-style-cta"><span id="tkStyleAction">更换样式</span><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="m3 6 5 5 5-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+  </button>
+  <div id="tkStyleOptions" hidden>
+    <div id="templateCards" class="template-cards"></div><label>包装样式<select id="template"><option value="">简洁原片 · 不套网感模板</option></select></label>
+    <p class="hint">上方为标题与字幕配色示意。是否显示人声字幕由上方开关控制。完整效果请看 3 秒包装预览，双语样式需自备译文。</p>
+  </div>
+</section>
+<div id="captionEditing" hidden><div class="actions"><button id="recognize">本机识别人声字幕</button><label class="file-button">导入 SRT<input id="srtUpload" type="file" accept=".srt"></label><button id="addCue">加一句字幕</button></div><div id="cueEditor" class="cue-editor"></div><label class="check"><input id="cueReviewed" type="checkbox">我已试听并核对这些字幕的文字和起止时间</label><div class="actions"><button id="verifyCues">确认当前字幕时间表</button><button id="previewCue">播放选中字幕区间</button></div></div><div id="talkScore"></div><div class="row"><label>包装画幅<select id="ratio"><option value="source">跟随原片</option><option value="9:16">9:16 竖屏</option><option value="16:9">16:9 横屏</option><option value="1:1">1:1 方形</option></select><small>画幅不同时自动补边，保留完整画面。</small></label><label>音乐音量 <output id="talkMusicLevel">14%</output><input id="music_volume" type="range" min="0" max="0.5" step="0.01" value="0.14"></label></div><label>背景音乐<select id="talkMusicPreset"><option value="">不加背景音乐</option></select></label><audio id="talkMusicPlayer" aria-label="试听所选背景音乐" controls hidden></audio><small id="talkMusicInfo" role="status" hidden></small><details><summary>上传自己的音乐</summary><label>选择音频文件<input id="musicUpload" type="file" accept="audio/*"></label></details><label class="check"><input id="sfx" type="checkbox">使用模板的重点音效</label><button id="renderPreview">先看3秒包装预览</button><button id="renderVideo" class="primary">生成包装成片</button></section>
+<section class="step" data-panel="5" hidden><div class="section-head"><small>06 / COVER</small><h1>视频封面</h1><p>取当前成片的真实画面排字，沿用项目标题。修改成片或标题后需重新制作封面。</p></div><label>封面版式<select id="coverTemplate"></select></label><label>从第几秒取画面<input id="frameAt" type="number" min="0" value="1" step="0.1"></label><button id="makeCover" class="primary">用当前成片生成封面</button><img id="coverPreview" alt="本项目封面" hidden><a id="coverDownload" class="download" hidden download>下载封面</a></section>
+<section class="step" data-panel="6" hidden><div class="section-head"><small>07 / REVIEW & DELIVERY</small><h1>预览与下载</h1><p>当前项目的文案、声音、字幕、成片和封面在这里一起交接。</p></div><button type="button" id="tkCompareSize" aria-controls="talkCompare" hidden>放大成片</button><div id="talkCompare"><div><b>原片</b><video id="compareRaw" preload="metadata" playsinline controls></video></div><div><b>包装成片</b><video id="compareDone" preload="metadata" playsinline controls></video></div></div>
+ <div id="deliveryInfo" class="notice"></div><button id="talkExport" class="primary">打包下载</button><a class="download" id="talkCoverFile" download hidden>下载封面</a><a id="finalDownload" class="download" hidden download>下载包装成片</a><a id="originalDeliveryDownload" class="download" hidden download>下载原片</a><a id="srtDownload" class="download" hidden download>下载可编辑字幕 SRT</a><button id="downloadScript">下载台本、标题与交付说明</button><details><summary>发布与商家分享</summary><p>先下载当前版本并核对；高级工作室保留原有发布与分享入口。进入时会显示本项目成片、标题和封面，发布仍需手动确认。</p><button id="handoffPublish">带着当前项目进入发布</button></details><p class="hint">这一版输出MP4、字幕、封面和台本；剪映原生草稿仍需另行制作。</p></section>
+<p id="operationStatus" role="status"></p><div id="taskProgress" hidden><i></i></div>
+<footer class="flow-footer"><button id="previous">上一步</button><span id="stepCount"></span><button id="next" class="primary">下一步</button></footer>
+</main>
+<aside id="talkDock" aria-label="口播预览和生成">
+<div class="tk-dock-head"><h2 id="talkDockTitle">视频预览</h2><button type="button" id="talkHistory">历史版本</button></div>
+<div id="talkTalent" hidden><img alt="人物取景参考" id="talkPhotoThumb"></div>
+<div id="talkEstimate"><strong id="talkTiming"></strong><div id="talkNeed"></div></div>
+<section class="monitor" id="projectPreview" aria-label="当前项目预览" hidden><div class="monitor-head"><span>当前项目预览</span><b id="previewLabel"></b><button type="button" id="previewExpand" aria-controls="mainPreview" hidden>全屏预览</button></div><div id="resultPreviewChoices" class="result-preview-choices" role="group" aria-label="选择要预览的视频版本" hidden><button type="button" id="showOriginalResult" aria-pressed="false">看原片</button><button type="button" id="showPackagedResult" aria-pressed="false">看包装成片</button></div><video id="mainPreview" controls playsinline preload="metadata" aria-label="当前项目视频" hidden></video><div class="result-downloads"><a id="downloadOriginalResult" class="download" hidden download>下载原片</a><a id="downloadPackagedResult" class="download" hidden download>下载包装成片</a></div><p id="previewExpandStatus" role="status" class="hint preview-status"></p><p id="projectNote" class="hint">生成原片和包装成片可分别预览、下载。</p></section>
+ <div id="takeDecide" hidden>
+ <strong id="takeTitle">新版原片尚未采用</strong>
+ <div class="tk-pair"><button id="tkNew">看新版</button><button id="tkOld">看上版</button></div>
+ <button id="tkChoose" class="primary">采用新版，去包装</button><button id="tkKeep">沿用上版，去包装</button>
+ </div>
+ <div id="talkBudget" hidden></div>
+ <button id="talkProduce" class="primary" hidden>生成口播原片</button>
+ <div id="talkJobInfo" hidden role="status"></div>
+ <section id="talkAudit" hidden><div class="tk-dock-head"><h3>原片质检</h3><button type="button" id="talkReview">本机抽查</button></div>
+ <p id="talkCheckNote" class="hint" role="status"></p><div id="talkCheckList"></div></section>
+</aside>
+<dialog id="talkHistoryDialog" class="app-dialog"><div class="dialog-top"><h2>历史版本</h2><button type="button" onclick="this.closest('dialog').close()" aria-label="关闭历史版本">×</button></div>
+<p id="talkHistoryStatus" role="status"></p><div id="talkVersions"></div></dialog>
+</div><section id="promoView" class="promo-shell" hidden>
+<div class="promo-top"><button id="promoBackHome" class="quiet-button">← 返回首页</button><label><span>作品名称</span><input id="promoName" aria-label="宣传片作品名称" placeholder="例如：张记面馆 · 到店介绍"></label><button id="promoSave">保存作品</button></div>
+<nav id="shopFlowNav" class="shop-flow-nav" aria-label="门店宣传片主流程">
+  <button type="button" data-shop-stage="profile"><span>01</span> 门店档案</button>
+  <button type="button" data-shop-stage="media"><span>02</span> 门店素材</button>
+  <button type="button" data-shop-stage="edit"><span>03</span> 镜头剪辑</button>
+  <strong id="shopFlowCurrent"></strong>
+</nav>
+<section id="shopFlowProfile" class="shop-flow-panel" aria-labelledby="shopFlowProfileTitle" hidden>
+  <h1 id="shopFlowProfileTitle">先选一家门店</h1><p>已有门店可以直接使用。第一次制作，先填门店名称建立档案。</p>
+  <div class="shop-flow-profile-grid">
+    <section><div class="shop-flow-heading"><h2>我的门店</h2><button type="button" id="shopFlowNew">＋ 新建门店</button></div><div id="shopFlowProfiles" class="shop-flow-shops"></div></section>
+    <form id="shopFlowForm"><h2 id="shopFlowFormTitle">新建门店档案</h2>
+      <div class="row"><label>门店名称 <input id="shopFlowName" required maxlength="100" placeholder="填写招牌上的准确店名"></label><label>行业 <input id="shopFlowIndustry" maxlength="60" placeholder="例如：餐饮、酒店"></label></div>
+      <label>真实卖点 <textarea id="shopFlowFacts" maxlength="2000" rows="3" placeholder="有哪些值得顾客来看的产品或服务？"></textarea></label>
+      <details><summary>地址与活动条件</summary><label>门店地址 <input id="shopFlowAddress" maxlength="300"></label><label>活动条件 <textarea id="shopFlowOffer" maxlength="1000" rows="2"></textarea></label></details>
+      <button type="submit" id="shopFlowContinue" class="primary">保存档案，去上传素材 →</button>
+    </form>
+  </div>
+</section>
+<section id="shopFlowMedia" class="shop-flow-panel" aria-labelledby="shopFlowMediaTitle" hidden>
+  <div class="shop-flow-heading"><div><h1 id="shopFlowMediaTitle">门店素材</h1><p>两种方式共用本店素材，视频只需上传一次。</p></div><button type="button" id="shopFlowBack">返回门店档案</button></div>
+  <div class="shop-modes" role="group" aria-label="选择创作方式">
+    <button type="button" id="shopModeAuto" aria-pressed="true" aria-label="AI自动创作" aria-describedby="shopModeAutoHint" aria-controls="shopAutoSettings shopLibrary">
+      <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m12 5 2.2 6.8L21 14l-6.8 2.2L12 23l-2.2-6.8L3 14l6.8-2.2L12 5ZM5 2v5M2.5 4.5h5M20 3v4m-2-2h4"/></svg>
+      <span><strong>AI自动创作</strong><small id="shopModeAutoHint">选本店实拍，AI 写旁白、剪视频</small></span>
+    </button>
+    <button type="button" id="shopModeReference" aria-pressed="false" aria-label="模仿参考视频" aria-describedby="shopModeReferenceHint" aria-controls="shopReference shopLibrary">
+      <svg aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="14" rx="3"/><path d="m10 8 5 3-5 3V8ZM7 21h10"/></svg>
+      <span><strong>模仿参考视频</strong><small id="shopModeReferenceHint">贴链接或传视频，按它的节奏剪</small></span>
+    </button>
+  </div>
+  <p id="shopToolWarning" role="alert" hidden>剪辑工具加载失败，请刷新工作台后重试。</p>
+  <div id="shopAutoSettings"><div id="promoShopMemory" hidden></div></div>
+  <section class="shop-reference" id="shopReference" aria-labelledby="shopReferenceHeading" hidden>
+    <header class="shop-reference-heading"><div><h2 id="shopReferenceHeading">参考视频</h2><p>自动从本店素材库选镜，无需再勾选。</p></div></header>
+    <details id="shopReferenceSource" open>
+      <summary><span id="shopReferenceSourceLabel">添加参考视频</span></summary>
+      <div class="shop-reference-inputs">
+        <label class="shop-reference-ai"><input type="checkbox" id="shopReferenceAI" checked> AI 分析参考片与已有实拍 <small>使用本机 Codex 额度</small></label>
+        <label for="shopReferenceLink">抖音分享链接或视频直链</label>
+        <div class="shop-reference-link"><input id="shopReferenceLink" type="text" maxlength="4096" placeholder="粘贴抖音分享文字或链接" autocomplete="off"><button type="button" id="shopReferenceAnalyze" class="primary">生成拍摄清单</button></div>
+        <label class="shop-reference-file">或上传参考视频 <input type="file" id="shopReferenceFile" accept="video/*,.mov,.m4v,.mkv,.webm"></label>
+      </div>
+    </details>
+    <p id="shopReferenceStatus" role="status" aria-live="polite"></p>
+    <button type="button" id="shopReferenceRetry" hidden>重新读取清单</button>
+    <div id="shopReferenceGuide" hidden>
+      <div class="shop-reference-summary"><strong id="shopReferenceCount"></strong><span id="shopReferenceMatchCount"></span></div>
+      <div class="shop-footage-actions">
+        <label>成片目标时长（秒）<input type="number" id="shopReferenceSeconds" min="4" max="180" step="1" placeholder="留空，跟随参考片节奏"></label>
+<button type="button" class="primary" id="shopReferenceFootage">按实拍智能选镜</button>
+        <label class="shop-reference-ai"><input type="checkbox" id="shopReferenceAutoFootage"> 上传新实拍后自动选镜</label>
+        <small>AI 看本店实拍，按参考片节奏挑片段、写旁白。分析使用本机 Codex 额度。</small>
+      </div>
+      <p id="shopReferenceFootageStatus" role="status" aria-live="polite"></p>
+      <input hidden id="shopReferenceLocalFile" type="file" accept="video/*,.mp4,.mov,.m4v,.webm" aria-label="选择原参考视频，仅本页对比">
+      <div id="shopReferenceLocal" hidden><span id="shopReferenceLocalStatus" role="status"></span>
+        <button id="shopReferenceLocalRemove" type="button" hidden>移除本页原片</button>
+      </div>
+      <p id="shopReferenceMode"></p>
+      <p id="shopReferenceNarrationBasis"></p>
+      <label id="shopReferenceFilter" class="shop-reference-ai" hidden><input type="checkbox" id="shopReferenceMissing"> 只看待补拍的镜头</label>
+      <ol id="shopReferenceRows"></ol>
+      <div class="shop-reference-actions">
+        <button type="button" id="shopReferenceSaveNarration" hidden>保存旁白修改</button>
+        <span id="shopReferenceNarrationStatus" role="status"></span>
+        <button type="button" id="shopReferenceUse" class="primary">用现有素材先做一版 →</button>
+        <button type="button" id="shopReferenceAdd">去上传补拍素材</button>
+      </div>
+      <p id="shopReferenceNext"></p>
+    </div>
+  </section>
+  <section id="shopLibrary" aria-labelledby="shopLibraryTitle">
+  <div class="shop-flow-heading shop-library-head">
+    <h2 id="shopLibraryTitle">本店素材库 <span id="shopLibraryCount"></span></h2>
+    <div class="shop-library-tools">
+      <button type="button" id="shopPickAll" aria-controls="shopFlowGrid" hidden>全选</button>
+      <button type="button" id="shopLibraryToggle" aria-controls="shopLibraryClips" aria-expanded="true" hidden>查看素材</button>
+      <button type="button" id="shopFlowRefresh">刷新素材</button>
+      <button type="button" id="shopUploadToggle" aria-controls="shopUploadPanel" aria-expanded="true" hidden>＋ 上传实拍</button>
+    </div>
+  </div>
+  <div class="shop-flow-upload" id="shopUploadPanel">
+    <label class="check"><input type="checkbox" id="shopFlowConsent">我有权保存并使用这些门店实拍</label>
+    <label>上传素材类别 <select id="shopFlowCategory"></select></label>
+    <label>保存方式 <select id="shopFlowStorage"><option value="original" selected>保留原画质</option><option value="compress">压缩后入库</option></select></label>
+    <label class="shop-flow-file">上传门店视频<input id="shopFlowFiles" type="file" multiple accept=".mp4,.mov,.webm,.mkv,.m4v"></label>
+    <small>可多选手机原视频，单段最多 2 GB、0.5 秒至 30 分钟。</small>
+  </div>
+  <div id="shopFlowUploadFeedback"></div>
+  <div id="shopLibraryClips">
+  <div id="shopFlowGrid" class="shop-flow-grid"></div>
+  <button type="button" id="shopFlowMore" hidden>加载更多素材</button>
+  <div id="shopFlowGuide"></div>
+  </div>
+  </section>
+  <footer class="shop-flow-actions"><span id="shopFlowCount" role="status"></span><button type="button" id="shopFlowEdit" class="primary">用选中的素材去剪辑 →</button></footer>
+</section>
+<p id="shopFlowStatus" role="status" aria-live="polite" hidden></p>
+<button id="shopFlowCatalogStart" type="button" class="primary" hidden>使用门店素材制作 →</button>
+<div class="promo-tools"><nav class="promo-step-nav" aria-label="宣传片制作步骤"><button data-promo-step="0" class="on" aria-current="step"><b>01</b> 快速混剪</button><button data-promo-step="1"><b>02</b> 精细调整</button><button data-promo-step="2"><b>03</b> 预览与下载</button></nav>
+<nav class="promo-shortcuts" aria-label="剪辑配置快捷入口">
+<button type="button" data-promo-jump="title">视频标题</button>
+<button type="button" data-promo-jump="voice">配音</button>
+<button type="button" data-promo-jump="music">配乐</button>
+<button type="button" data-promo-jump="captions">字体与字幕</button>
+</nav></div>
+<div class="promo-columns"><div>
+<section class="promo-panel promo-prepare" data-promo-panel="0">
+<section id="quickMixPanel" class="quick-mix-panel" aria-labelledby="quickMixTitle">
+  <header class="quick-mix-heading"><h1 id="quickMixTitle">门店宣传片</h1></header>
+  <div class="quick-mix-grid">
+    <div class="quick-mix-controls">
+      <section id="quickMixTitleEditor" aria-labelledby="quickMixTitleLabel">
+        <h2 id="quickMixTitleLabel">视频标题</h2>
+        <div id="promoTitleFields">
+          <div class="promo-title-inputs">
+            <label for="studioTitle">主标题<input id="studioTitle" maxlength="80" placeholder="例如：今晚约饭去哪儿？"></label>
+            <label for="studioSubtitle">副标题 <small>选填</small><input id="studioSubtitle" maxlength="80" placeholder="可写店名或一句特色"></label>
+          </div>
+          <figure class="promo-title-proof"><figcaption>标题样式预览</figcaption>
+            <div class="studio-title-demo"><strong id="studioMainTitleDemo"></strong><span id="studioSecondTitleDemo" hidden></span></div>
+            <p id="promoTitleEmpty">输入标题后在这里预览</p>
+          </figure>
+        </div>
+      </section>
+      <section id="quickMixTemplateField" class="quick-mix-field" aria-labelledby="quickMixGoalTitle">
+        <div class="quick-mix-label"><div><h2 id="quickMixGoalTitle">这条视频想怎么拍？</h2></div></div>
+        <details id="promoTemplateMore" class="promo-template-more">
+          <summary>选择剪辑模板<span id="promoTemplateCurrent" hidden></span></summary>
+          <section class="fx-library" id="operatorCreativePresets" hidden aria-label="宣传片创作模板"></section>
+        </details>
+      </section>
+      <section class="quick-mix-field" aria-labelledby="quickMixScriptTitle"><div class="quick-mix-label"><div><h2 id="quickMixScriptTitle">解说台词</h2></div></div><div id="quickMixScriptModes" class="quick-mix-script-options" role="group" aria-label="选择台词来源"><button type="button" data-quickmix-script="own"><b>我自己写台词</b><small>直接配音，不分析视频</small></button><button type="button" data-quickmix-script="template"><b>按模板改写</b><small>按选好的主题排镜、写旁白</small></button><button type="button" data-quickmix-script="visual"><b>让 AI 看画面写</b><small>先推荐两版，再由你采用</small></button></div>
+<section id="promoTemplateScript" aria-label="按模板改写台词" hidden>
+<div class="promo-rewrite-header"><div><span>当前模板</span><strong id="promoRewriteTemplateName">还未选择模板</strong></div><button type="button" id="promoRewritePick">前往剪辑模板</button></div>
+<section id="promoTemplateFields" aria-labelledby="promoFieldsTitle" hidden>
+  <div class="promo-fields-head"><strong id="promoFieldsTitle">补充本片信息</strong><span>选填 · 只用于这条视频</span></div>
+  <div id="promoFieldsGrid"></div>
+  <p id="promoFieldsHelp"></p>
+</section>
+<div id="promoCutOptions" hidden>
+  <label><input type="checkbox" id="promoAutoCut" checked aria-describedby="promoCutHint">让 AI 从现有视频里选片段、排顺序</label>
+  <small id="promoCutHint"></small>
+</div>
+<button type="button" id="promoRewriteStart" class="primary" disabled>一键改写文案</button>
+<p id="promoRewriteStatus" role="status"></p>
+<div id="promoRewriteResult" hidden><div id="promoRewriteLines"></div><div class="promo-rewrite-footer"><small id="promoRewriteCount"></small></div></div>
+</section>
+      </section>
+      <section class="quick-mix-field" aria-labelledby="quickMixAudioTitle"><div class="quick-mix-label"><div><h2 id="quickMixAudioTitle">声音方式</h2></div></div><div id="quickMixAudioModes" class="quick-mix-script-options" role="group" aria-label="选择声音方式"><button type="button" data-quickmix-audio="workbench"><b>云端配旁白</b><small>选音色，生成并试听</small></button><button type="button" data-quickmix-audio="upload"><b>上传完整旁白</b><small>保留客户已经录好的声音</small></button><button type="button" data-quickmix-audio="music"><b>只用音乐</b><small>做无人物解说的氛围片</small></button></div></section>
+    </div>
+    <aside class="quick-mix-summary"><div class="quick-mix-summary-head"><span>生成前确认</span><strong id="quickMixReadiness">等待素材</strong></div><dl><div><dt>模板</dt><dd id="quickMixTemplate">尚未选择</dd></div><div><dt>台词</dt><dd id="quickMixScript">我自己写台词</dd></div><div><dt>声音</dt><dd id="quickMixVoice">云端配旁白</dd></div><div><dt>配乐</dt><dd id="quickMixMusic">模板推荐</dd></div><div><dt>字幕</dt><dd id="quickMixCaptions">模板推荐</dd></div></dl><p id="quickMixStatus" class="quick-mix-status" role="status">上传实拍后即可选模板。</p><button id="quickMixGenerate" type="button" class="primary">生成第一版 →</button><button id="quickMixFineTune" type="button" class="quick-mix-secondary">先逐镜精细调整</button></aside>
+  </div>
+</section>
+<div class="promo-prep-grid">
+<button type="button" id="shopFlowTools" aria-expanded="false" aria-controls="promoMaterials" hidden>查看已用镜头与素材工具</button>
+<section id="promoMaterials" class="promo-materials" aria-labelledby="promoMaterialsTitle"><h2 id="promoMaterialsTitle">实拍素材</h2>
+<label class="promo-storage">视频保存方式<select id="promoClipStorage"><option selected value="original">保留原画质</option><option value="compress">压缩后使用</option></select></label>
+<label class="upload promo-dropzone"><span class="promo-upload-icon" aria-hidden="true">↑</span><span class="promo-upload-copy"><strong>上传实拍视频</strong><small>可拖入手机原视频，每段最多 2 GB、30 分钟。</small></span><span class="promo-browse" aria-hidden="true">选择视频</span><input id="promoClipInput" aria-label="上传门店或商品实拍视频" type="file" accept="video/*" multiple></label><p id="promoClipInfo" class="voice-file" role="status">还没有选择实拍视频</p><div id="promoClipPreviews" class="clip-preview-grid" role="group" aria-label="已上传的视频素材" hidden></div>
+</section>
+</div>
+<section class="promo-audio-board" aria-label="声音与配乐">
+<h2>声音与配乐</h2><div class="promo-audio-grid">
+<div class="promo-audio-lane" id="promoAudioVoiceLane">
+<label id="promoVoiceUploadCard" class="upload promo-audio-upload">上传已录好的旁白<input id="promoVoiceInput" type="file" accept="audio/*"><small class="hint">选择已录好整篇台词的音频文件。</small></label><audio id="promoVoicePlayer" controls hidden></audio><p id="promoVoiceInfo" class="voice-file"></p>
+<details id="naturalVoicePanel" class="natural-voice-panel" open><summary>台词与配音</summary>
+<p class="hint">选好音色并生成旁白后，先试听，满意再点「采用本次旁白」。</p>
+<div class="promo-private-voices" id="promoPrivateVoices" role="group" aria-label="我的音色" hidden></div>
+<details class="promo-record-panel" id="promoRecordPanel">
+<summary id="promoRecordTitle">录制我的音色</summary>
+<p>找个安静的地方，麦克风离嘴约一掌。点「开始录音」，用平时的声音每秒数一个。数完就能点「停止录音」，也可以先说句平时招呼客人的话。</p>
+<p class="promo-read-label">跟着数 · 约 20 秒</p>
+<ol id="promoReadAlong" aria-label="从 1 数到 20"><li>1</li> <li>2</li> <li>3</li> <li>4</li> <li>5</li> <li>6</li> <li>7</li> <li>8</li> <li>9</li> <li>10</li> <li>11</li> <li>12</li> <li>13</li> <li>14</li> <li>15</li> <li>16</li> <li>17</li> <li>18</li> <li>19</li> <li>20</li></ol>
+<button type="button" id="promoRecord" aria-describedby="promoRecordStatus">开始录音</button>
+<p class="hint" id="promoRecordStatus" role="status"></p>
+<div id="promoCloneDetails" hidden>
+<audio id="promoRecordedSample" aria-label="试听我的录音" controls preload="metadata"></audio>
+<label for="promoCloneName">音色名称</label>
+<input id="promoCloneName" maxlength="40" placeholder="例如：门店 · 老板" value="我的声音" autocomplete="off">
+<label class="promo-clone-consent"><input type="checkbox" id="promoCloneConsent">我有权使用这段录音，同意上传到云端创建音色。</label>
+<button type="button" id="promoCloneSave">保存为我的音色</button>
+<p class="hint" id="promoCloneStatus" role="status"></p>
+</div>
+</details>
+<label><span class="promo-select-caption">选择配音音色</span><select id="naturalVoiceSelect" aria-label="配音声音" aria-describedby="naturalVoiceNote"><option value="">正在加载音色…</option></select></label><p id="naturalVoiceNote" class="hint" aria-live="polite">正在读取云端音色。</p><div class="natural-voice-audition"><button id="naturalVoicePreview" type="button">▶ 试听参考样音</button><audio id="naturalVoiceSample" controls hidden></audio></div>
+<div class="script-assist"><div class="script-business"><label>门店名称<input id="promoMerchant" maxlength="100" placeholder="填写准确店名"></label><label data-script-vision-only hidden>文案目标时长<select id="promoScriptSeconds"><option value="0">按完整素材匹配 · 推荐</option><option value="30">约30秒</option><option value="45">约45秒</option><option value="60">约60秒</option><option value="90">约90秒</option></select></label></div><details><summary>补充本条宣传重点（可选）</summary><label>已核实的卖点、房型或活动条件<textarea id="promoFacts" rows="2" maxlength="2000" placeholder="这里只填真实信息；未展示的床铺、早餐、服务和房价不会凭空补写"></textarea></label></details><div id="promoVisionFields" hidden><button id="promoRecommendScript" type="button">✦ 根据视频推荐台词</button><p id="promoScriptStatus" class="hint" role="status" aria-live="polite">先核对店名与目标时长，再按实拍画面推荐两版台词。</p><small id="promoScriptService" class="hint">推荐会保存素材，并将抽样画面与可识别原声文字发送至写作服务。锁定镜头后只分析本次取景范围。</small><div id="promoScriptResult" hidden><div id="promoScriptChoices" class="script-drafts" role="group" aria-label="选择推荐台词"></div><button id="promoScriptAdopt" type="button">使用台词并匹配画面时长</button><small id="promoScriptBasis" class="hint"></small><details><summary>参考了哪些画面？</summary><ol id="promoScriptObservations"></ol></details></div></div></div><label class="natural-voice-script">人物要说的话<textarea id="naturalVoiceText" rows="3" maxlength="500" placeholder="例如：忙了一天，来这里坐坐吧。喝杯咖啡，慢慢放松一下。"></textarea><small id="naturalVoiceCount">0 / 500</small></label><div id="operatorSentenceTones" hidden></div><div class="natural-voice-actions"><label>整段说话方式<select id="naturalVoiceStyle"><option value="natural">自然聊天 · 推荐</option><option value="bright">轻快推荐</option><option value="steady">稳重介绍</option></select></label><button id="naturalVoiceGenerate" type="button" class="primary">生成旁白，先试听</button></div><p id="naturalVoiceStatus" class="voice-file" role="status" aria-live="polite">先试听参考样音，再生成本次旁白；试听结果后决定是否采用。</p><a id="naturalVoicePrevious" target="_blank" hidden>试听上次生成的旁白</a></details>
+</div>
+<section class="promo-music-choice" id="promoMusicArea" aria-label="背景音乐">
+  <h3>背景音乐</h3>
+  <div class="promo-score-modes" role="group" aria-label="配乐方式">
+    <button id="promoMusicSmart" type="button" aria-controls="promoSmartMusic" aria-pressed="true">智能分段配乐</button>
+    <button id="promoMusicSingle" type="button" aria-controls="promoSingleMusic" aria-pressed="false">手动选曲</button>
+  </div>
+  <section id="promoSmartMusic" aria-label="分段配乐安排">
+    <p id="promoScoreHint" class="hint" role="status">添加镜头后，按开头钩子和场景变化选曲。</p>
+    <ol id="promoScoreSegments" aria-label="分段曲目"></ol>
+    <audio id="promoScorePlayer" aria-label="试听当前段落" preload="none" hidden></audio>
+    <button id="promoScoreRetry" type="button" hidden>重新选配</button>
+  </section>
+  <div id="promoSingleMusic" hidden>
+    <label>选择曲目<select id="promoMusicPreset"><option value="">不加背景音乐</option></select></label>
+    <audio id="promoMusicPlayer" aria-label="试听所选背景音乐" controls hidden></audio><p id="promoMusicInfo" class="voice-file" role="status" hidden></p>
+    <details><summary>上传自己的音乐</summary><label>选择音频文件<input id="promoMusicInput" type="file" accept="audio/*"></label></details>
+  </div>
+  <label>音乐音量<select id="promoVolume"><option value=".25">明显一点 · 25%</option><option value=".4">音乐为主 · 40%</option></select></label>
+</section>
+</div></section>
+<div class="promo-footer"><span class="hint">第一版可直接生成，也可以先逐镜检查。</span><button id="promoToPlan" class="primary">精细调整当前片 →</button></div></section>
+<section class="promo-panel promo-plan" data-promo-panel="1" hidden>
+<div class="promo-plan-heading">
+  <h1>安排画面</h1>
+  <button id="promoCompose" class="primary" type="button">合成视频 →</button>
+</div>
+<section id="promoShotEditor" hidden aria-label="逐镜预览与编辑">
+  <div class="shot-editor-grid">
+    <section class="shot-preview-pane">
+      <div class="shot-preview-heading"><h2 id="promoFocusName">镜头预览</h2><span id="promoFocusNumber"></span></div>
+      <div class="shot-monitor"><video id="promoFocusVideo" muted playsinline preload="metadata" aria-label="选中镜头的实拍预览"></video><span id="promoFocusSubtitle" hidden></span></div>
+      <div class="shot-transport"><button type="button" id="promoFocusPlay">播放本镜</button><output id="promoFocusClock"></output></div>
+    </section>
+    <section class="shot-inspector">
+      <div class="shot-inspector-heading"><h2>本镜解说</h2><button type="button" id="promoFocusVoice">去配音</button></div>
+      <div class="shot-inspector-fields">
+        <label>本镜台词<textarea id="promoFocusLine" rows="2" maxlength="500" placeholder="写下这一个镜头想说的话"></textarea></label>
+        <label id="promoFocusToneField">配音语气<select id="promoFocusTone"></select></label>
+        <details class="shot-caption-details"><summary>查看本镜字幕</summary><p id="promoFocusCaptions"></p></details>
+      </div>
+      <p class="shot-editor-audio" id="promoFocusNote"></p>
+    </section>
+  </div>
+  <section class="shot-timeline"><div class="shot-timeline-heading"><h2>镜头顺序</h2><span id="promoFocusDragHint">拖动缩略图调整顺序</span><span id="promoFocusTotal"></span></div><div class="shot-track" id="promoFocusTrack" role="group" aria-label="选择镜头"></div></section>
+</section>
+<div class="promo-plan-options" aria-label="剪辑与输出设置">
+  <details id="promoShotDetails"><summary>裁剪、替换与排序</summary><div id="promoShots"></div></details>
+  <div id="operatorTransitions" hidden></div>
+  <details id="promoPackagingOptions">
+    <summary>标题、字幕与画幅</summary>
+    <section class="promo-style-lane" aria-label="标题、字幕与画幅">
+      <details id="promoCaptionPanel"><summary>校对旁白字幕</summary><label><input id="promoCaptionsEnabled" type="checkbox" checked> 合成后自动加入逐句旁白字幕</label><p id="promoCaptionStatus" class="hint" role="status">字幕按最终声音识别时间，不按文案字数平均分配。</p><label>字幕文字与时间（SRT，可修改后更新）<textarea id="promoCaptionSrt" rows="6" placeholder="生成后可在这里校对字幕"></textarea></label></details>
+      <label>成片画幅<select id="promoRatio"><option value="source">跟第一段素材一致</option><option value="9:16">竖屏 · 适合短视频</option><option value="16:9">横屏 · 适合门店展示</option><option value="1:1">方形</option></select></label>
+    </section>
+  </details>
+</div>
+</section>
+<section class="promo-panel" data-promo-panel="2" hidden><h1 id="promoResultTitle">预览与下载</h1><p class="lead">播放检查画面顺序、旁白、音乐和字幕，满意后下载交付。</p><div class="promo-job-progress"><i id="promoProgress" style="width:0"></i></div><p id="promoJobStatus" class="promo-status" role="status">确认素材后，在上一步开始合成。</p><div id="promoResultEmpty" class="promo-empty">完成合成后，视频会显示在这里。</div><video id="promoResultVideo" class="promo-result-video" controls playsinline hidden></video><div id="promoFinalCheck" hidden></div><button id="promoEditCaptions" type="button" hidden>校对字幕</button><button id="promoAddCaptions" type="button" class="primary" hidden>给这条视频补旁白字幕</button><div id="promoResultLinks" hidden><a id="promoFinalDownload" class="download" download>下载宣传片 MP4</a><a id="promoPackageDownload" class="settings-link" download>下载原始素材与音轨资料包 →</a><a id="promoSrtDownload" class="settings-link" download hidden>下载逐句字幕 SRT</a><p class="hint">资料包含原素材、独立镜头和原始预览；更新后的带字幕MP4与SRT请单独下载。这是素材包，不是剪映原生草稿。</p></div><div id="promoPublishReview" hidden></div><div class="promo-footer"><button id="promoBackPlan">← 修改画面安排</button><button id="promoResume" hidden>查询上次合成进度</button></div></section>
+</div><aside class="promo-support" aria-label="本片概览"><h2>本片概览</h2><div class="promo-runtime"><small>画面总时长</small><strong id="promoOverviewRuntime">0.0 <small>秒</small></strong></div><div id="promoOverviewTrack" class="promo-overview-track" aria-hidden="true"></div><dl><div><dt>实拍素材</dt><dd id="promoOverviewCount">0 / 6 段</dd></div><div><dt>旁白</dt><dd id="promoOverviewVoice">未选择</dd></div><div><dt>配乐</dt><dd id="promoOverviewMusic">未选择</dd></div></dl></aside></div>
+</section><link rel="stylesheet" href="/static/creator-library.css?v=20261118-1"><script src="/static/creator-operator-voices.js?v=20261214-unified1"></script><script src="/static/creator-music.js?v=20261211-smart-score2"></script><script src="/static/h3-duration-plan.js?v=20261203-h3-long-take1"></script><link rel="stylesheet" href="/static/talk-score.css?v=20261214-feedback1"><script src="/static/talk-score.js?v=20261214-feedback1"></script><link rel="stylesheet" href="/static/creator-downloads.css?v=20261213-reveal1"><script src="/static/work-filenames.js?v=20261213-names1"></script><script src="/static/creator-downloads.js?v=20261213-reveal1"></script><script src="/static/creator.js?v=20261214-unified1"></script><script src="/static/voice-performance.js?v=20261122-1"></script><script src="/static/natural-voices.js?v=20261215-autopilot1"></script><script src="/static/promo-script.js?v=20261212-models1"></script><script src="/static/promo-template-script.js?v=20261215-autopilot1"></script><script src="/static/promo-captions.js?v=20261216-sceneretry1"></script><script src="/static/promo-timing.js?v=20261216-freshcut1"></script><script src="/static/promo-recorder.js?v=20261205-work-library2"></script><link rel="stylesheet" href="/static/promo-shot-editor.css?v=20261125-shot-drag1"><script src="/static/promo-shot-editor.js?v=20261204-footage1"></script><link rel="stylesheet" href="/static/promo-transitions.css?v=20261123-1"><script src="/static/promo-transitions.js?v=20261203-media-preview3"></script><link rel="stylesheet" href="/static/creative-presets.css?v=20261214-plain-picker2"><script src="/static/creative-presets.js?v=20261215-multicut2"></script><script src="/static/promo-shot-focus.js?v=20261214-order1"></script><script src="/static/talk-merchant.js?v=20261212-studio2"></script><link rel="stylesheet" href="/static/promo-smart-music.css?v=20261214-score1"><script src="/static/promo-smart-music.js?v=20261215-multicut2"></script><script src="/static/promo-final-check.js?v=20261215-autopilot2"></script><script src="/static/creator-shell.js?v=20261216-single-ref1"></script><script src="/static/creator-library.js?v=20261211-avatar-split1"></script><link rel="stylesheet" href="/static/promo-studio.css?v=20261125-title-font-size1"><script src="/static/promo-shoot-guide.js?v=20261122-shots1-af096fbf68"></script><script src="/static/promo-studio.js?v=20261214-unified1"></script><link rel="stylesheet" href="/static/voice-performance.css?v=20261214-script1"><link rel="stylesheet" href="/static/promo-workspace.css?v=20261215-templatefacts1"><link rel="stylesheet" href="/static/shop-flow.css?v=20261208-visual-picks1"><script src="/static/reference-guide-matches.js?v=20261214-order2"></script><script src="/static/shop-reference-guide.js?v=20261216-compare2"></script><script src="/static/shop-flow.js?v=20261216-compare2"></script><link rel="stylesheet" href="/static/talk-studio.css?v=20261212-captions2"><script src="/static/talk-studio.js?v=20261214-unified1"></script><link rel="stylesheet" href="/static/live-editor.css?v=20261213-hub3"><script src="/static/live-editor.js?v=20261213-hub3"></script><link rel="stylesheet" href="/static/studio-delivery.css?v=20261213-hub3"><script src="/static/studio-delivery.js?v=20261215-autopilot2"></script><link rel="stylesheet" href="/static/promo-multi-picker.css?v=20261215-multicut2"><script src="/static/promo-multi-picker.js?v=20261215-multicut2"></script><script src="/static/promo-upgrade.js?v=20261216-compare2"></script><link rel="stylesheet" href="/static/promo-upgrade.css?v=20261216-compare2"><link rel="stylesheet" href="/static/studio-home.css?v=20261213-hub5"><script src="/static/studio-home.js?v=20261214-unified1"></script><link rel="stylesheet" href="/static/reference-sync.css?v=20261213-rs1"><script src="/static/reference-sync.js?v=20261214-unified1"></script><link rel="stylesheet" href="/static/shop-director.css?v=20261214-dir3"><link rel="stylesheet" href="/static/promo-levels.css?v=20261214-mix1"><script src="/static/shop-director-audio.js?v=20261214-mix1"></script><script src="/static/promo-levels.js?v=20261214-mix1"></script><script src="/static/shop-director.js?v=20261214-shared3"></script><script src="/static/promo-autopilot.js?v=20261215-autopilot5"></script></body></html>

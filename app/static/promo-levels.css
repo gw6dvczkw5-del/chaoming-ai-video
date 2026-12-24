@@ -1,0 +1,62 @@
+/* Shared by the shop director and authenticated customer promo results only. */
+:is(#shopDirector,#jobs) .promo-levels {
+  --pl-accent:#075642;
+  display:grid;gap:8px;color:#14382f;font:14px/1.45 "Microsoft YaHei UI","PingFang SC",sans-serif;
+  padding:12px 16px 14px;border:1px solid #bfd9cd;border-radius:15px;background:#f4faf7;
+  margin:0;min-width:0;box-sizing:border-box;
+}
+:is(#shopDirector,#jobs) .promo-levels [hidden]{display:none!important}
+:is(#shopDirector,#jobs) .promo-levels :is(.pl-head,.pl-controls){display:flex;align-items:center;justify-content:space-between;gap:10px}
+:is(#shopDirector,#jobs) .promo-levels .pl-head strong{color:var(--pl-accent);font-size:16px;line-height:1.4}
+:is(#shopDirector,#jobs) .promo-levels label.pl-row{
+  display:grid;grid-template-columns:4.2em minmax(0,1fr) 3.5em;align-items:center;
+  padding:0;margin:0;gap:9px;min-height:36px;font-weight:650;font-size:14px;letter-spacing:normal;
+}
+:is(#shopDirector,#jobs) .promo-levels .pl-row output{
+  text-align:right;font-variant-numeric:tabular-nums;color:var(--pl-accent);font-weight:750;font-size:14px
+}
+:is(#shopDirector,#jobs) .promo-levels .pl-row input[type="range"]{
+  display:block;appearance:none;width:100%;height:32px;min-width:0;min-height:0;cursor:pointer;
+  padding:0;margin:0;border:0;border-radius:6px;box-shadow:none;background:transparent;accent-color:var(--pl-accent)
+}
+.promo-levels input[type="range"]::-webkit-slider-runnable-track{
+  height:6px;border-radius:12px;background:linear-gradient(to right,#087455 var(--fill,50%),#cddfd6 var(--fill,50%))
+}
+.promo-levels input[type="range"]::-webkit-slider-thumb{
+  appearance:none;width:18px;height:18px;margin-top:-6px;border-radius:50%;background:#087455;
+  border:2px solid #fff;box-shadow:0 1px 5px #14564277,0 0 0 1px #147d62
+}
+.promo-levels input[type="range"]::-moz-range-track{height:6px;border-radius:9px;background:#cddfd6}
+.promo-levels input[type="range"]::-moz-range-progress{height:6px;border-radius:9px;background:#087455}
+.promo-levels input[type="range"]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:#087455;border:2px solid white}
+.promo-levels input[type="range"]:focus-visible{outline:2px solid #147d62;outline-offset:3px}
+:is(#shopDirector,#jobs) .promo-levels .pl-status{font-size:12px;line-height:1.5;color:#44645a;overflow-wrap:anywhere}
+:is(#shopDirector,#jobs) .promo-levels[data-dirty=true] .pl-status{color:#8d4d13}
+:is(#shopDirector,#jobs) .promo-levels button{
+  width:auto;flex:none;min-height:30px;padding:3px 7px;color:#075642;background:none;border:0;
+  border-radius:8px;font-size:13px;font-weight:700;cursor:pointer;margin:0
+}
+:is(#shopDirector,#jobs) .promo-levels .pl-save{
+  min-height:38px;padding:8px 16px;color:white;background:#075642;border-radius:10px;font-size:14px
+}
+:is(#shopDirector,#jobs) .promo-levels button:enabled:hover{color:white;background:#073e31}
+:is(#shopDirector,#jobs) .promo-levels button:disabled{opacity:.58;cursor:default}
+:is(#shopDirector,#jobs) .promo-levels[data-saving=true] button{cursor:wait}
+#shopDirector.sd-done .sd-side{gap:10px}
+#shopDirector.sd-done .sd-side>h3{line-height:1.3}
+#shopDirector.sd-done .sd-side>p{font-size:14px}
+#shopDirector.sd-done .sd-panel{padding:12px 15px}
+#jobs .promo-levels{margin-block:10px}
+#jobs .job button.pl-open{margin:8px 0;color:#fff;background:#075642;padding:9px 14px;border-radius:10px}
+@media(max-width:620px){
+  #shopDirector.sd-done :is(header,footer){padding-block:9px}
+  #shopDirector.sd-done header h2{font-size:19px}
+  #shopDirector.sd-done header small{font-size:12px}
+  #shopDirector.sd-done #shopDirContent{padding:12px;gap:12px}
+  #shopDirector.sd-done video{max-height:36dvh}
+  #shopDirector.sd-done .sd-side{gap:8px}
+  #shopDirector.sd-done .promo-levels{order:-1}
+  :is(#shopDirector,#jobs) .promo-levels{padding:9px 12px 12px;gap:6px}
+  :is(#shopDirector,#jobs) .promo-levels label.pl-row{gap:6px;font-size:13px}
+  :is(#shopDirector,#jobs) .promo-levels .pl-save{padding-inline:10px}
+}

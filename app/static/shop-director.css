@@ -1,0 +1,63 @@
+#promoView #shopDirectorOpen, #promoView #shopDirEditor {
+  border-radius:12px; padding:10px 20px; font-weight:750; border:1px solid #0b5843;
+  color:#fff; background:linear-gradient(115deg,#073d32,#087359);box-shadow:0 4px 12px #12583d22
+}
+#promoView #shopDirectorOpen:disabled {opacity:.57;box-shadow:none}
+#promoView #shopDirectorOpen:hover:enabled,#promoView #shopDirEditor:hover {background:#05392f;transform:translateY(-1px)}
+#promoView .quick-mix-heading:has(#shopDirEditor) {display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+#shopDirector {
+  --ink:#132f29;--green:#075642;--line:#d8e6df;
+  position:fixed;inset:0;margin:auto; width:min(560px,94vw);max-width:none; max-height:92dvh;
+  padding:0;background:#fff; color:var(--ink);border:none;border-radius:22px; box-shadow:0 26px 90px #0c2f2852;
+  font:15px/1.65 "Microsoft YaHei UI","PingFang SC",sans-serif;overflow:hidden
+}
+#shopDirector[open]{display:flex;flex-direction:column}
+#shopDirector::backdrop{background:#09291f75;backdrop-filter:blur(5px)}
+#shopDirector *{box-sizing:border-box;min-width:0}
+#shopDirector :is(p,h2,h3,small,strong){margin:0;line-height:1.65;overflow-wrap:anywhere;letter-spacing:normal}
+#shopDirector header,#shopDirector footer {display:flex;align-items:center; justify-content:space-between;gap:14px;flex:none;padding:18px 24px}
+#shopDirector header{background:linear-gradient(130deg,#093e35,#105d4b);color:white}
+#shopDirector h2{font-size:23px;font-weight:750;color:#fff}
+#shopDirector h3{font-size:22px}
+#shopDirector small{display:block;color:#506b63;font-size:13px}
+#shopDirector header small{color:#caf1dd}
+#shopDirector footer {border-top:1px solid var(--line);justify-content:flex-end;padding-block:14px}
+#shopDirector :is(button,a) {
+  display:inline-flex;justify-content:center;align-items:center;min-height:42px;padding:9px 16px;
+  font:inherit;font-size:14px;line-height:1.4;font-weight:650;text-decoration:none;cursor:pointer;
+  color:var(--green);border-radius:11px;border:1px solid #9bbbad;background:#fff;box-shadow:none;transition:background .15s
+}
+#shopDirector :is(button,a):hover {background:#e3f3eb}
+#shopDirector :is(button,a).sd-go{background:var(--green);border-color:var(--green);color:white}
+#shopDirector :is(button,a).sd-go:hover{background:#053b30}
+#shopDirector button[disabled]{opacity:.6;cursor:wait}
+#shopDirector #shopDirClose{background:#ffffff17;border:1px solid #ffffff4a;color:white;font-size:22px;border-radius:50%;min-height:36px;width:36px;height:36px;padding:0;flex:none}
+#shopDirector #shopDirClose:hover{background:#ffffff35}
+#shopDirContent{display:grid;gap:17px;padding:22px 24px;overflow:auto;overscroll-behavior:contain}
+#shopDirector :is(input,select){width:100%;height:43px;padding:8px 10px;font-size:14px;background:#fff;border:1px solid #acc7bb;border-radius:9px;color:var(--ink)}
+#shopDirector label{display:grid;gap:6px;font-weight:650;font-size:14px}
+#shopDirector .sd-grid{display:grid;gap:12px;grid-template-columns:repeat(2,minmax(0,1fr))}
+#shopDirector .sd-panel{display:grid;gap:7px;border:1px solid var(--line);padding:16px 18px;border-radius:14px;background:#f2f8f5;font-size:14px}
+#shopDirector .sd-panel strong{font-size:16px;color:var(--green)}
+#shopDirector details{margin:0;border:1px solid var(--line);border-radius:12px;background:white;padding:12px 14px;font-size:14px}
+#shopDirector summary{cursor:pointer;color:var(--green);font-weight:700}
+#shopDirector details[open] summary{margin-bottom:12px}
+#shopDirector .sd-line{display:grid;gap:7px;grid-template-columns:minmax(0,1fr) 112px 93px;margin-top:12px}
+#shopDirector details label{margin-bottom:10px}
+#shopDirector details button{margin-top:10px}
+#promoView #shopDirectorOpen[hidden],#promoView #shopDirReview[hidden]{display:none!important}
+#shopDirector .sd-line small{grid-column:1/-1}
+#shopDirector progress{width:100%;height:10px;accent-color:var(--green)}
+#shopDirector #shopDirError,#shopDirector .sd-tip{font-size:14px;color:#894014}
+#shopDirector #shopDirError{padding:10px 24px;background:#fff5e8}
+#shopDirector.sd-done{width:min(800px,95vw)}
+#shopDirector.sd-done #shopDirContent{grid-template-columns:min(34vh,310px) minmax(0,1fr);align-items:start;gap:24px}
+#shopDirector video{position:sticky;top:0;width:100%;aspect-ratio:9/16;max-height:60dvh;object-fit:contain;background:#13221d;border-radius:14px}
+#shopDirector .sd-side{display:grid;gap:12px}
+@media(max-width:620px){
+  #shopDirector :is(header,footer),#shopDirector #shopDirContent{padding:14px 16px}
+  #shopDirector.sd-done #shopDirContent{display:flex;flex-direction:column;align-items:stretch;gap:16px}
+  #shopDirector video{width:auto;align-self:center;position:static;max-height:49dvh;flex:none}
+  #shopDirector .sd-line{grid-template-columns:1fr}
+  #shopDirector .sd-line select{height:34px;width:auto;justify-self:start}
+}

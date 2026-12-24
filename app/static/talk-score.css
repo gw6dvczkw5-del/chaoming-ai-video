@@ -1,0 +1,46 @@
+#talkWorkspace #talkScore,
+#talkWorkspace #talkScoreMusic {
+  --ts-ink:#163f35; --ts-muted:#537268; --ts-line:#cfe1d8; --ts-accent:#0f6048;
+  display:grid;gap:10px;min-width:0;background:#f4faf6;border:1px solid var(--ts-line);
+  padding:16px;border-radius:15px;color:var(--ts-ink);margin:14px 0;
+}
+#talkWorkspace #talkScore {grid-template-columns:minmax(0,1fr) auto;align-items:center;}
+#talkWorkspace #talkScore .ts-look { display:grid;gap:3px;min-width:0; }
+#talkWorkspace #talkScore .ts-look span { font-size:12px;font-weight:600;color:var(--ts-accent); }
+#talkWorkspace #talkScore .ts-look strong { color:var(--ts-ink);font-size:18px;line-height:1.3; }
+#talkWorkspace #talkScore>small { grid-column:1/-1; }
+#talkWorkspace :is(#talkScore,#talkScoreMusic) small {display:block;color:var(--ts-muted);font-size:12px;line-height:1.6;overflow-wrap:anywhere;margin:0;}
+#talkWorkspace :is(#talkScore,#talkScoreMusic) small:empty { display:none; }
+#talkWorkspace :is(#talkScore,#talkScoreMusic) small[role="status"] {color:var(--ts-ink);}
+#talkWorkspace :is(#talkScore,#talkScoreMusic) :is(.ts-actions,.ts-line,.ts-toggle) { display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap; }
+#talkWorkspace :is(#talkScore,#talkScoreMusic) button {
+  width:auto;min-width:0;min-height:38px;padding:8px 14px;line-height:1.3;font-size:13px;font-weight:650;
+  color:var(--ts-accent);background:#fff;border:1px solid #a8c8b8;border-radius:10px;margin:0;box-shadow:none;
+}
+#talkWorkspace #talkScore #talkApplyLook,
+#talkWorkspace #talkScoreMusic [aria-pressed="true"],
+#talkWorkspace :is(#talkScore,#talkScoreMusic) button:enabled:hover {
+  background:var(--ts-accent);color:#fff;border-color:var(--ts-accent);box-shadow:0 3px 9px #103f3520;
+}
+#talkWorkspace #talkScore #talkApplyLook:enabled:hover {background:#083d2d;}
+#talkWorkspace #talkScoreMusic .ts-toggle button { flex:1 1 auto; }
+#talkWorkspace #talkScoreMusic .ts-toggle button[aria-pressed=true]::before {
+  content:"";display:inline-block;width:10px;height:6px;margin:0 8px 3px 0;
+  border:solid currentColor;border-width:0 0 2px 2px;transform:rotate(-45deg);
+}
+#talkWorkspace #talkScoreMusic .ts-toggle button[aria-pressed=false]:enabled:hover {background:#e3f4eb;color:var(--ts-accent);}
+#talkWorkspace #talkScoreMusic :is(li,#talkMixHint),#talkWorkspace #talkMusicPreset {scroll-margin-block:85px 110px;}
+#talkWorkspace #talkScoreMusic ol {list-style:none;display:grid;gap:8px;margin:10px 0 0;padding:0;}
+#talkWorkspace #talkScoreMusic li {display:grid;grid-template-columns:minmax(110px,1.15fr) minmax(98px,1fr) auto;gap:10px;align-items:center;background:#fff;padding:10px 12px;border-radius:12px;border:1px solid var(--ts-line);}
+#talkWorkspace #talkScoreMusic li strong {display:block;font-size:14px;line-height:1.6;}
+#talkWorkspace #talkScoreMusic li select {width:100%;min-width:0;max-width:100%;font-size:14px;padding:8px;min-height:38px;margin:0;}
+#talkWorkspace :is(#talkScoreSingle,#talkMusicSegments)[hidden] {display:none!important;}
+@media(max-width:1100px) {
+  #talkWorkspace #talkScore { grid-template-columns:minmax(0,1fr); }
+  #talkWorkspace #talkScore .ts-actions { justify-content:start; }
+}
+@media(max-width:640px) {
+  #talkWorkspace :is(#talkScore,#talkScoreMusic) { padding:12px; }
+  #talkWorkspace #talkScoreMusic li { grid-template-columns:minmax(0,1fr) auto; }
+  #talkWorkspace #talkScoreMusic li>div {grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;gap:6px;}
+}

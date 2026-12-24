@@ -1,0 +1,34 @@
+#promoFinalCheck {
+  margin: 14px 0; border: 1px solid #c3dcd2; border-radius: 13px;
+  color: #123e32; background: #f5faf7; font-size: 14px; line-height: 1.6;
+}
+#promoFinalCheck[hidden] { display: none; }
+#promoFinalCheck :is(details, summary) { background: transparent; padding: 0; margin: 0; border: 0; }
+#promoFinalCheck :is(summary, .qc-status) {
+  display: flex; gap: 6px 14px; align-items: center; flex-wrap: wrap;
+  padding: 13px 16px; color: inherit; font: inherit;
+}
+#promoFinalCheck summary { cursor: pointer; list-style: none; }
+#promoFinalCheck summary::-webkit-details-marker { display: none; }
+#promoFinalCheck summary::after, #promoFinalCheck summary::before { content: none; }
+#promoFinalCheck :is(.qc-action, .qc-status button) { margin-left: auto; }
+#promoFinalCheck .qc-action { color: #0d664e; font-size: 13px; font-weight: 700; }
+#promoFinalCheck summary:hover .qc-action { text-decoration: underline; }
+#promoFinalCheck .qc-line {
+  display: grid; grid-template-columns: 6em 4.6em 1fr auto; gap: 6px 10px; align-items: center;
+  margin: 0 16px; padding: 11px 0; border-top: 1px solid #dcebe5; font-size: 13px;
+}
+#promoFinalCheck .qc-ok { color: #166b4f; }
+#promoFinalCheck :is(.qc-review, .qc-warn) { color: #8b4605; font-weight: 600; }
+#promoFinalCheck :is(.qc-off, .qc-message) { color: #435d55; }
+#promoFinalCheck button {
+  min-height: 34px; width: auto; padding: 5px 10px; border-radius: 8px; border: 1px solid #98bfaf;
+  background: white; color: #07583e; font-size: 13px; font-weight: 600; cursor: pointer;
+}
+#promoFinalCheck button:hover { background: #145843; color: white; }
+#promoFinalCheck p { padding: 0 16px 13px; margin: 0; color: #526d63; font-size: 12px; }
+@media (max-width: 700px) {
+  #promoFinalCheck .qc-line { grid-template-columns: auto 1fr auto; }
+  #promoFinalCheck .qc-message { grid-column: 1 / -1; grid-row: 2; }
+  #promoFinalCheck .qc-summary { order: 1; width: 100%; }
+}

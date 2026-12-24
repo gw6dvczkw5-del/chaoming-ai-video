@@ -1,0 +1,76 @@
+#homeView.home-view #homeReferenceSync{
+  display:flex;box-sizing:border-box;align-items:center;text-align:left;gap:16px;
+  width:100%;max-width:1440px;margin:16px auto 0;padding:16px 20px;
+  background:linear-gradient(105deg,#eff8f3,#fcfdf9);border:1px solid #c2dacf;
+  border-radius:15px;color:#103f35;box-shadow:0 3px 7px #183c3010;cursor:pointer
+}
+#homeView #homeReferenceSync:hover{border-color:#338267;box-shadow:0 4px 16px #183c301c}
+#homeReferenceSync svg{width:46px;height:46px;flex:none;color:#fff;background:#135441;padding:10px;border-radius:13px;box-sizing:border-box}
+#homeReferenceSync>span{min-width:0;flex:1}
+#homeReferenceSync b{display:block;font-size:17px;letter-spacing:.3px}
+#homeReferenceSync small{display:block;font-size:13px;font-weight:400;line-height:1.5;color:#4a6a61;margin-top:3px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#homeReferenceSync strong{background:#e1efe8;padding:9px 14px;border-radius:9px;white-space:nowrap;font-size:14px}
+#referenceSync{
+  box-sizing:border-box;width:min(674px,calc(100vw - 24px));max-height:calc(100dvh - 32px);overflow:auto;
+  padding:0;background:white;color:#122e29;border:0;border-radius:20px;box-shadow:0 22px 80px #09291e3d;
+  font-family:"Microsoft YaHei UI","PingFang SC",sans-serif;font-size:14px;line-height:1.55;
+  overscroll-behavior:contain;text-align:left;margin:auto
+}
+#referenceSync::backdrop{background:#071c1780;backdrop-filter:blur(5px)}
+#referenceSync [hidden]{display:none!important}
+#referenceSync *{box-sizing:border-box}
+#referenceSync :is(button,a){display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:42px;padding:9px 14px;
+  border:1px solid #cadbd4;border-radius:10px;background:white;color:#154c3e;font-size:14px;font-weight:600;
+  line-height:1.45;text-decoration:none;box-shadow:none;cursor:pointer;transition:.18s ease}
+#referenceSync :is(button,a):hover:not(:disabled),#referenceSync .rsDrop:focus-within,#referenceSync .rsDrop:hover{border-color:#27745d;box-shadow:0 3px 9px #114d3a17}
+#referenceSync .rsHead{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:21px 26px 17px;background:linear-gradient(110deg,#eaf6ef,#f7faf7);border-bottom:1px solid #dfebe6}
+#referenceSync h2{font-size:22px;line-height:1.5;margin:0;letter-spacing:0}
+#referenceSync p{margin:4px 0 0;font-size:13px;line-height:1.6;color:#47665c}
+#referenceSync #rsClose{flex:none;padding:0;width:36px;height:36px;min-height:36px;border-radius:50%;font-size:23px;font-weight:400}
+#referenceSync :is(#rsEdit,#rsJob){padding:22px 26px 24px}
+#referenceSync .rsFields,#referenceSync .rsScenes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+#referenceSync .rsDrop{background:#f8fbf9;border-radius:13px;border:1.5px dashed #94baaa;min-width:0;overflow:hidden}
+#referenceSync .rsDrop label{position:relative;display:flex;align-items:center;justify-content:center;gap:13px;min-height:94px;cursor:pointer;color:#124d3c;margin:0;padding:10px;font-weight:650;font-size:15px}
+#referenceSync .rsDrop small{font-size:12px;line-height:1.5;color:#517067;display:block;margin-top:3px;font-weight:400}
+#referenceSync .rsDrop input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;z-index:1;margin:0}
+#referenceSync .rsDrop div{overflow:hidden;white-space:nowrap;text-overflow:ellipsis;text-align:center;padding:0 10px 7px;font-size:12px}
+#referenceSync .rsDrop:has(div:not([hidden])) label{min-height:66px}
+#referenceSync .rsDrop :is(video,img){display:block;width:100%;height:146px;object-fit:contain;background:#10231f;border:0;border-radius:0;margin:0}
+#referenceSync svg{height:28px;width:28px;flex:none}
+#referenceSync .rsLabel,#referenceSync .rsName{display:flex;align-items:center;gap:13px;justify-content:space-between;margin:17px 0 9px;font-size:14px;font-weight:600}
+#referenceSync .rsLabel span{font-size:12px;color:#537267;font-weight:400}
+#referenceSync .rsScenes{grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+#referenceSync .rsScenes button{position:relative;min-width:0;min-height:50px;font-size:14px;gap:10px;color:#233c34;background:#fff}
+#referenceSync .rsScenes svg{height:24px;width:24px;color:#47786a}
+#referenceSync .rsScenes [data-scene=rain] svg{color:#525c91}
+#referenceSync .rsScenes [data-scene=studio] svg{color:#b66f34}
+#referenceSync .rsScenes [data-scene=office] svg{color:#39617c}
+#referenceSync .rsScenes [data-scene=coast] svg{color:#c15938}
+#referenceSync .rsScenes [aria-pressed=true]{background:#ebf7f1;border-color:#137456;box-shadow:inset 0 0 0 1px #137456}
+#referenceSync .rsScenes [aria-pressed=true]:after{content:"✓";position:absolute;right:5px;top:2px;color:#116347;font-size:12px}
+#referenceSync #rsName{margin:0;font-size:14px;border-radius:10px;border:1px solid #c7d9d2;padding:10px;min-width:0;flex:1;height:40px;background:#fff}
+#referenceSync #rsQuote{font-size:13px;background:#f4f8f6;border-radius:10px;padding:11px 12px;color:#234f42;margin-top:14px}
+#referenceSync #rsQuote.rsError{color:#902d21;background:#fff2eb}
+#referenceSync .rsCheck{display:flex;gap:9px;align-items:flex-start;font-size:13px;font-weight:400;line-height:1.5;color:#3c5b51;margin:14px 0}
+#referenceSync #rsConsent{flex:none;appearance:auto;min-height:0;width:16px;height:16px;margin:2px 0 0;accent-color:#105941;cursor:pointer}
+#referenceSync .rsPrimary{background:#0f5a45;color:#fff;border-color:#0f5a45}
+#referenceSync .rsPrimary:hover:not(:disabled){background:#0a4736}
+#referenceSync #rsStart{width:100%;height:46px;font-size:15px}
+#referenceSync button:disabled{opacity:1;color:#546c63;background:#e1ede7;border-color:#e1ede7;cursor:not-allowed}
+#referenceSync #rsJob{text-align:center}
+#referenceSync #rsResult{display:block;margin:0 auto 15px;aspect-ratio:9/16;width:min(100%,34vh);height:auto;object-fit:contain;border-radius:12px;background:#0f211c}
+#referenceSync #rsProgress{width:100%;margin-top:14px;height:10px;accent-color:#0f6247}
+#referenceSync .rsActions{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:14px}
+@media(max-width:620px){
+  #homeView.home-view #homeReferenceSync{gap:10px;padding:12px}
+  #homeReferenceSync strong{font-size:12px;padding:6px}
+  #homeReferenceSync small{white-space:normal;font-size:12px}
+  #homeReferenceSync b{font-size:15px}
+  #referenceSync .rsHead,#referenceSync :is(#rsEdit,#rsJob){padding:16px}
+  #referenceSync .rsScenes{grid-template-columns:repeat(2,minmax(0,1fr))}
+  #referenceSync .rsDrop label{gap:6px;flex-direction:column;text-align:center;font-size:14px}
+  #referenceSync .rsDrop small{font-size:11px}
+  #referenceSync .rsFields{gap:8px}
+  #referenceSync .rsScenes button{padding:6px;gap:5px;font-size:13px}
+  #referenceSync .rsHead h2{font-size:19px}
+}

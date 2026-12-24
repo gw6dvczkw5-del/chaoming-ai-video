@@ -1,0 +1,8 @@
+# Win x64 / Python 3.12.10 / external FFmpeg
+Pillow==13.0.0
+numpy==2.5.5
+onnxruntime==1.32.0
+opencv-python-headless==4.14.0.94
+flatbuffers==26.12.11
+packaging==26.4
+protobuf==7.37.1

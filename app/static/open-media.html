@@ -1,0 +1,25 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>准备视频组件 · 朝明AI</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font:16px/1.7 "Microsoft YaHei",sans-serif;background:#f2f6f1;color:#183833;min-height:100vh;display:grid;place-items:center}main{width:min(92%,490px);padding:38px;background:white;border-radius:22px;box-shadow:0 14px 55px #12453313}small{letter-spacing:.1em;color:#00644d}h1{font-size:26px;margin:20px 0 10px}p{color:#46645c;font-size:14px}button,progress{display:block;width:100%;accent-color:#07503f}progress{margin:28px 0 12px}button{background:#07503f;color:white;padding:15px;font-weight:700;cursor:pointer;border:none;font-size:16px;border-radius:12px}button:disabled{opacity:.55}a{color:#155a43}
+</style>
+<main><small>朝明AI　/　商家视频开源版</small><h1>准备视频组件</h1>
+<p>当前电脑未找到完整的 FFmpeg 和 ffprobe。点击后会从 <a href="https://github.com/GyanD/codexffmpeg/releases/tag/9.1" target="_blank" rel="noreferrer">GyanD 的发布页</a> 下载并校验视频工具，约 114 MB。仅保存在本应用的数据目录，不修改系统设置。</p>
+<progress max="100" value="0"></progress><p id="msg" role="status"></p><button id="go">下载组件并打开工作台</button></main>
+<script>
+const go=document.querySelector('button'), msg=document.querySelector('#msg')
+async function check(start=false){
+ go.disabled=true
+ try{
+ const r=await fetch('/api/open/media',start?{method:'POST',headers:{'X-Chaoming-Setup':'install'}}:{})
+ if(!r.ok)throw Error()
+ const d=await r.json()
+ if(d.state==='ready'){location.replace('/');return}
+ document.querySelector('progress').value=d.percent
+ if(d.state==='working'){msg.textContent='正在准备 '+d.percent+'%';setTimeout(()=>check(),1000);return}
+ msg.textContent=d.state==='failed'?'下载中断或校验未通过，请检查网络后重试。也可以自行安装 FFmpeg 并重启工作台。':'本次下载不会上传视频或录音。'
+ }catch{msg.textContent='暂时无法连接本机工作台，请重新打开。'}
+ go.disabled=false
+}
+go.onclick=()=>check(true);check()
+</script></html>

@@ -1,0 +1,61 @@
+/* Keep native transport controls on the displayed picture, including portrait
+   phone recordings whose container metadata specifies a rotation. */
+video[controls] {object-fit: contain; max-width: 100%;}
+.wb-media-status {display:flex; align-items:center; flex-wrap:wrap; gap:6px 10px; margin:6px 0; color:#365747; font:500 13px/1.5 system-ui,sans-serif;}
+.wb-media-status button {min-height:36px; width:auto; padding:4px 10px; border:1px solid #739781; border-radius:7px; background:#f3f8f4; color:#214e37; font:inherit; cursor:pointer;}
+video[hidden] + .wb-media-status, .preview[hidden] + .wb-media-status {display:none;}
+#talkWorkspace #projectPreview {min-width: 0; align-self: start;}
+#projectPreview .monitor-head {align-items: center; flex-wrap: wrap; gap: 8px;}
+#projectPreview .monitor-head b {margin-right: auto;}
+#projectPreview #previewExpand {width: auto; min-height: 36px; padding: 4px 10px; font: inherit;}
+#projectPreview .preview-status:empty {display: none;}
+#talkWorkspace #mainPreview, #talkWorkspace #rawPreview, #promoView #promoResultVideo,
+.customer-portal #jobs .job > video {
+  --preview-max-height: min(68vh, 620px);
+  --preview-max-height: min(68dvh, 620px);
+  display: block;
+  width: min(100%, calc(var(--preview-max-height) * var(--preview-ratio, 1.77778)));
+  height: auto;
+  max-height: var(--preview-max-height);
+  margin-inline: auto;
+  background: #101312;
+  object-fit: contain;
+}
+#talkWorkspace #mainPreview[hidden], #talkWorkspace #rawPreview[hidden], #promoView #promoResultVideo[hidden] {display: none;}
+/* A compact material card still needs the full strip for native controls.
+   Letterbox a tall clip inside the card; never crop the recorded frame. */
+.customer-portal #assets .asset video[controls], .customer-portal .promo-library-asset video[controls],
+#promoView .clip-preview-card video[controls], .shop-flow-grid video[controls],
+.library-card video[controls], .customer-portal .digital-subject video[controls] {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: auto;
+  max-height: min(38vh, 300px);
+  background: #101312;
+  object-fit: contain;
+}
+.customer-portal .digital-subject video[controls] {width: min(240px, 45%);}
+@media (max-width: 560px) {
+  .customer-portal .digital-subject {flex-direction: column;}
+  .customer-portal .digital-subject video[controls] {width: 100%;}
+}
+@media (min-width: 1201px) {
+  #talkWorkspace:has(> #projectPreview:not([hidden])) {
+    grid-template-columns: minmax(0, 1fr) clamp(290px, 25vw, 390px);
+  }
+}
+.result .preview:has(> video.ready) {
+  width: min(100%, calc(var(--photo-preview-width, 45vh) / .5625 * var(--preview-ratio, .5625)));
+  aspect-ratio: var(--preview-ratio, .5625);
+}
+video[controls]:fullscreen {
+  width: 100vw !important;
+  height: 100vh !important;
+  max-width: none !important;
+  max-height: none !important;
+  border-radius: 0 !important;
+  margin: 0 !important;
+  background: #000 !important;
+  object-fit: contain !important;
+}

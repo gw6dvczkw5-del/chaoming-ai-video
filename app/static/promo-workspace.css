@@ -1,0 +1,680 @@
+/* The real-footage editor. Its previews and controls also work in narrow creator windows. */
+#promoView {
+  --promo-ink:#192d28; --promo-hint:#52665e; --promo-green:#146247;
+  --promo-line:#d7e1da; --promo-tint:#edf4ef;
+  width:100%; max-width:1200px; box-sizing:border-box; margin:0 auto;
+  padding:24px clamp(18px,3.5vw,48px) 70px; color:var(--promo-ink);
+}
+#promoView .promo-top {display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:24px;align-items:center;margin:0;padding:0 0 19px;border-bottom:1px solid var(--promo-line);}
+#promoView .promo-top .quiet-button {color:var(--promo-hint);padding-inline:0;justify-self:start;}
+#promoView .promo-top label {display:flex;align-items:center;gap:10px;margin:0;min-width:0;}
+#promoView .promo-top label span {flex:none;font-size:12px;color:var(--promo-hint);}
+#promoView .promo-top input {width:min(100%,390px);height:40px;min-width:0;padding:8px 12px;font-weight:600;}
+#promoSave {background:#fff;border:1px solid var(--promo-line);color:var(--promo-green);}
+#promoView .promo-step-nav {display:flex;align-items:stretch;justify-content:flex-start;gap:6px;padding:17px 0 20px;}
+#promoView .promo-step-nav button {display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:42px;border-radius:9px;padding:8px 14px;color:#52665e;font-size:14px;font-weight:580;}
+#promoView .promo-step-nav b {font-variant-numeric:tabular-nums;font-size:11px;letter-spacing:.02em;color:inherit;opacity:.78;}
+#promoView .promo-step-nav button.on {background:var(--promo-green);color:white;}
+#promoView .promo-columns {display:grid;grid-template-columns:minmax(0,1fr) minmax(204px,25%);gap:20px;align-items:start;}
+#promoView .promo-columns>div,.promo-panel,.shot-review-body>* {min-width:0;}
+#promoView .promo-panel {padding:clamp(21px,2.6vw,36px);background:#fff;border:1px solid var(--promo-line);border-radius:20px;box-shadow:0 3px 12px #18372808;}
+#promoView .promo-panel h1 {color:var(--promo-ink);font-size:clamp(26px,3.1vw,39px);line-height:1.22;letter-spacing:-.045em;margin:0 0 9px;}
+#promoView .promo-panel h2 {font-size:19px;line-height:1.35;letter-spacing:-.025em;margin:0 0 12px;}
+#promoView .promo-panel .lead {font-size:14px;line-height:1.75;color:var(--promo-hint);margin:0 0 22px;}
+#promoView .hint,#promoView .voice-file {color:var(--promo-hint);font-size:13px;line-height:1.65;}
+#promoView .voice-file:empty {display:none;}
+#promoView button,#promoView summary,.shot-picker button {touch-action:manipulation;}
+#promoView :is(button,input,select,textarea,summary):focus-visible,.shot-picker :focus-visible {outline:3px solid #2b805a;outline-offset:3px;}
+#promoView .promo-dropzone {position:relative;display:flex;align-items:center;gap:16px;min-height:113px;padding:18px 20px;box-sizing:border-box;background:var(--promo-tint);border:1.5px dashed #92b29e;border-radius:14px;cursor:pointer;}
+#promoView .promo-dropzone:focus-within {outline:3px solid var(--promo-green);outline-offset:3px;}
+#promoView .promo-dropzone input {position:absolute;inset:0;width:100%;height:100%;min-height:0;border:0;margin:0;padding:0;opacity:0;cursor:pointer;}
+.promo-upload-icon {display:grid;place-items:center;flex:0 0 46px;height:46px;border-radius:13px;background:var(--promo-green);color:white;font:600 29px/1 system-ui;}
+.promo-upload-copy {flex:1;min-width:0;display:grid;gap:4px;}
+.promo-upload-copy strong {font-size:17px;color:var(--promo-ink);}
+.promo-upload-copy small {font-size:13px;color:#455e52;line-height:1.6;}
+.promo-browse {flex:none;background:#fff;color:var(--promo-green);border:1px solid #a8beb0;padding:8px 12px;border-radius:8px;font-size:13px;font-weight:650;}
+#promoView #promoClipInfo {margin:7px 0 16px;}
+#promoView .clip-preview-grid {gap:12px;}
+#promoView .clip-preview-card {border-color:var(--promo-line);background:#fbfcfa;border-radius:13px;}
+#promoView .clip-preview-card .clip-preview-name {font-size:13px;color:var(--promo-ink);}
+#promoView .clip-preview-top .clip-remove {min-height:34px;}
+#promoView .promo-studio-guide,#promoView .promo-packaging {margin:20px 0;padding:18px 0;background:none;border:0;border-block:1px solid var(--promo-line);border-radius:0;}
+#promoView .studio-heading {gap:8px;align-items:center;margin-bottom:12px;}
+#promoView .studio-heading h2 {margin:0;}
+#promoView .promo-studio-guide label,#promoView .promo-packaging label,#promoView .promo-music-choice label {color:#263e33;}
+#promoView .studio-columns {gap:13px;}
+#promoView .studio-columns label {margin:0;}
+#promoView .studio-action-row {gap:8px;}
+#promoView :is(.studio-action-row,.studio-heading) button {padding:8px 11px;font-size:13px;}
+#promoView #studioStatus:empty {display:none;}
+#promoView .promo-audio-upload,#promoView .promo-music-choice {padding:16px;background:#f8faf7;border:1px solid var(--promo-line);border-radius:12px;}
+#promoView .promo-audio-upload {margin:15px 0 9px;}
+#promoView .promo-audio-upload input {max-width:100%;box-sizing:border-box;}
+#promoView .promo-music-choice {margin:12px 0;}
+#promoView .natural-voice-panel {border-radius:12px;background:#f8faf7;}
+#promoView .promo-record-panel>summary {font-size:14px;}
+#promoView .promo-footer {padding-top:16px;border-top:1px solid var(--promo-line);}
+#promoView .promo-footer button {min-height:43px;font-size:14px;}
+#promoView .promo-footer .primary,#promoView .shot-play-button,#promoView #promoFinalDownload {border-color:var(--promo-green);background:var(--promo-green);color:#fff;}
+#promoView .promo-support {display:block;position:sticky;top:15px;overflow:hidden;margin:0;padding:24px 21px 19px;border:0;border-radius:18px;color:#fff;background:#183c32;}
+#promoView .promo-support h2 {font-size:17px;letter-spacing:.01em;color:#fff;margin:0 0 24px;}
+.promo-runtime {display:grid;gap:2px;}
+.promo-runtime>small,#promoView .promo-support dt {color:#bbd3c6;font-size:12px;}
+.promo-runtime strong {font-family:"Inter","Microsoft YaHei",sans-serif;color:#fff;font-size:43px;line-height:1.18;letter-spacing:-.03em;font-variant-numeric:tabular-nums;}
+.promo-runtime strong small {font-size:14px;font-weight:500;}
+.promo-overview-track {height:8px;display:flex;gap:3px;border-radius:3px;overflow:hidden;background:#466358;margin:14px 0 16px;}
+.promo-overview-track i {display:block;min-width:2px;background:#b5e4ae;}
+.promo-overview-track i:nth-child(3n+2) {background:#86c6a6;}
+.promo-overview-track i:nth-child(3n) {background:#dfd5a7;}
+#promoView .promo-support dl {margin:0;}
+#promoView .promo-support dl>div {display:grid;grid-template-columns:auto minmax(0,1fr);align-items:baseline;gap:8px;padding:10px 0;border-top:1px solid #ffffff24;}
+#promoView .promo-support dd {font-size:13px;line-height:1.6;text-align:right;margin:0;color:#f5f7f2;overflow-wrap:anywhere;}
+#promoView #promoShots {display:grid;gap:12px;}
+#promoView .shot-review {margin:0;padding:17px;border:1px solid var(--promo-line);border-radius:13px;background:#fcfdfb;}
+#promoView .shot-review .shot-header {display:flex;min-width:0;gap:10px;align-items:center;margin-bottom:12px;}
+#promoView .shot-header b {flex:none;background:#e5efe7;border-radius:6px;padding:4px 8px;color:#305b44;font-size:12px;}
+#promoView .shot-header span {font-size:13px;color:#566b5f;}
+#promoView .shot-header button {margin-left:auto;min-height:35px;flex:none;border-radius:8px;padding:4px 11px;}
+.shot-review-body {display:grid;grid-template-columns:minmax(160px,42%) minmax(0,1fr);align-items:center;gap:20px;}
+#promoView .shot-review-body>video {width:100%;height:100%;min-height:126px;max-height:173px;aspect-ratio:16/10;object-fit:contain;background:#15251f;border-radius:8px;margin:0;}
+#promoView .shot-portrait .shot-review-body>video {min-height:166px;max-height:195px;}
+.shot-speech-label {color:#577263;font-weight:650;font-size:12px;}
+#promoView .shot-review .shot-speech {margin:6px 0 14px;line-height:1.65;color:var(--promo-ink);font-size:15px;}
+#promoView .shot-actions {margin:0;gap:7px;}
+#promoView .shot-actions button {font-size:13px;padding:6px 10px;min-height:37px;}
+#promoView .shot-trim {border-top-color:var(--promo-line);margin-top:13px;padding-top:2px;}
+#promoView .shot-trim summary {color:#41624d;padding:8px 0 2px;font-weight:580;font-size:13px;}
+#promoView .shot-trim[open] summary {padding-bottom:8px;}
+#promoView .shot-trim label {font-size:13px;}
+#promoView .shot-trim input {font-size:14px;}
+#promoView #promoResultVideo {width:100%;max-height:min(62vh,540px);background:#15251f;object-fit:contain;border-radius:13px;}
+#promoView #promoResultLinks:not([hidden]) {display:flex;flex-wrap:wrap;gap:11px;align-items:center;margin-top:16px;}
+#promoView #promoResultLinks .hint {width:100%;margin:0;}
+#promoView .promo-empty {display:grid;place-items:center;min-height:180px;color:var(--promo-hint);background:#f3f6f1;border:1px dashed #aab9ad;border-radius:14px;}
+#promoView :is([hidden],.promo-empty[hidden]) {display:none;}
+@media(hover:hover) {
+  #promoView .promo-dropzone:hover {background:#e4f0e7;border-color:var(--promo-green);}
+  #promoView .promo-step-nav button:not(.on):hover {background:#e7efe8;color:#1a4f37;}
+  #promoView .shot-play-button:hover {background:#0e4d36;}
+}
+@media(max-width:840px) {
+  #promoView .promo-columns {grid-template-columns:minmax(0,1fr) 180px;gap:12px;}
+  #promoView .promo-support {padding:19px 13px;}
+  .shot-review-body {gap:12px;}
+}
+@media(max-width:720px) {
+  #promoView {padding:14px 12px 65px;}
+  #promoView .promo-top {gap:9px;grid-template-columns:minmax(0,1fr) auto;padding:0 2px 13px;}
+  #promoView .promo-top .quiet-button {grid-column:1/-1;}
+  #promoView .promo-top label {gap:6px;}
+  #promoView .promo-top #promoSave {padding:8px 12px;min-height:42px;}
+  #promoView .promo-step-nav {gap:4px;justify-content:space-between;padding:11px 0;}
+  #promoView .promo-step-nav button {flex:1;gap:4px;padding:7px 3px;font-size:12px;min-height:43px;}
+  #promoView .promo-columns {display:flex;flex-direction:column;align-items:stretch;gap:10px;}
+  #promoView .promo-panel {padding:20px 15px;border-radius:15px;}
+  #promoView .promo-support {display:none;}
+  #promoView .promo-support:has(.promo-overview-track i) {display:flex;order:-1;position:static;align-self:stretch;align-items:center;justify-content:space-between;gap:12px;padding:9px 13px;border-radius:10px;}
+  #promoView .promo-support :is(h2,.promo-overview-track),#promoView .promo-support dl>div:not(:first-child) {display:none;}
+  #promoView .promo-runtime,#promoView .promo-support dl>div:first-child {display:flex;align-items:baseline;gap:6px;border:0;padding:0;}
+  #promoView .promo-runtime strong {font-size:20px;}
+  #promoView .promo-runtime strong small {font-size:11px;}
+  #promoView .promo-dropzone {display:grid;grid-template-columns:34px minmax(0,1fr);min-height:106px;gap:5px 11px;padding:15px;}
+  .promo-upload-icon {width:34px;height:34px;border-radius:9px;font-size:24px;}
+  .promo-upload-copy {grid-column:2;gap:3px;}
+  .promo-browse {grid-column:2;justify-self:start;font-size:12px;padding:5px 10px;}
+  #promoView .studio-action-row button {flex:1;width:auto;}
+  #promoView .promo-record-panel>summary {min-height:30px;}
+  #promoView .clip-preview-card .clip-remove,#promoView .shot-actions button,#promoView .shot-header button {min-height:43px;}
+}
+@media(max-width:510px) {
+  #promoView .shot-review {padding:12px;}
+  .shot-review-body {display:flex;flex-direction:column;align-items:stretch;gap:12px;}
+  #promoView .shot-review-body>video,#promoView .shot-portrait .shot-review-body>video {height:auto;aspect-ratio:16/10;min-height:0;max-height:235px;}
+  #promoView .shot-commentary {display:grid;grid-template-columns:minmax(0,1fr);gap:4px;}
+  #promoView .shot-review .shot-speech {font-size:14px;margin:0 0 5px;}
+  #promoView .promo-footer {flex-wrap:wrap;}
+}
+
+/* Desktop workspace uses the editing area for two adjacent tasks. */
+#promoView {
+  --promo-ink: #15342b;
+  --promo-hint: #50655d;
+  --promo-line: #dce6df;
+  --promo-green: #16664d;
+  --promo-tint: #ebf4ee;
+  max-width: 1700px;
+  padding: 22px clamp(16px, 2.5vw, 42px) 72px;
+}
+body:has(#promoView:not([hidden])) .app-header {
+  padding-inline: clamp(16px, 2.5vw, 42px);
+}
+#promoView .promo-top {
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: 16px;
+  padding: 0 0 16px;
+}
+#promoView .promo-top input {width: min(100%, 520px);}
+#promoView .promo-top #promoSave {padding: 8px 16px; white-space: nowrap;}
+#promoView .promo-top .quiet-button {white-space: nowrap;}
+#promoView .promo-tools {
+  position: sticky;
+  z-index: 5;
+  top: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--promo-line);
+  background: #f7f8f4;
+  padding: 12px 0;
+  margin-bottom: 16px;
+}
+
+/* Matrix-style quick mix keeps the first decision set small. The existing
+   material, voice, music and edit controls stay in place underneath. */
+#promoView .quick-mix-panel {
+  margin: 0 0 18px;
+}
+#promoView .quick-mix-heading {padding-bottom: 16px;}
+#promoView .quick-mix-heading h1 {margin: 0; font-size: clamp(24px, 2.4vw, 34px);}
+#promoView #quickMixTitleEditor {
+  padding: clamp(14px, 1.6vw, 22px);
+  border-radius: 14px;
+  border: 1px solid #c9dbd1;
+  background: #f3f7f3;
+  scroll-margin-top: 124px;
+}
+#promoView #promoTitleFields {
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+  gap: clamp(14px, 2vw, 28px);
+  align-items: stretch;
+}
+#promoView .promo-title-inputs {display: grid; gap: 11px; min-width: 0;}
+#promoView .promo-title-inputs label {
+  display: block; margin: 0; color: #274538;
+  font-size: 14px; line-height: 1.4; font-weight: 650;
+}
+#promoView .promo-title-inputs small {font-weight: 400; color: #597065;}
+#promoView .promo-title-inputs input {
+  display: block; box-sizing: border-box; width: 100%; min-width: 0;
+  min-height: 42px; margin: 5px 0 0; padding: 8px 12px; border: 1px solid #adbfaf;
+  border-radius: 8px; background: #fff; color: #172e25; font: inherit; font-weight: 500;
+}
+#promoView .promo-title-proof {
+  margin: 0; min-width: 0; display: grid; grid-template-rows: auto 1fr; align-items: center;
+  padding: 14px 18px; border-radius: 10px; color: white;
+  background: linear-gradient(145deg, #294d42, #172f29);
+}
+#promoView .promo-title-proof figcaption {font-size: 12px; font-weight: 500; color: #cbe2d6;}
+#promoView .promo-title-proof .studio-title-demo {
+  grid-row: 2; grid-column: 1; gap: 3px;
+  min-width: 0; margin: 0; padding: 12px 0; background: none; line-height: 1.35;
+}
+#promoView .promo-title-proof :is(strong,span)[hidden] {display: none;}
+#promoView #promoTitleEmpty {grid-row: 2; grid-column: 1; text-align: center; margin: 0; padding: 12px 0; color: #d2e1d8; font-size: 14px;}
+#promoView #studioTitleFieldsSlot {margin-bottom: 16px;}
+#promoView .quick-mix-field {
+  margin-top: clamp(18px, 2vw, 26px);
+  padding-top: 16px;
+  border-top: 1px solid #dce8df;
+}
+#promoView .quick-mix-label {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+#promoView .quick-mix-label h2 {margin: 0; font-size: 18px; color: #1d3b30;}
+#promoView .quick-mix-script-options {
+  display: grid;
+  gap: 8px;
+}
+#promoView .quick-mix-script-options { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+#promoView .quick-mix-script-options button {
+  display: grid;
+  min-height: 68px;
+  padding: 10px 11px;
+  gap: 3px;
+  border: 1px solid #d5e4da;
+  border-radius: 11px;
+  color: #294639;
+  background: #fff;
+  text-align: left;
+  transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease, background .18s ease;
+}
+#promoView .quick-mix-script-options button b { font-size: 13px; }
+#promoView .quick-mix-script-options button small {
+  color: #60766a;
+  font-size: 11px;
+  line-height: 1.4;
+}
+#promoView .quick-mix-script-options button[aria-pressed="true"] {
+  border-color: #20805b;
+  color: #0e573d;
+  background: #e9f7ee;
+  box-shadow: inset 0 0 0 1px #20805b;
+}
+#promoView .quick-mix-script-options button[aria-pressed=true] b::after,
+#promoView .promo-private-voices button[aria-pressed=true]::before,
+#shopFlowProfiles button[aria-pressed=true] strong::after {
+  content:""; display:inline-block; width:9px; height:5px; vertical-align:middle;
+  border:solid #13704f; border-width:0 0 2px 2px; transform:rotate(-45deg);
+  margin:0 4px 4px 8px;
+}
+#promoView .promo-private-voices button[aria-pressed=true]::before {margin-inline:0 7px;}
+#promoView .quick-mix-summary {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 8px 20px;
+  padding: 18px 20px;
+  margin-top: 22px;
+  border-radius: 12px;
+  color: #203f32;
+  background: #edf4ef;
+}
+#promoView .quick-mix-summary-head {
+  display: grid;
+  gap: 4px;
+  grid-column: 1;
+}
+#promoView .quick-mix-summary-head span {color: #50665a; font-size: 12px;}
+#promoView .quick-mix-summary-head strong {color: #193d2d; font-size: 19px;}
+#promoView .quick-mix-summary dl {grid-column: 1 / -1; grid-row: 3; display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 5px 0 0; padding-top: 10px; border-top: 1px solid #d0e0d4;}
+#promoView .quick-mix-summary dl > div {
+  display: flex; min-width: 0; align-items: baseline; gap: 5px;
+}
+#promoView .quick-mix-summary dt {color: #526a5a; font-size: 12px; flex: none;}
+#promoView .quick-mix-summary dd {
+  margin: 0;
+  color: #1e4131;
+  font-size: 12px;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+  text-align: left;
+}
+#promoView .quick-mix-status {
+  grid-column: 1;
+  margin: 0;
+  color: #415d4d;
+  font-size: 13px;
+  line-height: 1.55;
+}
+#promoView .quick-mix-summary .primary {
+  width: 100%;
+  min-height: 43px;
+  grid-column: 2; grid-row: 1;
+  align-self: end; color: #fff;
+  background: #146247; border-color: #146247;
+}
+#promoView .quick-mix-secondary {
+  width: 100%;
+  min-height: 38px;
+  grid-column: 2; grid-row: 2; align-self: start;
+  margin: 0;
+  border: 1px solid #c2d4c8;
+  border-radius: 9px;
+  color: #2b523e;
+  background: #fff;
+  font-size: 12px;
+}
+#promoView .promo-template-more {
+  scroll-margin-top: 124px;
+  padding: 11px 13px;
+  border: 1px solid var(--promo-line);
+  border-radius: 14px;
+  background: #f8faf7;
+}
+#promoView .promo-template-more > summary {
+  color: #174c40;
+  cursor: pointer;
+  font-weight: 760;
+}
+#promoView #promoTemplateCurrent {
+  margin-inline-start: 10px;
+  padding: 3px 8px;
+  border-radius: 14px;
+  color: #245d48;
+  background: #dcefe3;
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+#promoView[data-quickmix-audio="music"] [data-promo-jump="voice"] { display: none; }
+#promoView[data-quickmix-audio="workbench"] #promoVoiceUploadCard { display: none; }
+#promoView[data-quickmix-audio="upload"] #naturalVoicePanel { display: none; }
+#promoView[data-quickmix-audio="music"] #promoAudioVoiceLane { display: none; }
+#promoView .promo-private-voices:not([hidden]) { display:flex; align-items:center; flex-wrap:wrap; gap:7px; margin:8px 0; }
+#promoView .promo-private-voices span, #promoView .promo-select-caption { font-size:12px; color:#455e51; }
+#promoView .promo-private-voices button { min-height:36px; padding:6px 13px; border-radius:20px; }
+#promoView .promo-private-voices button[aria-pressed="true"] { background:#dcefe4; border-color:#21765a; color:#104c39; }
+#promoView #promoRecordPanel { margin:8px 0 12px; padding:0 14px; background:#fff; border:1px solid var(--promo-line); border-radius:10px; }
+#promoView #promoRecordTitle { padding:12px 0; color:#146348; cursor:pointer; font-weight:700; }
+#promoView #promoRecordPanel p { margin:6px 0 10px; }
+#promoView #promoRecordPanel #promoReadAlong { display:grid; grid-template-columns:repeat(5, minmax(0, 2.6em)); list-style:none; margin:0 0 12px; padding:9px 12px; background:#f4f8f5; border-left:3px solid #64947b; font-size:17px; font-variant-numeric:tabular-nums; line-height:1.65; }
+#promoView #promoRecordPanel [role="status"]:empty { display:none; }
+#promoView #promoRecordPanel[open] { padding-bottom:14px; }
+#promoView .promo-read-label { font-size:12px; font-weight:650; color:#40664f; }
+#promoView #promoRecordedSample { display:block; width:100%; margin:10px 0; }
+#promoView #promoCloneName { width:100%; box-sizing:border-box; }
+#promoView .promo-clone-consent { display:flex; align-items:flex-start; gap:7px; margin:12px 0; line-height:1.5; font-weight:400; }
+#promoView .promo-clone-consent input { width:auto; min-width:16px; min-height:16px; margin:2px 0 0; }
+#promoView #naturalVoiceNote { margin:6px 0 10px; }
+#promoTemplateScript {
+  scroll-margin-top:124px;
+  margin:12px 0 0;
+  padding:14px;
+  border:1px solid #bdd6c8;
+  border-radius:12px;
+  background:#f7fbf8;
+}
+.promo-rewrite-header, .promo-rewrite-footer {
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+}
+.promo-rewrite-header { margin-bottom:12px; }
+#promoView #promoTemplateFields {
+  margin:0 0 15px; padding:14px 16px 12px; border:1px solid #cee2d6; border-radius:10px;
+  background:#fff; min-width:0; container-type:inline-size;
+}
+#promoView .promo-fields-head { display:flex; align-items:baseline; flex-wrap:wrap; gap:4px 12px; margin-bottom:11px; }
+#promoView #promoFieldsTitle { color:#153d30; font-size:16px; line-height:1.5; }
+#promoView .promo-fields-head span { color:#547164; font-size:12px; }
+#promoView #promoFieldsGrid { display:grid; gap:12px; grid-template-columns:repeat(2,minmax(0,1fr)); }
+#promoView #promoFieldsGrid[data-count="3"] { grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(0,2fr); }
+#promoView #promoFieldsGrid label { margin:0; min-width:0; color:#244838; font-size:14px; font-weight:650; line-height:1.5; }
+#promoView #promoFieldsGrid textarea {
+  display:block; box-sizing:border-box; width:100%; margin:6px 0 0; padding:9px 11px;
+  border:1px solid #bdcfc5; border-radius:8px; background:#fbfdfc; color:#183828;
+  font-family:inherit; font-size:14px; font-weight:400; line-height:1.5;
+  resize:vertical; min-height:64px; overflow-wrap:anywhere;
+}
+#promoView #promoFieldsGrid textarea::placeholder { color:#65766e; opacity:1; }
+#promoView #promoFieldsGrid textarea:focus { outline:3px solid #d6efe3; border-color:#147053; background:#fff; }
+#promoView #promoFieldsHelp { margin:9px 0 0; font-size:13px; line-height:1.6; color:#476557; }
+@container (max-width:570px) {
+  #promoView #promoFieldsGrid[data-count="3"] { grid-template-columns:minmax(0,1fr); }
+}
+@container (max-width:405px) {
+  #promoView #promoFieldsGrid { grid-template-columns:minmax(0,1fr); }
+}
+#promoView #promoCutOptions { margin:0 0 14px; }
+#promoView #promoCutOptions label { display:flex; align-items:center; gap:9px; margin:0; font-size:14px; font-weight:650; color:#164c3a; cursor:pointer; }
+#promoView #promoAutoCut { flex:none; width:18px; height:18px; min-height:0; margin:0; accent-color:#126348; }
+#promoView #promoCutHint { display:block; margin:5px 0 0 27px; font-size:13px; line-height:1.6; color:#466557; }
+#promoView #promoRewriteLines span { overflow-wrap:anywhere; line-height:1.5; }
+.promo-rewrite-header span { display:block; color:#506b5d; font-size:12px; }
+.promo-rewrite-header strong { display:block; margin-top:3px; color:#174a37; overflow-wrap:anywhere; }
+#promoRewriteStatus { margin:8px 0; color:#345e4b; font-size:13px; }
+#promoRewriteStatus:empty { display:none; }
+#promoRewriteLines {
+  display:grid;
+  grid-template-columns:repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+  gap:10px;
+  margin:10px 0;
+}
+#promoRewriteLines label { min-width:0; margin:0; }
+#promoRewriteLines textarea { line-height:1.5; }
+#promoRewriteCount { color:#506b5d; }
+#promoRewriteStart[data-loading] { display:inline-flex; align-items:center; gap:8px; cursor:progress; }
+#promoView #promoCloneSave[aria-busy="true"] {
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  background:#e9f3ed;
+  color:#14503b;
+  border-color:#9bbdac;
+  opacity:1;
+  cursor:progress;
+}
+#promoView #promoCloneSave[aria-busy="true"]::before, #promoRewriteStart[data-loading]::before {
+  content:"";
+  width:14px;
+  height:14px;
+  border:2px solid #9bbdac;
+  border-top-color:currentColor;
+  border-radius:50%;
+  animation:promo-clone-spin .8s linear infinite;
+}
+@keyframes promo-clone-spin { to { transform:rotate(360deg); } }
+@media(prefers-reduced-motion:reduce) {
+  #promoView #promoCloneSave[aria-busy="true"]::before, #promoRewriteStart[data-loading]::before { animation:none; }
+}
+@media (hover:hover) {
+  #promoView .quick-mix-script-options button:not([aria-pressed="true"]):hover {
+    border-color: #8ab69b;
+    background: #f6fcf8;
+    box-shadow: 0 7px 15px #174d3810;
+    transform: translateY(-2px);
+  }
+  #promoView .quick-mix-secondary:hover {background: #edf6ee;}
+}
+@media (max-width: 720px) {
+  #promoView #promoTitleFields {grid-template-columns: minmax(0,1fr);}
+  #promoView .promo-title-proof {min-height: 90px;}
+  #promoView .quick-mix-summary {display: flex; flex-direction: column; padding: 16px;}
+  #promoView .quick-mix-summary button {align-self: stretch;}
+  #promoView .quick-mix-script-options { grid-template-columns: 1fr; }
+  #promoView .quick-mix-script-options button { min-height: 61px; }
+}
+#promoView .promo-step-nav {padding: 0; gap: 4px;}
+#promoView .promo-step-nav button {white-space: nowrap;}
+#promoView .promo-step-nav button.on {box-shadow: 0 2px 5px #174d3826;}
+#promoView .promo-shortcuts {
+  display: flex;
+  min-width: 0;
+  flex-wrap: wrap;
+  gap: 5px;
+  padding: 4px;
+  border: 1px solid var(--promo-line);
+  border-radius: 11px;
+  background: #eef3ed;
+}
+#promoView .promo-shortcuts button {
+  min-height: 34px;
+  padding: 4px 10px;
+  border: 0;
+  background: transparent;
+  border-radius: 7px;
+  color: #315345;
+  font-size: 13px;
+  font-weight: 650;
+  white-space: nowrap;
+}
+#promoView .promo-shortcuts button:hover {background: #dceee2; color: #124c36;}
+#promoView .promo-columns {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(208px, 18%);
+  gap: 16px;
+}
+#promoView .promo-panel {padding: clamp(16px, 1.8vw, 27px); border-radius: 17px;}
+#promoView .promo-stage-heading {margin: 0 0 15px;}
+#promoView .promo-stage-heading .lead {margin: 5px 0 0;}
+#promoView .promo-stage-heading h1 {font-size: clamp(25px, 2.3vw, 36px);}
+#promoView .promo-prep-grid,
+#promoView .promo-audio-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+  gap: 14px;
+}
+#promoView :is(.promo-prep-grid,.promo-audio-grid)>* {min-width: 0;}
+#promoView :is(#promoMaterials,#operatorCreativePresets,#naturalVoicePanel,#promoMusicArea,#promoPackaging) {
+  scroll-margin-top: 124px;
+}
+#promoView .promo-materials {
+  padding: clamp(12px, 1.2vw, 17px);
+  border: 1px solid var(--promo-line);
+  border-radius: 14px;
+  background: #f8faf7;
+}
+#promoView .promo-materials h2,
+#promoView .promo-audio-board h2 {font-size: 18px; margin: 0 0 11px;}
+#promoView .promo-dropzone {min-height: 81px; padding: 12px; gap: 9px;}
+#promoView .promo-upload-copy strong {font-size: 15px;}
+#promoView .promo-upload-copy small {font-size: 12px;}
+#promoView .promo-upload-icon {flex-basis: 37px; height: 37px; font-size: 20px;}
+#promoView .promo-browse {padding: 6px 9px; font-size: 12px;}
+#promoView #promoClipInfo {margin: 7px 0 10px;}
+#promoView .clip-preview-grid {margin: 0 0 10px; gap: 8px;}
+#promoView .clip-preview-card {
+  min-width: 0;
+  padding: 8px;
+  border-radius: 10px;
+  background: #fff;
+}
+#promoView .clip-preview-card video {
+  width: 100%;
+  height: auto;
+  max-height: 106px;
+  aspect-ratio: 16/9;
+  object-fit: cover;
+  margin: 3px 0;
+}
+#promoView .clip-preview-top {gap: 3px;}
+#promoView .clip-preview-top b {font-size: 11px; color: #315c4e;}
+#promoView .clip-preview-top .clip-remove {min-height: 29px; padding: 0 6px; font-size: 11px;}
+#promoView .clip-preview-card .clip-preview-name {
+  font-size: 12px;
+  margin: 2px 0 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+#promoView .promo-materials .promo-studio-guide {
+  margin: 12px 0 0;
+  padding: 11px 0 0;
+  border-bottom: 0;
+}
+#promoView .promo-materials .studio-heading h2 {margin: 0; font-size: 14px;}
+#promoView .promo-materials .studio-heading button {font-size: 12px; margin: 0;}
+#promoView .promo-materials .studio-columns {
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 8px;
+}
+#promoView :is(.studio-columns,.promo-audio-grid) :is(input,select,textarea) {min-width: 0; max-width: 100%;}
+#promoView #operatorCreativePresets {
+  margin: 12px 0 0;
+  border-radius: 14px;
+  --fx-paper: #fbfdf9;
+  --fx-line: var(--promo-line);
+}
+#promoView #operatorCreativePresets .fx-library-head {display:none;}
+#promoView #operatorCreativePresets .fx-library-body {padding: 12px; gap: 9px;}
+#promoView .promo-audio-board {margin: 16px 0; padding: 14px 0 2px; border-top: 1px solid var(--promo-line);}
+#promoView .promo-audio-grid .promo-music-choice {margin: 0;}
+#promoView .promo-audio-grid .promo-audio-upload {margin-top: 0;}
+#promoView .promo-music-choice h3 {font-size: 16px; margin: 0 0 9px;}
+#promoView :is(.promo-audio-lane,.promo-music-choice) audio {max-width: 100%;}
+#promoView .promo-style-lane {
+  min-width: 0;
+  padding: 4px 0 0;
+}
+#promoView .promo-style-lane .promo-packaging {margin: 0; padding: 0; border: 0;}
+#promoView .promo-style-lane #promoCaptionPanel {margin-top: 12px;}
+#promoView .promo-style-lane .fx-deck-rack {
+  grid-auto-columns: minmax(134px, 17%);
+}
+#promoView .promo-style-lane .fx-style-card {min-width: 0;}
+#promoView .promo-support {
+  top: 87px;
+  border-radius: 14px;
+  padding: 18px;
+  background: #153d32;
+}
+#promoView .promo-support h2 {margin: 0 0 12px;}
+#promoView .promo-support dd {min-width: 0;}
+#promoView #promoResultVideo {max-height: min(60vh, 600px);}
+@media (min-width: 1000px) {
+  #promoView .promo-prep-grid {grid-template-columns: minmax(300px, .84fr) minmax(0, 1.16fr);}
+  #promoView .promo-audio-grid {grid-template-columns: minmax(0, 1.1fr) minmax(290px, .9fr);}
+}
+@media (min-width: 1330px) {
+  #promoView .clip-preview-grid {grid-template-columns: repeat(3,minmax(0,1fr));}
+}
+@media (max-width: 1120px) {
+  #promoView .promo-columns {grid-template-columns: minmax(0, 1fr);}
+  #promoView .promo-support {
+    grid-row: 1;
+    position: static;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 5px 15px;
+    padding: 10px 14px;
+  }
+  #promoView .promo-support h2 {display: none;}
+  #promoView .promo-runtime {display: flex; align-items: baseline; gap: 6px;}
+  #promoView .promo-runtime strong {font-size: 25px;}
+  #promoView .promo-runtime strong small {font-size: 11px;}
+  #promoView .promo-support .promo-overview-track {display: none;}
+  #promoView .promo-support dl {display: flex; min-width: 0; flex-wrap: wrap; gap: 5px 13px;}
+  #promoView .promo-support dl>div {border: 0; padding: 0; gap: 5px;}
+}
+@media (max-width: 720px) {
+  #promoView {padding-inline: 12px;}
+  #promoView .promo-top {grid-template-columns: minmax(0, 1fr) auto; gap: 6px;}
+  #promoView .promo-top .quiet-button {grid-column: 1/-1; padding-block: 2px;}
+  #promoView .promo-top #promoSave {padding-inline: 8px;}
+  #promoView .promo-tools {gap: 5px; padding-block: 7px; margin-bottom: 10px;}
+  #promoView .promo-step-nav, #promoView .promo-shortcuts {width: 100%;}
+  #promoView .promo-shortcuts button {flex: 1; padding-inline: 4px; min-height: 36px;}
+  #promoView .promo-support:has(.promo-overview-track i) {padding: 9px 12px;}
+  #promoView .promo-support dl>div:not(:first-child) {display: none;}
+  #promoView .promo-dropzone {display: flex; min-height: 72px;}
+}
+@media (max-width: 420px) {
+  #promoView .promo-dropzone {display: grid; min-height: 90px; grid-template-columns: 34px minmax(0,1fr);}
+  #promoView .promo-step-nav button {font-size: 11px;}
+}
+
+/* The arranging step gives the shot preview the width otherwise used by the overview. */
+#promoView[data-promo-stage="1"] {max-width: 1320px;}
+#promoView[data-promo-stage="1"] .promo-columns {grid-template-columns: minmax(0, 1fr);}
+#promoView[data-promo-stage="1"] .promo-support,
+#promoView .promo-shortcuts[hidden] {display: none;}
+#promoView .promo-plan-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+#promoView .promo-plan-heading h1 {
+  font-size: clamp(24px, 2.4vw, 32px);
+  margin: 0;
+}
+#promoView #promoCompose {
+  min-height: 42px;
+  padding-inline: 16px;
+  margin: 0;
+  white-space: nowrap;
+}
+#promoView .promo-plan-options {
+  border: 1px solid var(--promo-line);
+  border-radius: 12px;
+  overflow: clip;
+  min-width: 0;
+}
+#promoView .promo-plan-options :is(#promoShotDetails,.promo-transitions,#promoPackagingOptions) {
+  margin: 0;
+  padding: 0 16px;
+  border: 0;
+  background: #fff;
+  border-radius: 0;
+}
+#promoView .promo-plan-options > :not(:first-child) {border-top: 1px solid var(--promo-line);}
+#promoView .promo-plan-options > details > summary,
+#promoView .promo-plan-options .promo-transitions > summary {
+  padding: 12px 0;
+  font-size: 14px;
+  font-weight: 650;
+  color: #29463b;
+  cursor: pointer;
+}
+#promoView .promo-plan-options :is(#promoShotDetails,.promo-transitions,#promoPackagingOptions)[open] {padding-bottom: 12px;}

@@ -1,0 +1,76 @@
+/* Admin only. Nothing here is loaded by the customer or production studios. */
+.admin-center { background:#f5f7f6; color:#192e2a; --brand:#0b604b; --soft:#637771; --line:#dce5e1 }
+.admin-center [hidden] { display:none!important }
+.admin-center header { padding-block:14px; flex-wrap:wrap; gap:10px }
+.admin-center header nav { display:flex;align-items:center;flex-wrap:wrap; gap:8px 20px }
+.admin-center header a { text-decoration:none; font-weight:600; font-size:14px; color:#34564c }
+.admin-center header a:hover { color:var(--brand); text-decoration:underline }
+.admin-center header .button { padding:7px 14px }
+.admin-center main { padding-top:16px }
+.admin-center #status:not(.error){ color:var(--soft); font-size:13px; margin:0 }
+.admin-center #apiCenter { scroll-margin-top:14px; margin-bottom:32px }
+.admin-center #apiCenter :is(input,select,textarea,button,summary):focus-visible{outline:3px solid #8dd4bd;outline-offset:2px}
+#apiCenter .admin-intro{ display:flex;align-items:center;justify-content:space-between;gap:16px;padding:10px 0 6px }
+#apiCenter .model-eyebrow {color:var(--brand);font-size:13px;letter-spacing:.05em;font-weight:650;margin:0 0 2px}
+#apiCenter h1 { margin:0; font-size:clamp(24px,3vw,30px);outline:none }
+#apiCenter .admin-intro a { font-size:14px; font-weight:600;text-decoration:none }
+#apiCenter .admin-route {color:#586d65;font-size:14px; margin:0 0 12px}
+#apiCenter .admin-config {display:grid;grid-template-columns:clamp(212px,24%,268px) minmax(0,1fr);gap:18px;align-items:start}
+#apiCenter .admin-service-menu {display:grid;gap:5px; padding:7px; background:#fff;border:1px solid var(--line);border-radius:17px}
+#apiCenter .admin-service-menu button {position:relative;display:grid;grid-template-columns:27px minmax(0,1fr);align-items:center;gap:1px 7px;text-align:left; padding:11px 12px; width:100%;min-width:0;border:1px solid transparent;border-radius:11px;color:#233e37;line-height:1.4;transition:background .15s,color .15s}
+#apiCenter .admin-service-menu button:hover {background:#edf5f0;border-color:#d9eae1}
+#apiCenter .admin-service-menu svg {width:20px;height:20px;grid-row:1 / span 2;color:#417464}
+#apiCenter .admin-service-menu small {grid-column:2;font-size:12px;color:#576e66;overflow-wrap:anywhere}
+#apiCenter .admin-service-menu strong {font-size:15px; font-weight:650}
+#apiCenter .admin-service-menu button[aria-pressed=true]{background:linear-gradient(114deg,#0a493a,#11654c);color:white;box-shadow:0 3px 7px #133f301a}
+#apiCenter [aria-pressed=true] :is(svg,small) { color:#ceecdf }
+#apiCenter .admin-service-menu [data-dirty]::after { content:'';position:absolute;top:11px;right:10px;width:8px;height:8px;background:#ffb544;border-radius:50% }
+#apiCenter .admin-api-panel {min-width:0;padding:clamp(18px,3vw,32px);background:white;border:1px solid var(--line);border-radius:17px;box-shadow:0 4px 18px rgba(21,57,44,.035)}
+#apiCenter .admin-config-content {min-width:0}
+#apiCenter h2 {display:inline-block;vertical-align:middle;font-size:21px;letter-spacing:-.02em;margin:0 12px 0 0}
+#apiCenter .model-current {display:inline-block;font-size:12px;vertical-align:middle;color:#14513e;background:#e9f5ef;border-radius:100px;padding:4px 11px;font-weight:600;max-width:100%;overflow-wrap:anywhere}
+#apiCenter .admin-panel-desc {font-size:14px;color:#506661;line-height:1.7;margin-top:9px;border-bottom:1px solid #e5ebe7;padding-bottom:16px}
+#apiCenter label {font-size:14px;font-weight:620; margin:15px 0 12px}
+#apiCenter label small {font-weight:400;padding-inline-start:6px}
+#apiCenter :is(input,select,textarea){font-weight:400; border-radius:9px; border:1px solid #becfc6;background-color:#fcfdfd;min-width:0;line-height:1.55;color:#122e26}
+#apiCenter select {cursor:pointer}
+#apiCenter input[type=checkbox]{width:16px;height:16px;vertical-align:-2px;accent-color:var(--brand);margin-top:0}
+#apiCenter .admin-endpoint {display:flex;align-items:baseline;gap:12px;color:var(--soft);font-size:13px;flex-wrap:wrap}
+#apiCenter .admin-endpoint code {overflow-wrap:anywhere; font-size:12px}
+#apiCenter .route-note {padding:12px 15px;background:#f1f7f4;color:#345b4c;line-height:1.65;font-size:13px;border-radius:8px}
+#apiCenter .row {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+#apiCenter .row label {margin:8px 0}
+#apiCenter .admin-console a {color:var(--brand);font-size:13px}
+#apiCenter .admin-save {display:flex;align-items:center;flex-wrap:wrap;gap:10px;border-top:1px solid #e6ede9;padding-top:18px;margin-top:20px}
+#apiCenter .admin-save button {min-height:42px;font-size:14px;font-weight:600;padding:9px 19px}
+#apiCenter .admin-clear {color:#993e32;border-color:#e8c2bc;background:#fff;order:3;margin-left:auto}
+#apiCenter .admin-clear:hover {background:#fff2f0}
+#apiCenter button.primary {background:var(--brand);border-color:var(--brand);box-shadow:0 3px 7px #143b3021}
+#apiCenter button.primary:hover {background:#084a3a}
+#apiCenter form:not([data-dirty]) .model-reset {display:none}
+#apiCenter .admin-feedback {font-size:13px;color:var(--brand);margin-bottom:0}
+#apiCenter .admin-feedback:empty {margin:0}
+#apiCenter .error {color:#ae361b}
+#apiCenter details.admin-local {font-size:13px;color:#587166;margin:12px 0}
+#apiCenter summary {display:list-item; cursor:pointer;color:#255e4d;font-weight:600}
+#apiCenter .admin-budgets[open]{border:1px solid var(--line);background:#fff;border-radius:12px;padding:14px 20px}
+#apiCenter dt {font-weight:bold}
+#apiCenter dd {margin:2px 0 10px}
+#apiCenter dd span, #apiCenter dd small {margin-inline-start:8px}
+.admin-center #adminBackToTop {position:fixed;right:16px;bottom:14px;background:#154e3f;color:#fff;border:2px solid #fff;border-radius:24px;box-shadow:0 3px 12px #152f2330;font-size:14px}
+@media(max-width:810px){
+  #apiCenter .admin-config{grid-template-columns:minmax(0,1fr);gap:12px}
+  #apiCenter .admin-service-menu {grid-template-columns:repeat(4,minmax(0,1fr))}
+  #apiCenter .admin-service-menu button{padding:9px;grid-template-columns:minmax(0,1fr)}
+  #apiCenter .admin-service-menu button svg{display:none}
+  #apiCenter .admin-service-menu small{grid-column:1}
+  #apiCenter .admin-service-menu strong{font-size:14px}
+}
+@media(max-width:600px){
+  .admin-center main{padding:12px 12px 75px}
+  #apiCenter .admin-service-menu{grid-template-columns:repeat(2,minmax(0,1fr))}
+  #apiCenter .admin-intro{gap:6px}
+  #apiCenter .row {grid-template-columns:minmax(0,1fr);gap:0}
+  #apiCenter .admin-save button{flex:1 1 auto;margin-left:0}
+  #apiCenter .model-current{margin:6px 0}
+}

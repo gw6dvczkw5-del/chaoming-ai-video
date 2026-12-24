@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>口播成片预览 · 朝明AI</title>
+  <link rel="stylesheet" href="/static/styles.css?v=20261203-portrait-preview1">
+<link rel="stylesheet" href="/static/media-playback.css?v=20261203-media-preview3"><script src="/static/media-playback.js?v=20261203-media-preview3"></script></head>
+<body class="photo-watch-page">
+  <main class="card result">
+    <h1>成片预览</h1>
+    <div class="preview" hidden><video class="ready" controls playsinline preload="metadata" aria-label="口播成片"></video></div>
+    <p role="status" hidden></p>
+  </main>
+  <script>
+    const player = document.querySelector('video');
+    const statusText = document.querySelector('[role="status"]');
+    const clip = new URLSearchParams(location.search).get('clip') || '';
+    function showError(message) {
+      player.parentElement.hidden = true;
+      statusText.textContent = message;
+      statusText.hidden = false;
+    }
+    if (/^[a-zA-Z0-9_-]{1,120}$/.test(clip)) {
+      player.parentElement.hidden = false;
+      player.src = window.WorkbenchMediaPlayback.previewUrl('/results/' + clip + '.mp4');
+    } else {
+      showError('请从工作台的生成结果打开成片。');
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,39 @@
+/* Only loaded alongside the shared creator page for an authenticated customer. */
+#settingsButton,#settingsDialog,#handoffPublish,#capabilities,#legacyVoiceHelp,
+label:has(> #minimaxKey),label:has(> #voice_id),#promoPackageDownload:not([href]),#promoPackageDownload[href=""],
+#promoPackageDownload[href=""]~.hint,#shopDirReview{display:none!important}
+.app-header #custBalance{
+  min-height:38px; min-width:0; width:auto; display:inline-flex; gap:8px; align-items:center; justify-content:center;
+  padding:7px 15px; margin:0; white-space:nowrap; color:#095642; background:#eaf6ef; border:1px solid #b7dacc;
+  font-weight:650; font-size:14px; border-radius:99px; box-shadow:none; font-variant-numeric:tabular-nums
+}
+.app-header #custBalance::before{content:"";width:14px;height:14px;display:block;background:currentColor;clip-path:polygon(0 15%,87% 15%,87% 30%,13% 30%,13% 80%,84% 80%,84% 66%,53% 66%,53% 44%,100% 44%,100% 93%,0 93%)}
+.app-header #custBalance:hover,.app-header #custBalance:focus-visible{border-color:#136850;background:#d9efe5}
+dialog.cust-dialog{box-sizing:border-box;width:min(430px,94vw);padding:24px;border:0;border-radius:20px;max-height:90dvh;color:#19372e;box-shadow:0 20px 80px #062f2333;margin:auto}
+dialog.cust-dialog::backdrop{background:rgb(9 34 26 / 38%);backdrop-filter:blur(3px)}
+.cust-dialog :is(header,footer),#custRows>div{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.cust-dialog h2{margin:4px 0;font-size:21px;overflow-wrap:anywhere}.cust-dialog h3{font-size:16px}
+.cust-dialog section{background:#0e513f;color:white;border-radius:14px;padding:18px;margin:18px 0}
+.cust-dialog section strong{display:block;font-size:28px;line-height:1.6;font-variant-numeric:tabular-nums}
+.cust-dialog section p{font-size:13px;color:#caeada;margin:2px 0;line-height:1.6}
+.cust-dialog :is(button,a){font:inherit;color:#115842;background:#fff;border:1px solid #c5dad1;border-radius:10px;padding:8px 12px;min-height:36px;text-decoration:none;width:auto;cursor:pointer}
+.cust-dialog button:disabled{opacity:.5;cursor:default}
+#custRows{font-size:13px;color:#526e66;margin-bottom:12px}
+#custRows>div{border-bottom:1px solid #edf1ed;padding:10px 0}#custRows b{color:#124935}
+#custLedger footer{font-size:13px}
+#custError{color:#973f31;font-size:14px}
+#custHistory,.cust-dialog .cust-primary{background:#0c5944;color:white;border-color:transparent;display:inline-block}
+#custClose{border-radius:50%;font-size:20px;line-height:1.1}
+@media(max-width:800px){
+ .app-header #custBalance{font-size:12px;padding:5px 9px;min-height:32px;gap:4px}
+ .app-header .brand span,.app-header #custBalance::before{display:none}
+ .app-header #hubSaved{display:none}
+}
+@media(max-width:560px){
+ .app-header .studio-nav{gap:4px!important}
+ .app-header #custBalance{max-width:92px;overflow:hidden;white-space:nowrap}
+ .app-header:has(#custBalance) :is(.brand strong,.brand span){display:none!important}
+ .app-header:has(#custBalance) .brand{margin-right:auto;min-width:22px}
+ .app-header:has(#custBalance){padding-inline:8px!important;gap:5px!important}
+ .app-header:has(#custBalance) .studio-nav :is(button,summary){font-size:12px!important;padding-inline:6px!important}
+}

@@ -1,0 +1,30 @@
+/* A persistent download receipt, separate from project status and render progress. */
+:is(#talkWorkspace,#promoResultLinks,#hubPlayback) .wb-download-receipt{
+  display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;min-width:0;
+  margin:8px 0 12px;padding:12px 14px;border:1px solid #c8ddd3;border-radius:12px;
+  background:#f3f8f5;line-height:1.55;text-align:left;scroll-margin-block:12px 90px;
+}
+.wb-download-receipt [role=status]{flex:1 1 235px;min-width:0;overflow-wrap:anywhere}
+.wb-download-receipt :is(strong,span,small){display:block;color:#144b3c;font-size:13px}
+.wb-download-receipt span{font-size:14px;user-select:text;margin:2px 0}
+.wb-download-receipt small{font-size:12px;color:#455f55}
+.wb-download-receipt small:empty{display:none}
+.wb-download-receipt[data-found] strong::before{content:"✓ ";color:#087552}
+:is(#talkWorkspace,#promoResultLinks,#hubPlayback) .wb-download-receipt button:not([hidden]){
+  flex:0 0 auto;font-size:13px;line-height:1.5;border:1px solid #85ad9e;border-radius:9px;
+  background:#fff;color:#0a5944;padding:8px 12px;min-height:38px;margin:0;cursor:pointer;
+  box-shadow:0 2px 5px #1547350a;
+}
+:is(#talkWorkspace,#promoResultLinks,#hubPlayback) .wb-download-receipt button:not([hidden]):hover{
+  border-color:#0c654d;background:#e1f2e9;
+}
+:is(#talkWorkspace,#promoResultLinks,#hubPlayback) .wb-download-receipt[data-found] button:not([hidden]){
+  color:white;background:#0b5b46;border-color:#0b5b46;box-shadow:0 3px 7px #15473524;
+}
+:is(#talkWorkspace,#promoResultLinks,#hubPlayback) .wb-download-receipt[data-found] button:not([hidden]):hover{
+  background:#074333;
+}
+.wb-download-receipt button[hidden]{display:none!important}
+@media(max-width:540px){
+  :is(#talkWorkspace,#promoResultLinks,#hubPlayback) .wb-download-receipt button:not([hidden]){width:100%}
+}

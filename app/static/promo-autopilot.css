@@ -1,0 +1,64 @@
+/* Store-specific actions only. */
+#promoView #promoAutoOpen,#promoView #promoAutoStart{
+  background:#075640;color:white;border:1px solid #064936;box-shadow:0 4px 10px #0b4b3421;
+  border-radius:12px;font-weight:700;white-space:nowrap;min-height:44px;padding:10px 18px
+}
+#promoView #promoAutoOpen:hover:enabled,#promoView #promoAutoStart:hover:enabled{background:#063b30;transform:translateY(-1px)}
+#promoView #promoAutoOpen:disabled,#promoView #promoAutoStart:disabled{opacity:.5}
+#promoView #shopDirectorOpen,#promoView #shopDirEditor{background:#f3f9f6;color:#104c3a;border:1px solid #97b5a8;box-shadow:none}
+#promoView #shopDirectorOpen:hover:enabled,#promoView #shopDirEditor:hover:enabled{background:#daede4;color:#09382c}
+#promoView .quick-mix-heading:has(#promoAutoOpen){display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+#promoView .quick-mix-heading #quickMixTitle{margin-right:auto}
+#promoView .pu-diversity{grid-column:1/-1;white-space:normal;color:#295044}
+#promoView :is(.pa-card,.pa-dialog){color:#17382e;font-size:14px;line-height:1.55;overflow-wrap:anywhere;text-align:left}
+#promoView .pa-card{border:1px solid #c4ded1;background:#f6fbf8;margin:12px 0;border-radius:14px;padding:0}
+#promoView .pa-card>summary{display:flex;align-items:center;flex-wrap:wrap;gap:6px 14px;cursor:pointer;padding:13px 16px;list-style:none}
+#promoView .pa-card>summary strong{color:#084c39;font-size:15px}
+#promoView .pa-card>summary small{font-size:13px;color:#476557}
+#promoView .pa-card>summary::after{content:'展开 ⌄';color:#155b44;margin-left:auto;font-weight:bold;font-size:13px}
+#promoView .pa-card[open]>summary::after{content:'收起 ⌃'}
+#promoView .pa-content{padding:0 16px 16px}
+#promoView .pa-actions,#promoView .pa-dialog :is(header,footer){display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+#promoView dialog.pa-dialog{
+  box-sizing:border-box;position:fixed;inset:0;width:min(600px,calc(100% - 24px));max-width:none;max-height:92dvh;
+  margin:auto;padding:0;border:0;border-radius:20px;background:white;box-shadow:0 16px 80px #143f313d;overscroll-behavior:contain
+}
+#promoView .pa-dialog::backdrop{background:#102c24a1;backdrop-filter:blur(3px)}
+#promoView .pa-dialog header{justify-content:space-between;padding:18px 22px;border-bottom:1px solid #dbe8e1;background:#f5faf7}
+#promoView .pa-dialog header div{min-width:0;flex:1}
+#promoView .pa-dialog h2{font-size:23px;letter-spacing:0;margin:0;color:#113f32}
+#promoView .pa-dialog header p{font-size:13px;color:#476557;margin:3px 0 0}
+#promoView .pa-dialog form{padding:18px 22px 0}
+#promoView .pa-dialog footer{position:sticky;bottom:0;z-index:1;background:white;padding:14px 0 18px;border-top:1px solid #dbe8e1}
+#promoView .pa-dialog footer small{flex:1;min-width:180px;font-size:12px;line-height:1.6;color:#4b6259}
+#promoView :is(.pa-dialog,.pa-card) form{display:grid;gap:13px;margin:0;grid-template-columns:minmax(0,1fr)}
+#promoView .pa-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+#promoView .pa-pair{grid-template-columns:1fr 1fr}
+#promoView .pa-pair:first-child{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}
+#promoView :is(.pa-dialog,.pa-card) label{display:grid;min-width:0;gap:5px;margin:0;color:#254b3d;font-size:13px;font-weight:600}
+#promoView :is(.pa-dialog,.pa-card) :is(input,select,textarea){
+  box-sizing:border-box;width:100%;min-width:0;min-height:42px;padding:10px 11px;border:1px solid #b8cfc3;border-radius:9px;
+  font-size:14px;line-height:1.5;font-family:inherit;font-weight:400;color:#18392d;background-color:white;margin:0
+}
+#promoView .pa-dialog textarea{min-height:76px;resize:vertical}
+#promoView .pa-dialog .pa-how,#promoView .pa-card p{margin:0;color:#4a685c;font-size:13px}
+#promoView .pa-dialog .pa-how{margin-top:-6px}
+#promoView .pa-dialog>.pa-note{margin:18px}
+#promoView .pa-note{font-size:13px;margin:0;color:#28584a}
+#promoView .pa-note:empty{display:none}
+#promoView .pa-dialog .pa-note:not(:empty){color:#a33c20}
+#promoView .pa-insight{background:#e8f5ee;color:#154b39;font-size:13px;border-radius:10px;padding:10px 12px}
+#promoView .pa-card .pa-insight,#promoView .pa-history{margin-top:12px}
+#promoView .pa-history>summary{color:#175640;font-size:13px;font-weight:bold;cursor:pointer}
+#promoView .pa-history>div{display:flex;flex-wrap:wrap;gap:6px 14px;padding:8px 0;font-size:13px;border-top:1px solid #dae7de}
+#promoView .pa-history small{width:100%}
+@media(max-width:640px){
+  #promoView .pa-grid,#promoView .pa-pair:first-child{grid-template-columns:minmax(0,1fr)}
+  #promoView .pa-dialog header{padding:14px}
+  #promoView .pa-dialog form{padding:12px 14px 0}
+  #promoView .pa-dialog footer{padding:10px 0}
+  #promoView .pa-dialog footer button{width:100%}
+  #promoView .pa-card>summary small{order:3;width:100%}
+  #promoView .quick-mix-heading #quickMixTitle{width:100%}
+  #promoView #promoAutoOpen{min-height:40px;padding:7px 10px}
+}

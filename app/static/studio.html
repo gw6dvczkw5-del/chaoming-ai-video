@@ -1,0 +1,789 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>朝明AI · 成片工作室</title>
+<link rel="stylesheet" href="/static/styles.css?v=19">
+<style>
+  /* 与首页同一套「墨绿 + 米白」变量，保证三页观感一致 */
+  :root{
+    --bg:#f6f5ef;--card:#fffefb;--line:#dce5dc;--text:#213a2e;--muted:#64766b;
+    --green:#276b4c;--purple:#9b6d45;--soft:#edf4ed;--hair:#e6efe6;
+  }
+  body{background:#f6f5ef;color:#213a2e}
+  .st-shell{max-width:1240px;margin:auto;padding:34px 40px 90px}
+  .st-top{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:20px}
+  .st-top a.back{color:#52695b;text-decoration:none;font-size:13px;border:1px solid #dbe5da;background:#fffefb;border-radius:999px;padding:7px 14px}
+  .st-top a.back:hover{border-color:var(--green);color:var(--green)}
+  .st-title{font-size:22px;font-weight:700;letter-spacing:-.02em;color:#1b3226}
+  .st-sub{color:#718078;font-size:12px;margin-left:auto}
+  .tabs{display:flex;gap:8px;margin-bottom:22px;flex-wrap:wrap}
+  .tab{border:1px solid #dbe5da;background:#fffefb;color:#52695b;border-radius:999px;padding:9px 18px;font-size:13px;cursor:pointer;font-family:inherit;transition:border-color .15s,color .15s}
+  .tab:hover{border-color:#cbdccf;color:#213a2e}
+  .tab.on{background:var(--green);color:#fffefb;border-color:var(--green);font-weight:700}
+  .panel{display:none}
+  .panel.on{display:block}
+  .grid2{display:grid;grid-template-columns:1.15fr .85fr;gap:20px;align-items:start}
+  @media(max-width:1000px){.grid2{grid-template-columns:1fr}.st-shell{padding:22px 14px 70px}}
+  .card{background:#fffefb;border:1px solid #e3ebe3;border-radius:18px;padding:20px 22px;margin-bottom:18px;box-shadow:var(--shadow)}
+  .card h2{font-size:15px;margin:0 0 4px;display:flex;align-items:center;gap:9px;color:#1b3226}
+  .card h2 i{font-style:normal;color:var(--green);font-size:11px;letter-spacing:.1em}
+  .lead{color:#64766b;font-size:12px;margin:6px 0 14px;line-height:1.7}
+  .f{display:block;margin:12px 0}
+  .f span{display:block;font-size:12px;color:#4c6355;margin-bottom:6px}
+  .f input,.f textarea,.f select{width:100%;border:1px solid #d7e2d6;background:#fffefb;color:#213a2e;border-radius:10px;padding:10px 11px;font:inherit;outline:none;font-size:13px;transition:border-color .15s,box-shadow .15s}
+  .f textarea{resize:vertical;min-height:92px;line-height:1.7}
+  .f input::placeholder,.f textarea::placeholder{color:#93a596}
+  .f input:focus,.f textarea:focus,.f select:focus{border-color:var(--green);box-shadow:0 0 0 3px rgba(10,143,95,.12)}
+  .row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+  .btn{border:0;border-radius:10px;padding:11px 18px;font:inherit;font-weight:700;cursor:pointer;background:var(--green);color:#fffefb;font-size:13px;box-shadow:0 6px 16px rgba(39,107,76,.22)}
+  .btn:hover{background:#1e563c}
+  .btn:disabled{opacity:.5;cursor:wait;box-shadow:none}
+  .btn.ghost{background:#fffefb;color:#3d5547;border:1px solid #d7e2d6;font-weight:500;box-shadow:none}
+  .btn.ghost:hover{border-color:var(--green);color:var(--green);background:#f2f8f0}
+  .btn.sm{padding:7px 12px;font-size:12px;border-radius:8px}
+  .actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+  .bar{height:6px;border-radius:6px;background:#e6efe6;overflow:hidden;margin-top:12px}
+  .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#72aa68,var(--green));transition:width .3s}
+  .tip{color:#64766b;font-size:12px;line-height:1.7;margin-top:8px}
+  .pick{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:8px}
+  .pick button{border:1px solid #e0e8e0;background:#fffefb;color:#4c6355;border-radius:10px;padding:9px 8px;font:inherit;font-size:12px;cursor:pointer;text-align:left;line-height:1.4;transition:border-color .15s,background .15s}
+  .pick button:hover{border-color:#cbdccf;background:#fbfcf8}
+  .pick button b{display:block;font-size:12.5px;color:#22392c;font-weight:600;margin-bottom:2px}
+  .pick button em{font-style:normal;color:#718078;font-size:10.5px}
+  .pick button.on{border-color:var(--green);background:#edf4ed}
+  .pick button.on b{color:var(--green)}
+  .pick.tpl{grid-template-columns:repeat(auto-fill,minmax(78px,1fr))}
+  .pick.tpl button{padding:0;overflow:hidden;text-align:center}
+  .pick.tpl button.on{outline:2px solid var(--green);outline-offset:1px}
+  .pick.tpl .sw{height:74px;position:relative;box-shadow:inset 0 0 0 1px rgba(16,24,40,.08)}
+  .pick.tpl .sw u{position:absolute;left:8px;bottom:8px;width:16px;height:3px;border-radius:2px}
+  .pick.tpl .nm{font-size:10.5px;padding:5px 4px;color:#52695b;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .sublbl{margin:16px 0 8px;font-size:11.5px;color:#718078;letter-spacing:.06em}
+  .hint{color:#718078;font-size:11.5px;margin:8px 0 0;line-height:1.6}
+  .out{margin-top:14px;border:1px solid #e0e8e0;border-radius:12px;background:#fbfcf8;padding:14px;min-height:56px}
+  .out.empty{color:#9baaa0;font-size:12px;display:grid;place-items:center;min-height:90px}
+  .out.bad{color:#a24d38;border-color:#e6c9c0;background:#faf1ee}
+  .out video,.out img{width:100%;border-radius:10px;display:block;background:#000}
+  .kv{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:#64766b;margin-top:8px}
+  .kv b{color:var(--green);font-weight:600}
+  .kv a{color:var(--green)}
+  .job{border:1px solid #e3ebe3;border-radius:12px;padding:12px 14px;margin-bottom:10px;background:#fffefb}
+  .job .jh{display:flex;gap:10px;align-items:center;font-size:13px;color:#213a2e}
+  .job .jh b{font-weight:600}
+  .job .jh .st{font-size:11px;padding:2px 8px;border-radius:999px;border:1px solid #d7e2d6;color:#52695b;background:#fffefb}
+  .job .jh .st.running{background:#edf4ed;color:#1d6b45;border-color:#b5d5b9}
+  .job .jh .st.completed{background:#edf4ed;color:#276b4c;border-color:#cbdccf}
+  .job .jh .st.failed,.job .jh .st.canceled,.job .jh .st.interrupted{background:#faf1ee;color:#a24d38;border-color:#e6c9c0}
+  .job .jm{font-size:12px;color:#64766b;margin-top:6px}
+  .job pre{margin:8px 0 0;max-height:180px;overflow:auto;font-size:11px;line-height:1.6;color:#4c6355;background:#f2f7f1;border:1px solid #e6efe6;border-radius:8px;padding:8px;white-space:pre-wrap}
+  .job .ja{display:flex;gap:8px;margin-top:8px}
+  .switch{display:flex;align-items:center;gap:8px;font-size:12.5px;color:#4c6355;margin:10px 0}
+  .switch input{width:auto;accent-color:var(--green)}
+  .tag{display:inline-block;font-size:11px;padding:3px 9px;border-radius:999px;margin-right:6px}
+  .tag.ok{background:#edf4ed;color:#276b4c;border:1px solid #cbdccf}
+  .tag.bad{background:#faf1ee;color:#a24d38;border:1px solid #e6c9c0}
+</style>
+</head>
+<body>
+<div class="st-shell">
+  <div class="st-top">
+    <a class="back" href="/">← 返回工作台</a>
+    <div class="st-title">成片工作室</div>
+    <span class="st-sub">排版 · 特效 · 字幕 · 封面 · 发布，全在本机跑</span>
+  </div>
+
+  <div class="tabs">
+    <button class="tab on" data-p="make">成片</button>
+    <button class="tab" data-p="cover">封面</button>
+    <button class="tab" data-p="pub">发布</button>
+    <button class="tab" data-p="share">商家链接</button>
+    <button class="tab" data-p="queue">队列 <span id="qCount"></span></button>
+  </div>
+
+  <!-- ================= 成片 ================= -->
+  <div class="panel on" id="p-make">
+    <div class="grid2">
+      <div>
+        <section class="card">
+          <h2><i>01</i> 素材与画幅</h2>
+          <p class="lead">主素材放正片，副素材给画中画和分屏用。没有副素材时，需要副素材的排版会自动退回满屏。</p>
+          <label class="f"><span>主素材</span><select id="mainSel"></select></label>
+          <label class="f"><span>副素材（可选）</span><select id="brollSel"><option value="">不用</option></select></label>
+          <div class="row3">
+            <label class="f"><span>画幅</span><select id="ratio"></select></label>
+            <label class="f"><span>帧率</span><select id="fps">
+              <option value="30">30</option><option value="25">25</option><option value="24">24</option>
+            </select></label>
+            <label class="f"><span>截取秒数</span><input id="trim" type="number" min="0" step="1" value="0" placeholder="0 表示全片"></label>
+          </div>
+        </section>
+
+        <section class="card">
+          <h2><i>02</i> 排版</h2>
+          <p class="lead">十二套版式决定构图，十二套网感模板决定包装。选了网感模板后，版式只负责运镜与画中画，标题、字幕、装饰全交给模板。</p>
+          <div class="pick" id="layoutGrid"></div>
+          <div class="sublbl">网感模板</div>
+          <div class="pick" id="wgGrid"></div>
+          <p class="hint" id="wgHint">不用模板时按上面的版式出片。</p>
+        </section>
+
+        <section class="card">
+          <h2><i>03</i> 文字与字幕</h2>
+          <p class="lead">文案既做亮眼大字，也做逐句字幕。字数按每秒四字折算时长，长句会自动切短。</p>
+          <div class="row">
+            <label class="f"><span>主标题（网感模板用）</span><input id="wgTitle" maxlength="16" placeholder="例：招牌菜只做三十份"></label>
+            <label class="f"><span>副标题</span><input id="wgSub" maxlength="16" placeholder="例：提前三天预订"></label>
+          </div>
+          <label class="f"><span>口播文案</span><textarea id="script" placeholder="把口播稿贴进来，一句话一断，字幕会按标点和字数自动分屏"></textarea></label>
+          <div class="row">
+            <label class="f"><span>大字特效</span><select id="effect"></select></label>
+            <label class="f"><span>大字位置</span><select id="textPos"></select></label>
+          </div>
+          <div class="row3">
+            <label class="f"><span>出现秒数</span><input id="textStart" type="number" step="0.1" value="0.5"></label>
+            <label class="f"><span>持续秒数</span><input id="textDur" type="number" step="0.5" value="4"></label>
+            <label class="f"><span>字幕位置</span><select id="capPos"></select></label>
+          </div>
+          <label class="switch"><input type="checkbox" id="capOn" checked> 烧字幕到画面</label>
+        </section>
+
+        <section class="card">
+          <h2><i>04</i> 背景音乐</h2>
+          <p class="lead">选一段已有音乐，或直接上传。人声保留原音量，音乐自动压低并在结尾淡出。</p>
+          <div class="row">
+            <label class="f"><span>音乐库</span><select id="bgmSel"><option value="">不用音乐</option></select></label>
+            <label class="f"><span>音乐音量</span><input id="bgmVol" type="range" min="0" max="60" value="18"></label>
+          </div>
+          <div class="actions">
+            <button class="btn ghost sm" id="bgmUp">上传音乐</button>
+            <input type="file" id="bgmFile" accept="audio/*" hidden>
+          </div>
+        </section>
+      </div>
+
+      <div>
+        <section class="card">
+          <h2><i>05</i> 出片</h2>
+          <p class="lead">渲染在本机用 ffmpeg 单次编码，不落中间文件，画质只压一次。</p>
+          <div class="actions">
+            <button class="btn" id="renderGo">开始渲染</button>
+            <button class="btn ghost" id="renderReset">重置</button>
+          </div>
+          <div class="bar"><i id="renderBar"></i></div>
+          <p class="tip" id="renderTip">选好素材和排版就能开始。四分钟的素材大约需要一两分钟。</p>
+          <div class="out empty" id="renderOut">成片会出现在这里</div>
+        </section>
+        <section class="card">
+          <h2><i>06</i> 最近产出</h2>
+          <div id="recentList" class="pick"></div>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= 封面 ================= -->
+  <div class="panel" id="p-cover">
+    <div class="grid2">
+      <div>
+        <section class="card">
+          <h2><i>01</i> 选模板</h2>
+          <p class="lead">二十四套配色与版式。字在本机用真字体排，不会出现错字和糊字。</p>
+          <div class="pick tpl" id="tplGrid"></div>
+        </section>
+        <section class="card">
+          <h2><i>02</i> 文字</h2>
+          <label class="f"><span>主标题</span><input id="cvTitle" placeholder="一句话说清这条片子讲什么"></label>
+          <label class="f"><span>副标题</span><input id="cvSub" placeholder="补充一句，可留空"></label>
+          <label class="f"><span>左上角标</span><input id="cvTag" placeholder="比如 本地探店"></label>
+        </section>
+      </div>
+      <div>
+        <section class="card">
+          <h2><i>03</i> 底图</h2>
+          <p class="lead">模板底图秒出且免费；截帧用成片真实画面，最像人拍的；AI 底图要调方舟出图。</p>
+          <label class="f"><span>底图来源</span><select id="cvSource">
+            <option value="template">模板底图（本地，秒出）</option>
+            <option value="frame">成片截帧（推荐）</option>
+            <option value="ai">AI 生成底图</option>
+          </select></label>
+          <div class="row">
+            <label class="f"><span>截帧素材</span><select id="cvMain"></select></label>
+            <label class="f"><span>截帧秒数</span><input id="cvAt" type="number" step="0.5" value="1"></label>
+          </div>
+          <label class="f"><span>AI 提示词（可留空自动拼）</span><textarea id="cvPrompt" placeholder="比如：黄昏的小餐馆厨房，暖光，台面留空放字，不要出现文字"></textarea></label>
+          <label class="f"><span>比例</span><select id="cvRatio">
+            <option value="9:16">9:16 竖版</option><option value="3:4">3:4</option>
+            <option value="1:1">1:1 方图</option><option value="16:9">16:9 横版</option>
+            <option value="4:3">4:3 横版</option>
+          </select></label>
+          <div class="actions"><button class="btn" id="cvGo">生成封面</button></div>
+          <div class="bar"><i id="cvBar"></i></div>
+          <div class="out empty" id="cvOut">封面会出现在这里</div>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= 发布 ================= -->
+  <div class="panel" id="p-pub">
+    <div class="grid2">
+      <div>
+        <section class="card">
+          <h2><i>01</i> 账号</h2>
+          <p class="lead">第一次用要扫码登录一次，登录态存在本机。软件不保存密码。</p>
+          <div class="row">
+            <label class="f"><span>平台</span><select id="pubPlatform"></select></label>
+            <label class="f"><span>已登录账号</span><select id="accSel"><option value="">未登录</option></select></label>
+          </div>
+          <label class="f"><span>新账号名（扫码登录时用）</span><input id="accName" placeholder="比如 main"></label>
+          <div class="actions">
+            <button class="btn ghost" id="accLogin">扫码登录</button>
+            <button class="btn ghost" id="accCheck">检测登录态</button>
+            <button class="btn ghost" id="accRefresh">刷新账号</button>
+          </div>
+          <div class="bar"><i id="pubBar"></i></div>
+          <p class="tip" id="pubTip"></p>
+        </section>
+        <section class="card">
+          <h2><i>02</i> 内容</h2>
+          <label class="f"><span>要发布的成片</span><select id="pubFile"></select></label>
+          <label class="f"><span>标题</span><input id="pubTitle" placeholder="二十字以内"></label>
+          <label class="f"><span>简介</span><textarea id="pubDesc" placeholder="可留空"></textarea></label>
+          <div class="row">
+            <label class="f"><span>话题（逗号分隔）</span><input id="pubTags" placeholder="探店,家常菜"></label>
+            <label class="f"><span>定时发布（可空）</span><input id="pubSchedule" type="datetime-local"></label>
+          </div>
+          <div class="actions"><button class="btn" id="pubGo">投稿发布</button></div>
+        </section>
+      </div>
+      <div>
+        <section class="card">
+          <h2><i>03</i> 发布日志</h2>
+          <p class="lead">浏览器的每一步都会回传到这里，卡住时能看出卡在哪一屏。</p>
+          <div class="out empty" id="pubOut">还没有发布记录</div>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= 商家链接 ================= -->
+  <div class="panel" id="p-share">
+    <div class="grid2">
+      <div>
+        <section class="card">
+          <h2><i>01</i> 新建封面链接</h2>
+          <p class="lead">发给商家一条链接，他自己在手机上填标题、挑样式、下载成图。链接带次数与有效期，随时可以停用，商家碰不到发布和设置。</p>
+          <div class="row">
+            <label class="f"><span>商家名称</span><input id="shMerchant" placeholder="比如 老王烧烤"></label>
+            <label class="f"><span>备注（只自己看）</span><input id="shNote" placeholder="比如 抖音团购套餐"></label>
+          </div>
+          <div class="row3">
+            <label class="f"><span>可用次数</span><input id="shQuota" type="number" min="1" max="500" value="20"></label>
+            <label class="f"><span>有效期（天）</span><input id="shDays" type="number" min="1" max="365" value="7"></label>
+            <label class="f"><span>上传门店照片</span><select id="shPhoto"><option value="1">允许</option><option value="0">不允许</option></select></label>
+          </div>
+          <div class="f"><span>允许的尺寸</span><div class="row3" id="shRatios"></div></div>
+          <div class="f"><span>允许的样式（不选就全开）</span><div class="pick tpl" id="shTpls"></div></div>
+          <div class="actions"><button class="btn" id="shCreate">创建链接</button></div>
+          <div id="shCreated" class="tip"></div>
+        </section>
+        <section class="card">
+          <h2><i>02</i> 已发出的链接</h2>
+          <p class="lead">「已用」是商家实际出图张数，点开能看到他生成了哪些封面。</p>
+          <div class="actions"><button class="btn ghost sm" id="shRefresh">刷新</button></div>
+          <div id="shList" style="margin-top:12px"></div>
+        </section>
+      </div>
+      <div>
+        <section class="card">
+          <h2><i>03</i> 访问地址</h2>
+          <p class="lead">手机和电脑连同一个 WiFi 才能直接打开。商家在外地时，要么做端口映射，要么用内网穿透拿一个公网地址，再把公网地址发给他。</p>
+          <div id="shBases" class="tip"></div>
+        </section>
+        <section class="card">
+          <h2><i>04</i> 二维码</h2>
+          <p class="lead">商家在店里时，让他直接扫码更快，不用手打链接。</p>
+          <div id="shQr" class="out empty">点链接列表里的「二维码」生成</div>
+        </section>
+        <section class="card">
+          <h2><i>05</i> 怎么发给商家</h2>
+          <p class="lead">商家不用装软件，也不用加微信好友，打开链接就能用。</p>
+          <ol class="tip" style="padding-left:18px;line-height:2.1;margin:0">
+            <li>填商家名，勾好尺寸与样式，点「创建链接」</li>
+            <li>点「复制链接」发到微信，或者点「二维码」让他扫</li>
+            <li>商家填标题、挑样式、点生成，直接保存图片到手机</li>
+            <li>他每生成一张这里都有记录，次数用完链接自动失效</li>
+          </ol>
+          <p class="tip" style="margin-top:12px">想替他先写好标题，可以在链接后面加
+            <code style="color:#1d6b45">?t=标题&amp;s=副标题&amp;g=角标</code>，他打开就是填好的。</p>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= 队列 ================= -->
+  <div class="panel" id="p-queue">
+    <section class="card">
+      <h2><i>01</i> 任务队列</h2>
+      <p class="lead">渲染一次只跑一个，避免抢 CPU；失败了会自动重试一次。服务重启后，中断的任务会标出来，可以手动重试。</p>
+      <div class="actions">
+        <button class="btn ghost sm" id="qRefresh">刷新</button>
+        <button class="btn ghost sm" id="qClear">清空已结束</button>
+      </div>
+      <div id="qList" style="margin-top:14px"></div>
+    </section>
+  </div>
+</div>
+
+<script>
+const $ = s => document.querySelector(s);
+const S = {opts:null, sources:[], recent:[], layout:"full", wanggan:"", tpl:"ink-gold-bl", job:{render:null,cover:null,pub:null}};
+
+async function api(path, body){
+  const opt = body ? {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify(body)} : {};
+  const r = await fetch(path, opt);
+  return r.json();
+}
+function fmtSize(n){ return !n?"":(n>1048576?(n/1048576).toFixed(1)+"MB":Math.round(n/1024)+"KB"); }
+function esc(s){ return String(s==null?"":s).replace(/[&<>]/g, c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c])); }
+function toast(el, msg, bad){ el.className = "out" + (bad?" bad":""); el.textContent = msg; }
+
+async function boot(){
+  const o = await api("/api/studio/options");
+  if(!o.ok) return;
+  S.opts = o;
+  shareInitOptions();
+  // 画幅
+  $("#ratio").innerHTML = o.ratios.map(r=>`<option value="${r.id}">${r.id} · ${r.w}×${r.h}</option>`).join("");
+  // 排版
+  $("#layoutGrid").innerHTML = o.layouts.map(l=>`<button data-id="${l.id}" class="${l.id==="full"?"on":""}"><b>${l.name}</b><em>${l.desc}</em></button>`).join("");
+  $("#layoutGrid").onclick = e=>{
+    const b = e.target.closest("button"); if(!b) return;
+    S.layout = b.dataset.id;
+    [...$("#layoutGrid").children].forEach(x=>x.classList.toggle("on", x===b));
+  };
+  // 网感模板
+  const wgs = o.wanggan || [];
+  $("#wgGrid").innerHTML = `<button data-id="" class="on"><b>不用模板</b><em>按版式出片</em></button>`
+    + wgs.map(t=>`<button data-id="${t.id}"><b>${t.name}</b><em>${t.desc}</em></button>`).join("");
+  $("#wgGrid").onclick = e=>{
+    const b = e.target.closest("button"); if(!b) return;
+    S.wanggan = b.dataset.id || "";
+    [...$("#wgGrid").children].forEach(x=>x.classList.toggle("on", x===b));
+    $("#wgHint").textContent = S.wanggan
+      ? "已选 " + b.querySelector("b").textContent + "，标题用下面两行「主标题/副标题」，字幕按模板样式重排。"
+      : "不用模板时按上面的版式出片。";
+  };
+  // 特效
+  $("#effect").innerHTML = o.effects.map(e=>`<option value="${e.id}">${e.name} · ${e.desc}</option>`).join("");
+  $("#textPos").innerHTML = o.text_positions.map(p=>`<option value="${p.id}">${p.name}</option>`).join("");
+  $("#capPos").innerHTML = o.caption_positions.map(p=>`<option value="${p.id}">${p.name}</option>`).join("");
+  // 封面模板
+  $("#tplGrid").innerHTML = o.cover_templates.map(t=>{
+    const c = t.colors;
+    return `<button data-id="${t.id}" class="${t.id===S.tpl?"on":""}" title="${t.name}">
+      <div class="sw" style="background:linear-gradient(150deg,${c.c1},${c.c2})"><u style="background:${c.accent}"></u></div>
+      <div class="nm">${t.name}</div></button>`;
+  }).join("");
+  $("#tplGrid").onclick = e=>{
+    const b = e.target.closest("button"); if(!b) return;
+    S.tpl = b.dataset.id;
+    [...$("#tplGrid").children].forEach(x=>x.classList.toggle("on", x===b));
+  };
+  // 平台
+  $("#pubPlatform").innerHTML = o.publish.platforms.map(p=>`<option value="${p.id}">${p.name}</option>`).join("");
+  fillBgm(o.bgm || []);
+  refreshAccounts();
+  await loadSources();
+  await loadRecent();
+  applyCreatorHandoff();
+  if(!o.publish.cli) $("#pubTip").innerHTML = '<span class="tag bad">未找到开源项目</span> 路径 ' + esc(o.publish.root);
+}
+
+function fillBgm(items){
+  $("#bgmSel").innerHTML = '<option value="">不用音乐</option>' +
+    items.map(i=>`<option value="${i.file}">${i.name} · ${fmtSize(i.bytes)}</option>`).join("");
+}
+
+async function loadSources(){
+  const r = await api("/api/studio/sources");
+  S.sources = r.items || [];
+  const opt = S.sources.map(i=>`<option value="${i.file}">${i.desc? i.desc+" · ":""}${i.duration?i.duration+"s · ":""}${i.file}</option>`).join("");
+  $("#mainSel").innerHTML = opt || '<option value="">还没有素材，先去采集</option>';
+  $("#brollSel").innerHTML = '<option value="">不用</option>' + opt;
+  $("#cvMain").innerHTML = opt || '<option value="">没有素材</option>';
+  const vids = S.recent.filter(x=>x.kind==="video");
+  $("#pubFile").innerHTML = vids.map(v=>`<option value="${v.file}">${v.file}</option>`).join("") || '<option value="">还没有成片</option>';
+}
+
+async function loadRecent(){
+  const r = await api("/api/studio/recent");
+  S.recent = r.items || [];
+  const vids = S.recent.filter(x=>x.kind==="video").slice(0,6);
+  $("#recentList").innerHTML = vids.map(v=>`<button data-url="${v.url}"><b>${v.file.replace(/^render-/,"").slice(0,18)}</b><em>${v.time} · ${fmtSize(v.bytes)}</em></button>`).join("") || '<span class="tip">还没有成片</span>';
+  $("#recentList").onclick = e=>{
+    const b = e.target.closest("button"); if(!b) return;
+    const box = $("#renderOut"); box.className="out";
+    box.innerHTML = `<video src="${b.dataset.url}" controls></video>`;
+  };
+  $("#pubFile").innerHTML = S.recent.filter(x=>x.kind==="video").map(v=>`<option value="${v.file}">${v.file}</option>`).join("") || '<option value="">还没有成片</option>';
+}
+
+function watch(jobId, el, bar, onDone){
+  let n = 0;
+  const tick = async ()=>{
+    const j = await api("/api/queue/job/" + jobId);
+    if(!j.ok){ el.className="out"; el.textContent = "任务不存在"; return; }
+    if(bar) bar.style.width = (j.progress||0) + "%";
+    el.className = "out";
+    el.innerHTML = `<div class="kv"><b>${j.status}</b> · ${esc(j.message||"")} · 第 ${j.attempts||1}/${j.max_attempts||1} 次</div>`;
+    if(["completed","failed","canceled","interrupted"].includes(j.status)){
+      onDone && onDone(j);
+      loadRecent();
+      return;
+    }
+    if(++n < 900) setTimeout(tick, 1200);
+  };
+  tick();
+}
+
+// ---------------- 渲染
+$("#renderGo").onclick = async ()=>{
+  const payload = {
+    action:"render",
+    main: $("#mainSel").value, broll: $("#brollSel").value,
+    ratio: $("#ratio").value, fps: Number($("#fps").value),
+    trim: Number($("#trim").value) || 0,
+    layout: S.layout,
+    wanggan: S.wanggan || "",
+    title: $("#wgTitle").value, subtitle: $("#wgSub").value,
+    text: {content: $("#script").value, effect: $("#effect").value,
+           position: $("#textPos").value,
+           start: Number($("#textStart").value), duration: Number($("#textDur").value)},
+    captions: {enabled: $("#capOn").checked, script: $("#script").value,
+               position: $("#capPos").value},
+    bgm: $("#bgmSel").value, bgm_volume: Number($("#bgmVol").value)/100,
+  };
+  if(!payload.main){ $("#renderTip").textContent = "先选一段主素材"; return; }
+  $("#renderGo").disabled = true;
+  const r = await api("/api/studio/render", payload);
+  if(!r.ok){ $("#renderTip").textContent = r.message || "提交失败"; $("#renderGo").disabled=false; return; }
+  S.job.render = r.id;
+  watch(r.id, $("#renderOut"), $("#renderBar"), j=>{
+    $("#renderGo").disabled = false;
+    if(j.status==="completed" && j.result){
+      const v = j.result;
+      $("#renderOut").innerHTML = `<video src="${v.url}" controls></video>
+        <div class="kv"><span>排版 <b>${esc(v.layout_name)}</b></span><span>时长 <b>${v.duration}s</b></span>
+        <span>尺寸 <b>${v.width}×${v.height}</b></span><span>大小 <b>${fmtSize(v.size)}</b></span>
+        <span>字幕 <b>${v.cues} 句</b></span></div>`;
+      $("#renderTip").textContent = "成片已生成，可以直接拿去发布，或用它截帧做封面。";
+    }else{
+      $("#renderTip").textContent = j.error || j.message || "渲染失败";
+    }
+  });
+};
+
+$("#renderReset").onclick = ()=>{
+  $("#script").value = ""; $("#renderBar").style.width = "0%";
+  $("#renderOut").className = "out empty"; $("#renderOut").textContent = "成片会出现在这里";
+  $("#renderGo").disabled = false;
+};
+
+$("#bgmUp").onclick = ()=> $("#bgmFile").click();
+$("#bgmFile").onchange = async e=>{
+  const f = e.target.files[0]; if(!f) return;
+  const fd = new FormData(); fd.append("kind","bgm"); fd.append("file", f);
+  $("#renderTip").textContent = "正在上传音乐…";
+  const r = await fetch("/api/studio/upload", {method:"POST", body:fd}).then(x=>x.json());
+  if(r.ok){
+    const o = await api("/api/studio/options"); fillBgm(o.bgm||[]);
+    $("#bgmSel").value = r.file;
+    $("#renderTip").textContent = "音乐已上传并选中。";
+  }else{
+    $("#renderTip").textContent = r.message || "上传失败";
+  }
+  e.target.value = "";
+};
+
+// ---------------- 封面
+$("#cvGo").onclick = async ()=>{
+  const payload = {
+    action:"cover", template: S.tpl, ratio: $("#cvRatio").value,
+    title: $("#cvTitle").value, subtitle: $("#cvSub").value, tag: $("#cvTag").value,
+    source: $("#cvSource").value, main: $("#cvMain").value,
+    frame_at: Number($("#cvAt").value), prompt: $("#cvPrompt").value,
+  };
+  $("#cvGo").disabled = true;
+  const r = await api("/api/studio/cover", payload);
+  if(!r.ok){ $("#cvGo").disabled = false; return; }
+  watch(r.id, $("#cvOut"), $("#cvBar"), j=>{
+    $("#cvGo").disabled = false;
+    if(j.status==="completed" && j.result){
+      const c = j.result;
+      $("#cvOut").innerHTML = `<img src="${c.url}" alt="封面">
+        <div class="kv"><span>模板 <b>${esc(c.template_name)}</b></span><span>底图 <b>${esc(c.source)}</b></span>
+        <span>${c.width}×${c.height}</span><span><a href="${c.url}" download style="color:var(--green)">下载原图</a></span></div>
+        ${c.note?`<p class="tip">${esc(c.note)}</p>`:""}`;
+    }else{
+      $("#cvOut").className = "out"; $("#cvOut").textContent = j.error || j.message || "生成失败";
+    }
+  });
+};
+
+// ---------------- 发布
+async function refreshAccounts(){
+  const r = await api("/api/publish/accounts");
+  const items = r.items || [];
+  $("#accSel").innerHTML = items.length
+    ? items.map(a=>`<option value="${a.platform}|${a.account}">${a.platform_name} · ${a.account}（${a.updated}）</option>`).join("")
+    : '<option value="">还没有登录账号</option>';
+  return items;
+}
+$("#accRefresh").onclick = ()=> refreshAccounts();
+$("#accLogin").onclick = async ()=>{
+  const account = $("#accName").value.trim();
+  if(!account){ $("#pubTip").textContent = "先填一个账号名，扫码登录要用它存登录态。"; return; }
+  $("#pubTip").textContent = "正在打开浏览器，请在弹出的窗口里扫码…";
+  const r = await api("/api/publish/login", {action:"login", platform:$("#pubPlatform").value, account});
+  if(!r.ok){ $("#pubTip").textContent = r.message||"提交失败"; return; }
+  watch(r.id, $("#pubOut"), $("#pubBar"), j=>{
+    $("#pubTip").textContent = j.status==="completed"? "登录完成，登录态已保存。" : (j.error||j.message);
+    refreshAccounts();
+  });
+};
+$("#accCheck").onclick = async ()=>{
+  const v = $("#accSel").value; if(!v){ $("#pubTip").textContent="先选一个已登录账号"; return; }
+  const [platform, account] = v.split("|");
+  $("#pubTip").textContent = "正在检测…";
+  const r = await api("/api/publish/check", {action:"check", platform, account});
+  if(!r.ok){ $("#pubTip").textContent = r.message||"提交失败"; return; }
+  watch(r.id, $("#pubOut"), $("#pubBar"), j=>{
+    $("#pubTip").innerHTML = j.status==="completed" ? '<span class="tag ok">登录态有效</span>' : '<span class="tag bad">登录态失效</span> 需要重新扫码';
+  });
+};
+$("#pubGo").onclick = async ()=>{
+  const v = $("#accSel").value;
+  if(!v){ $("#pubTip").textContent = "先扫码登录一个账号"; return; }
+  const [platform, account] = v.split("|");
+  const title = $("#pubTitle").value.trim();
+  if(!title){ $("#pubTip").textContent = "标题不能为空"; return; }
+  $("#pubGo").disabled = true;
+  const r = await api("/api/publish/upload", {
+    action:"upload", platform, account,
+    file: $("#pubFile").value, title, desc: $("#pubDesc").value,
+    tags: $("#pubTags").value, schedule: $("#pubSchedule").value,
+  });
+  if(!r.ok){ $("#pubTip").textContent = r.message||"提交失败"; $("#pubGo").disabled=false; return; }
+  watch(r.id, $("#pubOut"), $("#pubBar"), j=>{
+    $("#pubGo").disabled = false;
+    $("#pubOut").className="out";
+    const logs = (j.logs||[]).join("\n");
+    $("#pubOut").innerHTML = `<div class="kv"><b>${j.status}</b> · ${esc(j.message||"")}</div><pre>${esc(logs)}</pre>`;
+  });
+};
+
+// ---------------- 队列
+async function loadQueue(){
+  const r = await api("/api/queue/list", {action:"list", limit:40});
+  if(!r.ok) return;
+  const items = r.items || [];
+  $("#qCount").textContent = r.active ? `(${r.active})` : "";
+  $("#qList").innerHTML = items.map(j=>{
+    const logs = (j.logs||[]).slice(-20).join("\n");
+    return `<div class="job" data-id="${j.id}">
+      <div class="jh"><span class="st ${j.status}">${j.status}</span><b>${esc(j.title||j.kind_label)}</b>
+        <span style="margin-left:auto;color:#718078;font-size:11px">${j.progress||0}%</span></div>
+      <div class="jm">${j.artifact_available===false?"成片文件不在当前目录，请定位原输出。 ":""}${esc(j.message||"")}${j.error?" · "+esc(j.error).slice(0,90):""}</div>
+      <div class="bar"><i style="width:${j.progress||0}%"></i></div>
+      ${logs?`<pre>${esc(logs)}</pre>`:""}
+      <div class="ja">
+        ${["running","queued"].includes(j.status)?`<button class="btn ghost sm" data-act="cancel">取消</button>`:""}
+        ${["failed","canceled","interrupted"].includes(j.status)?`<button class="btn ghost sm" data-act="retry">重试</button>`:""}
+      </div></div>`;
+  }).join("") || '<p class="tip">队列是空的</p>';
+}
+$("#qList").onclick = async e=>{
+  const b = e.target.closest("button"); if(!b) return;
+  const id = b.closest(".job").dataset.id;
+  await api("/api/queue/" + b.dataset.act, {action:b.dataset.act, id});
+  loadQueue();
+};
+$("#qRefresh").onclick = loadQueue;
+$("#qClear").onclick = async ()=>{ await api("/api/queue/clear", {action:"clear"}); loadQueue(); };
+
+// ---------------- 商家链接
+const SH = {links:[]};
+
+function shareInitOptions(){
+  const o = S.opts; if(!o) return;
+  $("#shRatios").innerHTML = o.ratios.map(r=>
+    `<label class="switch"><input type="checkbox" value="${r.id}" ${["9:16","3:4","1:1"].includes(r.id)?"checked":""}> ${r.id}</label>`).join("");
+  $("#shTpls").innerHTML = o.cover_templates.map(t=>
+    `<button data-id="${t.id}" title="${t.name}"><span class="sw" style="background:linear-gradient(135deg,${t.colors.c1},${t.colors.c2})"><u style="background:${t.colors.accent}"></u></span><span class="nm">${t.name}</span></button>`).join("");
+  $("#shTpls").onclick = e=>{
+    const b = e.target.closest("button"); if(!b) return;
+    b.classList.toggle("on");
+  };
+}
+
+async function loadShare(){
+  const d = await api("/api/share/links");
+  if(!d.ok) return;
+  SH.links = d.items || [];
+  $("#shBases").innerHTML = (d.bases||[]).map(u=>`<div>${esc(u)}</div>`).join("")
+    + '<div style="margin-top:6px;color:#718078">非本机访问只能打开商家链接页，工作台本身不对外。</div>';
+  renderShare();
+}
+
+function renderShare(){
+  if(!SH.links.length){
+    $("#shList").innerHTML = '<p class="tip">还没有链接，先在上面建一条。</p>';
+    return;
+  }
+  $("#shList").innerHTML = SH.links.map(l=>{
+    const exp = l.expires ? new Date(l.expires * 1000) : null;
+    const expired = exp && exp.getTime() < Date.now();
+    const state = !l.active ? '<span class="tag bad">已停用</span>'
+      : expired ? '<span class="tag bad">已过期</span>' : '<span class="tag ok">可用</span>';
+    const left = l.remaining === null ? "不限次" : `${l.remaining}/${l.quota} 次`;
+    const hist = (l.history || []).slice(0, 4).map(h=>
+      `<a href="/share-files/${l.token}/${h.file}" target="_blank" rel="noopener" style="color:#1d6b45">${esc((h.title||"").slice(0, 10))}</a>`).join("　");
+    return `<div class="job">
+      <div class="jh"><b>${esc(l.merchant)}</b>${state}<span style="margin-left:auto;color:#718078;font-size:11px">${left}</span></div>
+      <div class="jm">${l.note ? esc(l.note) + " · " : ""}到期 ${exp ? (exp.getMonth()+1) + "月" + exp.getDate() + "日" : "不限"}</div>
+      <div class="jm" style="word-break:break-all;color:#1d6b45">${esc(l.url)}</div>
+      ${hist ? `<div class="jm">最近出图：${hist}</div>` : ""}
+      <div class="ja">
+        <button class="btn ghost sm" data-token="${l.token}" data-act="copy">复制链接</button>
+        <button class="btn ghost sm" data-token="${l.token}" data-act="qr">二维码</button>
+        <button class="btn ghost sm" data-token="${l.token}" data-act="toggle">${l.active ? "停用" : "启用"}</button>
+        <button class="btn ghost sm" data-token="${l.token}" data-act="reset">次数清零</button>
+        <button class="btn ghost sm" data-token="${l.token}" data-act="del">删除</button>
+      </div>
+    </div>`;
+  }).join("");
+}
+
+async function copyText(text){
+  try{
+    await navigator.clipboard.writeText(text);
+    return true;
+  }catch(e){
+    const ta = document.createElement("textarea");
+    ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+    document.body.appendChild(ta); ta.select();
+    let ok = false;
+    try{ ok = document.execCommand("copy"); }catch(e2){}
+    ta.remove();
+    return ok;
+  }
+}
+
+$("#shCreate").onclick = async ()=>{
+  const merchant = $("#shMerchant").value.trim();
+  if(!merchant) return $("#shMerchant").focus();
+  const ratios = [...$("#shRatios").querySelectorAll("input:checked")].map(i=>i.value);
+  if(!ratios.length) return alert("至少选一个尺寸");
+  const tpls = [...$("#shTpls").querySelectorAll("button.on")].map(b=>b.dataset.id);
+  const body = {
+    merchant, note: $("#shNote").value.trim(),
+    quota: Number($("#shQuota").value || 20),
+    days: Number($("#shDays").value || 7),
+    allow_photo: $("#shPhoto").value === "1",
+    ratios, templates: tpls,
+  };
+  const btn = $("#shCreate"); btn.disabled = true;
+  try{
+    const d = await api("/api/share/create", body);
+    if(!d.ok){ alert(d.message || "创建失败"); return; }
+    const url = d.link.url;
+    $("#shCreated").innerHTML = `已创建：<b style="color:#276b4c">${esc(d.link.merchant)}</b><br>
+      <span style="color:#1d6b45;word-break:break-all">${esc(url)}</span><br>
+      <button class="btn ghost sm" id="shCopyNew" style="margin-top:8px">复制这条链接</button>`;
+    $("#shCopyNew").onclick = async ()=>{
+      $("#shCopyNew").textContent = (await copyText(url)) ? "已复制" : "复制失败，手动选中";
+    };
+    await loadShare();
+  }finally{ btn.disabled = false; }
+};
+
+$("#shRefresh").onclick = loadShare;
+
+$("#shList").onclick = async e=>{
+  const b = e.target.closest("button[data-act]"); if(!b) return;
+  const token = b.dataset.token, act = b.dataset.act;
+  const link = SH.links.find(x=>x.token === token);
+  if(act === "copy"){
+    b.textContent = (await copyText(link.url)) ? "已复制" : "复制失败";
+    setTimeout(()=>{ b.textContent = "复制链接"; }, 1600);
+    return;
+  }
+  if(act === "qr"){
+    const box = $("#shQr");
+    box.className = "out";
+    box.innerHTML = `<img src="/api/share/qr?url=${encodeURIComponent(link.url)}&t=${Date.now()}" alt="二维码"
+        style="width:100%;max-width:240px;margin:0 auto;background:#fff;border-radius:10px;padding:8px">
+      <div class="kv"><span>${esc(link.merchant)}</span><b>扫码打开</b></div>`;
+    return;
+  }
+  if(act === "toggle"){
+    await api("/api/share/update", {token, active: !link.active});
+    return loadShare();
+  }
+  if(act === "reset"){
+    if(!confirm("把这条链接的已用次数清零？商家那边会重新拿到完整次数。")) return;
+    await api("/api/share/update", {token, reset_used: true});
+    return loadShare();
+  }
+  if(act === "del"){
+    if(!confirm("删除后这条链接立刻失效，已经生成的封面不会被删。确定删除？")) return;
+    await api("/api/share/delete", {token});
+    return loadShare();
+  }
+};
+
+function applyCreatorHandoff(){
+  if(new URLSearchParams(location.search).get('handoff')!=='1')return;
+  try{
+    const data=JSON.parse(sessionStorage.getItem('fangxin-delivery')||'null');
+    if(!data||!/^\/results\/[\w.-]+\.mp4$/.test(data.video||''))return;
+    const file=data.video.split('/').pop();
+    if(![...$("#pubFile").options].some(o=>o.value===file))$("#pubFile").append(new Option(file,file));
+    $("#pubFile").value=file;$("#pubTitle").value=data.title||'';$("#pubTags").value=(data.tags||'').replace(/[、，]/g,',');
+    const banner=document.createElement('div');banner.className='card';
+    const text=document.createElement('p');text.textContent=`客户项目交接 · 第${data.revision}版。已选中对应成片与标题，请核对后手动发布。`;banner.append(text);
+    if(/^\/results\/covers\/[\w.-]+\.(jpg|png)$/.test(data.cover||'')){const a=document.createElement('a');a.href=data.cover;a.textContent='查看本项目封面（发布时请按平台要求添加）';a.target='_blank';banner.append(a);}
+    $("#p-pub").prepend(banner);document.querySelector('.tab[data-p="pub"]').click();
+  }catch(_){}
+}
+
+// ---------------- tabs
+document.querySelectorAll(".tab").forEach(t=>{
+  t.onclick = ()=>{
+    document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("on", x===t));
+    document.querySelectorAll(".panel").forEach(p=>p.classList.toggle("on", p.id==="p-"+t.dataset.p));
+    if(t.dataset.p==="queue") loadQueue();
+    if(t.dataset.p==="share") loadShare();
+  };
+});
+setInterval(()=>{ if($("#p-queue").classList.contains("on")) loadQueue(); }, 4000);
+setInterval(()=>{ const a=$("#qCount").textContent; }, 1000);
+
+$("#cvSource").onchange = ()=>{
+  const v = $("#cvSource").value;
+  $("#cvPrompt").parentElement.style.opacity = v==="ai" ? 1 : .62;
+};
+boot();
+// 支持 /studio?tab=cover 这种直链，方便一次打开到指定面板
+const wantTab = new URLSearchParams(location.search).get("tab");
+if(wantTab){
+  const t = document.querySelector(`.tab[data-p="${wantTab}"]`);
+  if(t) t.click();
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,9 @@
+/* The outer studio owns navigation and the submit dock. Keep its embedded
+   form free of standalone controls even while a saved draft is restoring. */
+.photo-embedded .shell { padding: 0; max-width: none; }
+.photo-embedded .grid { display: block; margin: 0; }
+.photo-embedded #form { border: 0; padding: 4px; box-shadow: none; }
+.photo-embedded :is(.series-panel,.background-panel,.material-guide,#savedTo,#continuePromo),
+.photo-embedded:not(.photo-story-enabled) #matchPhotos { display: none !important; }
+.photo-embedded #photoFormatCost[data-unavailable] { color: #943e18; }
+.photo-embedded #photoRatesInfo { max-width: 55ch; }

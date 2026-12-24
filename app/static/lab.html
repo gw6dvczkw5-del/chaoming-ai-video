@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>朝明AI · AI 素材与文案台</title>
+  <link rel="stylesheet" href="/static/styles.css?v=19">
+  <style>
+    .lab-shell{max-width:1180px;margin:auto;padding:40px 42px 80px}
+    .lab-top{display:flex;align-items:center;gap:16px;margin-bottom:26px;flex-wrap:wrap}
+    .lab-top a.back{color:var(--muted);text-decoration:none;font-size:13px;border:1px solid var(--line);border-radius:999px;padding:7px 14px;background:var(--card)}
+    .lab-top a.back:hover{border-color:var(--green);color:var(--green)}
+    .lab-title{font-size:22px;font-weight:700;letter-spacing:-.02em}
+    .lab-sub{color:var(--muted);font-size:12px;margin-left:auto}
+    .lab-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start}
+    .lab-grid .wide{grid-column:1 / -1}
+    @media(max-width:900px){.lab-grid{grid-template-columns:1fr}.lab-shell{padding:24px 16px 60px}}
+    .lab-card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:24px;box-shadow:var(--shadow)}
+    .lab-card h2{font-size:16px;margin:0 0 4px;display:flex;align-items:center;gap:9px}
+    .lab-card h2 i{font-style:normal;color:var(--green);font-size:11px;letter-spacing:.1em}
+    .lab-lead{color:var(--muted);font-size:12px;margin:6px 0 16px;line-height:1.7}
+    .lab-field{display:block;margin:12px 0}
+    .lab-field span{display:block;font-size:12px;color:#4c6355;margin-bottom:7px}
+    .lab-field input,.lab-field textarea,.lab-field select{width:100%;border:1px solid #d7e2d6;background:#fffefb;color:var(--text);border-radius:11px;padding:11px 12px;font:inherit;outline:none}
+    .lab-field textarea{resize:vertical;min-height:74px}
+    .lab-field input:focus,.lab-field textarea:focus,.lab-field select:focus{border-color:var(--green)}
+    .lab-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+    .lab-btn{border:0;border-radius:11px;padding:12px 18px;font:inherit;font-weight:700;cursor:pointer;background:var(--green);color:#fffefb}
+    .lab-btn:disabled{opacity:.5;cursor:wait}
+    .lab-btn.ghost{background:#fffefb;color:var(--text);border:1px solid #d7e2d6;font-weight:500}
+    .lab-btn.ghost:hover{border-color:var(--green)}
+    .lab-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+    .lab-tip{color:var(--muted);font-size:12px;line-height:1.7;margin-top:10px}
+    .lab-out{margin-top:16px;border:1px solid #dce5dc;border-radius:14px;background:#fbfcf8;padding:16px;min-height:60px}
+    .lab-out.empty{color:#9baaa0;font-size:12px;display:grid;place-items:center;min-height:96px}
+    .bar{height:6px;border-radius:6px;background:#e6efe6;overflow:hidden;margin-top:10px}
+    .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#72aa68,var(--green));transition:width .3s}
+    .meta{display:flex;gap:14px;flex-wrap:wrap;color:var(--muted);font-size:12px;margin-bottom:12px}
+    .meta b{color:var(--green);font-weight:600}
+    .lab-video{width:100%;max-height:320px;border-radius:12px;background:#000;margin-bottom:12px}
+    .lab-k{font-size:11px;color:var(--purple);letter-spacing:.08em;margin:14px 0 6px}
+    .lab-scroll{max-height:220px;overflow:auto;white-space:pre-wrap;line-height:1.85;font-size:14px;color:#213a2e}
+    .lab-chips{display:flex;gap:8px;flex-wrap:wrap}
+    .lab-chip{border:1px solid #d7e2d6;border-radius:999px;padding:4px 11px;font-size:12px;color:#4c6355}
+    .lab-tag{display:inline-block;font-size:11px;padding:3px 9px;border-radius:999px;margin-right:6px}
+    .lab-tag.ok{background:#edf4ed;color:#276b4c;border:1px solid #cbdccf}
+    .lab-tag.bad{background:#faf1ee;color:#a24d38;border:1px solid #e6c9c0}
+    details.lab-set{border:1px solid #dce5dc;border-radius:12px;padding:12px 14px;margin-bottom:14px;background:#fbfcf8}
+    details.lab-set summary{cursor:pointer;font-size:12px;color:var(--muted)}
+    details.lab-set[open] summary{color:var(--text);margin-bottom:10px}
+  </style>
+</head>
+<body data-workflow="talk">
+<div class="lab-shell">
+  <div class="lab-top">
+    <a class="back" href="/">← 返回工作台</a>
+    <div class="lab-title">AI 素材与文案台</div>
+    <span class="lab-sub">本地运行 · 数据不出这台机器</span>
+  </div>
+
+  <div class="lab-grid">
+    <section class="lab-card">
+      <h2><i>01</i> 爆款采集</h2>
+      <p class="lab-lead">粘贴抖音分享链接或整段分享文案，自动下到本机，同时取出文案、时长和作者。</p>
+      <label class="lab-field"><span>抖音链接</span>
+        <textarea id="fetchUrl" placeholder="粘贴 v.douyin.com 短链，或整段「复制链接」文本"></textarea>
+      </label>
+      <div class="lab-actions">
+        <button class="lab-btn" id="fetchGo">开始采集</button>
+        <button class="lab-btn ghost" id="fetchList">最近采集</button>
+      </div>
+      <div class="bar"><i id="fetchBar"></i></div>
+      <p class="lab-tip" id="fetchTip">首次采集要启动浏览器，大约 15 秒。</p>
+      <div class="lab-out empty" id="fetchOut">采集结果会出现在这里</div>
+    </section>
+
+    <section class="lab-card">
+      <h2><i>02</i> 文案生成</h2>
+      <p class="lab-lead">按行业和选题出一版能直接念的口播稿，字数按时长自动折算。</p>
+      <details class="lab-set" id="llmSet">
+        <summary>接口设置（已配置可跳过）</summary>
+        <label class="lab-field"><span>接口地址</span><input id="llmBase" placeholder="https://dashscope.aliyuncs.com/compatible-mode/v1"></label>
+        <div class="lab-row">
+          <label class="lab-field"><span>模型名</span><input id="llmModel" placeholder="qwen-plus"></label>
+          <label class="lab-field"><span>API Key</span><input id="llmKey" type="password" placeholder="sk-..."></label>
+        </div>
+        <div class="lab-actions">
+          <button class="lab-btn ghost" id="llmSave">保存</button>
+          <button class="lab-btn ghost" id="llmTest">测试连通</button>
+        </div>
+        <p class="lab-tip" id="llmState"></p>
+      </details>
+      <div class="lab-row">
+        <label class="lab-field"><span>行业</span><input id="genIndustry" placeholder="餐饮 / 美业 / 零售"></label>
+        <label class="lab-field"><span>成片时长（秒）</span><input id="genSeconds" type="number" value="30" min="8" max="180"></label>
+      </div>
+      <label class="lab-field"><span>选题</span><input id="genTopic" placeholder="这条讲什么"></label>
+      <div class="lab-row">
+        <label class="lab-field"><span>受众</span><input id="genAudience" placeholder="门店周边上班族"></label>
+        <label class="lab-field"><span>风格</span>
+          <select id="genStyle"><option>自然真诚</option><option>犀利直接</option><option>轻松幽默</option><option>克制纪实</option></select>
+        </label>
+      </div>
+      <label class="lab-field"><span>必须用到的真实信息（可留空）</span>
+        <textarea id="genFacts" placeholder="价格、活动条件、地址、主推项目。不填就不会编造。"></textarea>
+      </label>
+      <div class="lab-actions"><button class="lab-btn" id="genGo">生成文案</button></div>
+      <div class="lab-out empty" id="genOut">生成结果会出现在这里</div>
+    </section>
+
+    <section class="lab-card wide">
+      <h2><i>03</i> 改写与接力</h2>
+      <p class="lab-lead">把采集到的文案改一遍，换句式保结构。生成结果可以直接复制回工作台。</p>
+      <label class="lab-field"><span>原文案</span>
+        <textarea id="rwSource" rows="5" placeholder="点采集结果里的「送进来改写」，或直接粘贴"></textarea>
+      </label>
+      <div class="lab-row">
+        <label class="lab-field"><span>改写要求</span><input id="rwNote" placeholder="换成我自己的表达，更口语"></label>
+        <label class="lab-field"><span>成片时长（秒）</span><input id="rwSeconds" type="number" value="30" min="8" max="180"></label>
+      </div>
+      <div class="lab-actions"><button class="lab-btn" id="rwGo">改写</button></div>
+      <div class="lab-out empty" id="rwOut">改写结果会出现在这里</div>
+    </section>
+  </div>
+</div>
+
+<script>
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s == null ? "" : s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
+async function post(path, body) {
+  const res = await fetch(path, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body || {}) });
+  return res.json();
+}
+
+function secText(chars) {
+  const s = Math.round(chars / 4 * 10) / 10;
+  return chars + " 字 · 约 " + s + " 秒";
+}
+
+/* ---------- 采集 ---------- */
+let fetchTimer = null;
+
+$("fetchGo").onclick = async () => {
+  const url = $("fetchUrl").value.trim();
+  if (!url) { alert("先粘贴抖音链接"); return; }
+  $("fetchGo").disabled = true;
+  $("fetchOut").className = "lab-out";
+  $("fetchOut").textContent = "正在排队…";
+  $("fetchBar").style.width = "4%";
+  const res = await post("/api/fetch/douyin", { url });
+  if (!res.ok) { fail(); $("fetchOut").textContent = res.message || "提交失败"; return; }
+  clearInterval(fetchTimer);
+  fetchTimer = setInterval(async () => {
+    const st = await (await fetch("/api/status/" + res.job_id)).json();
+    $("fetchBar").style.width = (st.progress || 0) + "%";
+    $("fetchTip").textContent = st.message || "";
+    if (st.status === "completed") { clearInterval(fetchTimer); $("fetchGo").disabled = false; renderFetch(st.result); }
+    if (st.status === "failed") { clearInterval(fetchTimer); $("fetchGo").disabled = false; fail(); $("fetchOut").textContent = st.message || "采集失败"; }
+  }, 1200);
+};
+
+function fail() { $("fetchTip").textContent = "出错了，可以直接重试"; }
+
+function renderFetch(d) {
+  if (!d) return;
+  const secs = d.duration_ms ? Math.round(d.duration_ms / 1000) : 0;
+  $("fetchOut").className = "lab-out";
+  $("fetchOut").innerHTML =
+    '<video class="lab-video" controls src="' + esc(d.url) + '"></video>' +
+    '<div class="meta"><span>时长 <b>' + secs + ' 秒</b></span><span>分辨率 <b>' + (d.width || "-") + "×" + (d.height || "-") + '</b></span><span>体积 <b>' + Math.round((d.bytes || 0) / 1048576 * 10) / 10 + ' MB</b></span>' + (d.author ? '<span>作者 <b>' + esc(d.author) + "</b></span>" : "") + "</div>" +
+    '<div class="lab-k">原文案</div><div class="lab-scroll">' + esc(d.desc || "（这条没有文案）") + "</div>" +
+    '<div class="lab-actions"><button class="lab-btn ghost" id="sendRw">送进来改写</button>' +
+    '<a class="lab-btn ghost" style="text-decoration:none" href="' + esc(d.url) + '" download>下载到本机</a></div>';
+  $("fetchTip").textContent = "已存到 uploads/" + d.file;
+  $("sendRw").onclick = () => {
+    $("rwSource").value = d.desc || "";
+    $("rwSource").scrollIntoView({ behavior: "smooth", block: "center" });
+  };
+}
+
+$("fetchList").onclick = async () => {
+  const res = await post("/api/fetch/douyin", { action: "list" });
+  const items = res.items || [];
+  $("fetchOut").className = "lab-out";
+  if (!items.length) { $("fetchOut").textContent = "还没有采集记录"; return; }
+  $("fetchOut").innerHTML = '<div class="lab-k">最近采集</div><div class="lab-scroll">' + items.map((i) =>
+    "· " + esc((i.desc || "(无文案)").slice(0, 48)) + "　" + Math.round((i.duration_ms || 0) / 1000) + "s").join("\n") + "</div>";
+};
+
+/* ---------- 文案 ---------- */
+async function loadLlmConfig() {
+  const res = await (await fetch("/api/llm/config")).json();
+  $("llmBase").value = res.base_url || "";
+  $("llmModel").value = res.model || "";
+  $("llmState").innerHTML = res.has_key
+    ? '<span class="lab-tag ok">已配置</span>Key 结尾 ' + esc(res.key_tail)
+    : '<span class="lab-tag bad">未配置</span>还没有填 Key，生成会失败';
+  if (!res.has_key) $("llmSet").open = true;
+}
+
+$("llmSave").onclick = async () => {
+  const res = await post("/api/llm/config", { base_url: $("llmBase").value, model: $("llmModel").value, api_key: $("llmKey").value });
+  $("llmKey").value = "";
+  $("llmState").innerHTML = res.has_key ? '<span class="lab-tag ok">已保存</span>' : '<span class="lab-tag bad">未保存</span>';
+};
+
+$("llmTest").onclick = async () => {
+  $("llmState").textContent = "测试中…";
+  const res = await post("/api/llm/test", {});
+  $("llmState").innerHTML = res.ok ? '<span class="lab-tag ok">连通正常</span>' : '<span class="lab-tag bad">连接失败</span> ' + esc(res.message || "");
+};
+
+function renderCopy(target, data) {
+  if (!data) return;
+  const box = $(target);
+  box.className = "lab-out";
+  const script = data.script || "";
+  const chars = script.replace(/\s/g, "").length;
+  let html = '<div class="meta"><span><b>' + secText(chars) + "</b></span>" + (data.title ? "<span>标题 <b>" + esc(data.title) + "</b></span>" : "") + "</div>";
+  if (data.title) html += '<div class="lab-k">标题</div><div>' + esc(data.title) + "</div>";
+  if (script) html += '<div class="lab-k">口播正文</div><div class="lab-scroll">' + esc(script) + "</div>";
+  if (data.hook) html += '<div class="lab-k">开场钩子</div><div>' + esc(data.hook) + "</div>";
+  if (data.cta) html += '<div class="lab-k">结尾号召</div><div>' + esc(data.cta) + "</div>";
+  if (Array.isArray(data.tags) && data.tags.length) html += '<div class="lab-k">话题标签</div><div class="lab-chips">' + data.tags.map((t) => '<span class="lab-chip">' + esc(t) + "</span>").join("") + "</div>";
+  if (Array.isArray(data.shots) && data.shots.length) html += '<div class="lab-k">镜头建议</div><div class="lab-scroll">' + esc(data.shots.join("\n")) + "</div>";
+  html += '<div class="lab-actions"><button class="lab-btn ghost" data-copy="1">复制正文</button></div>';
+  box.innerHTML = html;
+  box.querySelector("[data-copy]").onclick = () => {
+    navigator.clipboard.writeText(script).then(() => { box.querySelector("[data-copy]").textContent = "已复制"; });
+  };
+}
+
+$("genGo").onclick = async () => {
+  const btn = $("genGo");
+  btn.disabled = true;
+  $("genOut").className = "lab-out";
+  $("genOut").textContent = "正在生成，大约 10 到 30 秒…";
+  const res = await post("/api/llm/generate", {
+    action: "generate",
+    industry: $("genIndustry").value, topic: $("genTopic").value,
+    audience: $("genAudience").value, style: $("genStyle").value,
+    seconds: Number($("genSeconds").value || 30), facts: $("genFacts").value,
+  });
+  btn.disabled = false;
+  if (!res.ok) { $("genOut").textContent = res.message || "生成失败"; return; }
+  if (res.parsed) renderCopy("genOut", res.data);
+  else { $("genOut").className = "lab-out"; $("genOut").innerHTML = '<div class="lab-k">模型原文</div><div class="lab-scroll">' + esc(res.raw) + "</div>"; }
+};
+
+$("rwGo").onclick = async () => {
+  const src = $("rwSource").value.trim();
+  if (!src) { alert("先把原文放进来"); return; }
+  const btn = $("rwGo");
+  btn.disabled = true;
+  $("rwOut").className = "lab-out";
+  $("rwOut").textContent = "改写中…";
+  const res = await post("/api/llm/rewrite", { action: "rewrite", source: src, note: $("rwNote").value, seconds: Number($("rwSeconds").value || 30) });
+  btn.disabled = false;
+  if (!res.ok) { $("rwOut").textContent = res.message || "改写失败"; return; }
+  renderCopy("rwOut", res.data || {});
+};
+
+loadLlmConfig();
+</script>
+</body>
+</html>

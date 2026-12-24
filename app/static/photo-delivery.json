@@ -1,0 +1,14 @@
+{
+  "rules": [
+    {"terms":"注意|千万|小心|提醒|别急|别再|别被|避免|不能|不建议|别踩", "label":"认真提醒 · 收住笑意", "direction":"caution, soften volume and hold eye contact"},
+    {"terms":"吗|呢|为什么|怎么|谁说|是不是|有没有|？|?", "label":"好奇提问 · 微挑眉", "direction":"curious lift with a slight brow raise"},
+    {"terms":"欢迎|来试|来店|来坐|来看看|评论|关注|私信|留言|预约|等你|找我|再见", "label":"亲切邀请 · 微笑点头", "direction":"inviting tone, smile and tiny nod"},
+    {"terms":"终于|好消息|惊喜|好开心|太棒|太好|没想到|！|!", "label":"欣喜分享 · 眼神明亮", "direction":"delighted inflection, brighten the eyes"},
+    {"terms":"香|脆|鲜|味道|入口|好吃|舒服|漂亮|好看|好喝", "label":"真诚赞许 · 眼角带笑", "direction":"savor the description with a subtle smile"},
+    {"terms":"别担心|放心|不着急|慢慢|陪你|没关系|辛苦|不容易", "label":"温和安抚 · 放松双肩", "direction":"gentle reassurance, relax shoulders"},
+    {"terms":"只要|价格|包含|套餐|时间|每天|营业|今天|免费|元|折|首先|第一|第二|第三|接下来", "label":"重点说明 · 轻点头", "direction":"clearly stress the key fact with a small nod"}
+  ],
+  "opening":{"label":"自然开场 · 看向镜头", "direction":"friendly onset, meet the lens"},
+  "detail":{"label":"清楚讲解 · 自然眨眼", "direction":"conversational emphasis with a relaxed gaze"},
+  "closing":{"label":"从容收尾 · 目光停留", "direction":"settle the final words with a steady gaze"}
+}

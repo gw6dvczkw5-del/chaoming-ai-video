@@ -1,0 +1,378 @@
+.shot-review {background:#fff; min-width:0;}
+.shot-review .shot-header b {font-size:.9rem;color:#263d58;}
+.shot-review .shot-header span {font-size:.83rem;color:#556778;}
+.shot-review .shot-header button {min-height:36px;border:1px solid #cbd7df;color:#365445;padding:5px 12px;}
+.shot-review .shot-header button[aria-pressed="true"] {background:#e1f3e8;border-color:#66a684;color:#194e33;}
+.shot-review .shot-speech {font-size:1rem;color:#223c39;line-height:1.6;margin:12px 0 7px;overflow-wrap:anywhere;}
+.shot-review video {display:block;max-width:100%;width:100%;object-fit:contain;background:#142324;border-radius:8px;}
+.shot-actions {display:flex;gap:8px;flex-wrap:wrap;margin:9px 0;}
+.shot-actions button,.shot-picker button,.shot-trim button {min-height:38px;}
+.shot-trim {margin-top:11px;border-top:1px solid #e2e8eb;padding-top:12px;}
+.shot-trim summary {cursor:pointer;color:#40576c;font-size:.85rem;}
+.shot-trim .row {margin-top:10px;gap:10px;}
+.shot-trim label {margin:8px 0;}
+.shot-picker {width:min(720px,calc(100vw - 32px));box-sizing:border-box;max-height:90dvh;overflow:auto;}
+.shot-picker .dialog-top {position:sticky;top:-1px;background:#fff;z-index:1;}
+.shot-picker input[type="search"] {width:100%;}
+.shot-source-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:14px 0;}
+.shot-source-grid article {min-width:0;border:1px solid #dce4e8;border-radius:12px;padding:10px;display:grid;gap:6px;}
+.shot-source-grid video {width:100%;aspect-ratio:16/9;object-fit:contain;background:#142324;border-radius:7px;}
+.shot-source-grid b {overflow-wrap:anywhere;}
+.shot-source-grid small {color:#4f666c;}
+@media(max-width:580px){.shot-actions button,.shot-picker button,.shot-trim button {min-height:44px;}.shot-picker {padding:15px;}.shot-source-grid {gap:8px;}.shot-review {padding:13px;}}
+@media(max-width:360px){.shot-source-grid {grid-template-columns:1fr;}}
+
+/* Keep the selected footage, its narration and the shot sequence in one workspace. */
+#promoShotEditor {
+  --shot-stage: #142421;
+  --shot-paper: #f7faf7;
+  --shot-edge: #d5e1d9;
+  --shot-ink: #193b30;
+  --shot-muted: #526c60;
+  --shot-accent: #146548;
+  container: shot-editor / inline-size;
+  grid-column: 1 / -1;
+  min-width: 0;
+  margin: 0 0 16px;
+  color: var(--shot-ink);
+  scroll-margin-top: 124px;
+}
+#promoShotEditor *,
+#promoShotEditor *::before,
+#promoShotEditor *::after {
+  box-sizing: border-box;
+}
+#promoShotEditor .shot-editor-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(250px, 1fr);
+  align-items: stretch;
+  gap: 14px;
+}
+#promoShotEditor :is(.shot-preview-pane,.shot-inspector,.shot-timeline) {
+  min-width: 0;
+  border: 1px solid var(--shot-edge);
+  border-radius: 14px;
+}
+#promoShotEditor .shot-preview-pane {
+  display: flex;
+  flex-direction: column;
+  background: var(--shot-stage);
+  border-color: #253e36;
+  color: #f2f8f3;
+  overflow: hidden;
+}
+#promoShotEditor :is(.shot-preview-heading,.shot-inspector-heading,.shot-timeline-heading) {
+  position: static;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 10px;
+  min-height: 0;
+  margin: 0;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+}
+#promoShotEditor .shot-preview-heading {
+  padding: 12px 16px;
+  border-bottom: 1px solid #c0dac91f;
+  color: #edf6ef;
+}
+#promoShotEditor :is(.shot-preview-heading,.shot-inspector-heading,.shot-timeline-heading) :is(h2,h3,strong) {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.45;
+  letter-spacing: -.012em;
+  color: inherit;
+  overflow-wrap: anywhere;
+}
+#promoShotEditor .shot-preview-heading :is(small,span),
+#promoShotEditor .shot-transport :is(small,span,output) {
+  color: #c0d6c9;
+  font-size: 12px;
+  line-height: 1.55;
+  font-variant-numeric: tabular-nums;
+}
+#promoShotEditor #promoFocusVideo {
+  display: block;
+  flex: 1 1 auto;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  min-height: 0;
+  max-height: min(39vh, 348px);
+  aspect-ratio: 16 / 9;
+  object-fit: contain;
+  background: #081410;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+}
+#promoShotEditor .shot-monitor {
+  position: relative;
+  display: grid;
+  flex: 1;
+  align-items: center;
+  background: #081410;
+}
+#promoFocusSubtitle {
+  position: absolute;
+  bottom: 7%;
+  left: 50%;
+  transform: translateX(-50%);
+  max-width: 85%;
+  width: max-content;
+  padding: 3px 9px;
+  border-radius: 4px;
+  background: #081410b8;
+  color: #fff;
+  text-align: center;
+  pointer-events: none;
+}
+#promoShotEditor .shot-transport {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 7px 12px;
+  min-height: 42px;
+  padding: 8px 14px;
+  border-top: 1px solid #c0dac925;
+  color: #d9e9de;
+}
+#promoShotEditor .shot-transport button {
+  margin: 0;
+  min-height: 36px;
+  padding: 6px 13px;
+  border: 1px solid #799685;
+  border-radius: 7px;
+  background: #283e35;
+  color: #f4f9f5;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+}
+#promoShotEditor .shot-inspector {
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+  padding: clamp(14px, 1.3vw, 20px);
+  background: var(--shot-paper);
+}
+#promoShotEditor .shot-inspector-heading {
+  padding: 0 0 11px;
+  border-bottom: 1px solid var(--shot-edge);
+}
+#promoShotEditor .shot-inspector-heading button {
+  min-height: 36px;
+  padding: 4px 10px;
+  margin: 0;
+  font-size: 13px;
+}
+#promoShotEditor .shot-inspector-fields {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  gap: 10px;
+}
+#promoShotEditor .shot-inspector label {
+  display: block;
+  margin: 0;
+  font-size: 13px;
+  font-weight: 650;
+  color: var(--shot-ink);
+}
+#promoShotEditor .shot-inspector :is(textarea,select,input:not([type=checkbox]):not([type=radio])) {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  min-height: 39px;
+  margin: 4px 0 0;
+  padding: 8px 10px;
+  border: 1px solid #b9cdbf;
+  border-radius: 8px;
+  color: #183a2d;
+  background: #fff;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 450;
+}
+#promoShotEditor .shot-inspector textarea {
+  min-height: 86px;
+  line-height: 1.65;
+  resize: vertical;
+}
+#promoShotEditor .shot-caption-details {
+  margin: 0;
+  padding: 4px 0 0;
+  border: 0;
+}
+#promoShotEditor .shot-caption-details summary {
+  min-height: 32px;
+  padding-block: 6px;
+  font-size: 13px;
+  color: var(--shot-muted);
+}
+#promoShotEditor .shot-inspector :is(p,small),
+#promoShotEditor .shot-timeline-heading :is(small,span) {
+  margin: 0;
+  color: var(--shot-muted);
+  font-size: 12px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+#promoShotEditor .shot-editor-audio {
+  margin-top: auto;
+  color: var(--shot-muted);
+  font-variant-numeric: tabular-nums;
+}
+#promoShotEditor .shot-editor-audio audio {
+  display: block;
+  max-width: 100%;
+  width: 100%;
+}
+#promoShotEditor .shot-timeline {
+  margin-top: 12px;
+  padding: 12px 14px;
+  background: #f3f7f3;
+}
+#promoShotEditor .shot-timeline-heading {
+  margin-bottom: 7px;
+  padding: 0;
+}
+#promoShotEditor #promoFocusDragHint {margin-right:auto;}
+@media (pointer: coarse) {
+  #promoShotEditor #promoFocusDragHint {display:none;}
+}
+#promoShotEditor .shot-track {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: max(100px, calc((100% - 35px) / 6));
+  align-items: stretch;
+  gap: 7px;
+  padding: 4px 3px 7px;
+  min-width: 0;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x proximity;
+  scrollbar-width: thin;
+  scrollbar-color: #96afa0 transparent;
+}
+#promoShotEditor .shot-tile {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  justify-items: stretch;
+  gap: 2px;
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+  padding: 4px;
+  border: 1px solid #c9d8cd;
+  border-radius: 9px;
+  background: #fff;
+  color: var(--shot-ink);
+  box-shadow: none;
+  text-align: left;
+  cursor: pointer;
+  scroll-snap-align: start;
+  transition: border-color .15s ease, background .15s ease;
+}
+#promoShotEditor .shot-tile[aria-pressed=true] {
+  border-color: var(--shot-accent);
+  box-shadow: 0 0 0 1px var(--shot-accent);
+  background: #e3f2e7;
+}
+#promoShotEditor .shot-tile[draggable=true] {cursor:grab;user-select:none;}
+#promoShotEditor .shot-tile.shot-drag-source {opacity:.45;cursor:grabbing;}
+#promoShotEditor .shot-tile.shot-drop-target {
+  border-color:var(--shot-accent);
+  box-shadow:inset 0 0 0 2px var(--shot-accent);
+  background:#ccebd9;
+}
+#promoShotEditor .shot-tile-frame {
+  display: block;
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  height: clamp(42px, 4.3vw, 62px);
+  background: #273c32;
+  border-radius: 5px;
+}
+#promoShotEditor .shot-tile-frame :is(video,img) {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-height: none;
+  margin: 0;
+  border-radius: 0;
+  object-fit: cover;
+}
+#promoShotEditor .shot-tile-no {
+  position: absolute;
+  z-index: 1;
+  top: 7px;
+  left: 7px;
+  padding: 2px 5px;
+  border-radius: 4px;
+  background: #0b211be8;
+  color: #fff;
+  font-size: 11px;
+  font-weight: 650;
+  line-height: 1.3;
+  font-variant-numeric: tabular-nums;
+}
+#promoShotEditor .shot-tile-name,
+#promoShotEditor .shot-tile-time {
+  display: block;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  padding-inline: 3px;
+}
+#promoShotEditor .shot-tile-name {
+  margin-top: 4px;
+  font-size: 13px;
+  line-height: 1.35;
+  font-weight: 650;
+}
+#promoShotEditor .shot-tile-time {
+  padding-bottom: 2px;
+  color: var(--shot-muted);
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1.45;
+  font-variant-numeric: tabular-nums;
+}
+#promoShotEditor :focus-visible {
+  outline: 3px solid var(--shot-accent);
+  outline-offset: 2px;
+}
+#promoShotEditor .shot-preview-pane :focus-visible {
+  outline-color: #a4e6b7;
+}
+@media (hover:hover) {
+  #promoShotEditor .shot-tile:hover {
+    border-color: var(--shot-accent);
+    background: #edf6ee;
+  }
+  #promoShotEditor .shot-transport button:hover {
+    background: #395348;
+  }
+}
+@container shot-editor (max-width: 640px) {
+  #promoShotEditor .shot-editor-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+  }
+  #promoShotEditor .shot-timeline {padding: 10px 9px;}
+  #promoShotEditor .shot-track {grid-auto-columns: minmax(108px, 23%);}
+  #promoShotEditor .shot-inspector {gap: 9px;}
+  #promoShotEditor .shot-transport button {min-height: 42px;}
+}
+@media (prefers-reduced-motion: reduce) {
+  #promoShotEditor .shot-tile {transition: none;}
+}

@@ -1,0 +1,169 @@
+/* Merchant creation home. Both route buttons cover their entire card. */
+#homeView {
+  --home-ink: #172b25;
+  --home-green: #145e49;
+  --home-muted: #50615a;
+  --home-line: #d7ded8;
+  box-sizing: border-box;
+  width: min(100%, 1256px);
+  max-width: none;
+  margin: 0 auto;
+  padding: clamp(30px, 3.8vw, 56px) clamp(20px, 4vw, 64px) 64px;
+  color: var(--home-ink);
+}
+
+#homeView .home-heading,
+#homeView .home-recent-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+#homeView .home-heading {margin-bottom: clamp(20px, 2vw, 32px);}
+#homeView .home-heading h1 {
+  margin: 0;
+  color: var(--home-ink);
+  font-size: clamp(28px, 3.3vw, 46px);
+  font-weight: 750;
+  line-height: 1.22;
+  letter-spacing: -.045em;
+}
+#homeView .home-guide,
+#homeView .home-all {
+  flex: 0 0 auto;
+  border: 0;
+  border-radius: 8px;
+  padding: 8px 4px;
+  min-height: 44px;
+  color: #395a4e;
+  background: none;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+#homeView .home-guide {display: inline-flex; align-items: center; gap: 8px;}
+#homeView .home-guide > span {
+  display: inline-grid;
+  place-items: center;
+  width: 17px;
+  height: 17px;
+  border: 1.5px solid currentColor;
+  border-radius: 50%;
+  font: 700 12px/1 Inter, Arial, sans-serif;
+}
+#homeView .home-guide:hover,#homeView .home-all:hover {color: var(--home-green); text-decoration: underline;}
+#homeView .home-modes {display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(14px, 2vw, 26px);}
+#homeView .home-mode {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  min-width: 0;
+  border: 1px solid var(--home-line);
+  border-radius: 19px;
+  background: #fff;
+  color: var(--home-ink);
+  box-shadow: 0 2px 2px #132d1f03;
+  transition: box-shadow .22s, transform .22s, border-color .22s;
+}
+#homeView .home-mode-photo {
+  display: block;
+  position: relative;
+  aspect-ratio: 2.55;
+  overflow: hidden;
+  background: #cbd4c6;
+}
+#homeView .home-mode-photo img {
+  display: block;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform .38s cubic-bezier(.2,.7,.2,1);
+}
+#homeView .home-mode-talk .home-mode-photo img {object-position: 50% 38%;}
+#homeView .home-mode-promo .home-mode-photo img {object-position: 50% 47%;}
+#homeView .home-mode-body {padding: 21px clamp(17px, 2.25vw, 32px) 22px;}
+#homeView .home-mode h2 {margin: 0; font-size: clamp(24px, 2.1vw, 31px); line-height: 1.4; letter-spacing: -.04em;}
+#homeView .home-mode h2 button {
+  display: inline;
+  min-height: auto;
+  padding: 0;
+  border: none;
+  border-radius: 0;
+  background: transparent;
+  color: var(--home-ink);
+  box-shadow: none;
+  font: inherit;
+  font-weight: 720;
+  text-align: start;
+  transition: none;
+  transform: none;
+}
+#homeView .home-mode h2 button::after {content: ""; position: absolute; inset: 0; z-index: 2; cursor: pointer;}
+#homeView .home-mode h2 button:focus-visible {outline: none;}
+#homeView .home-mode:focus-within {outline: 3px solid #49846d; outline-offset: 3px;}
+#homeView .home-mode-body p {margin: 5px 0 19px; max-width: 35em; line-height: 1.65; font-size: 14px; color: var(--home-muted);}
+#homeView .home-mode-action {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  padding: 8px 14px;
+  border-radius: 9px;
+  background: #175a46;
+  color: #fff;
+  font-size: 13px;
+  line-height: 1.4;
+  font-weight: 650;
+}
+#homeView .home-mode-talk .home-mode-action {background: #25473d;}
+#homeView .home-arrow {font: 20px/1 Arial,sans-serif; transition: transform .2s;}
+@media (hover:hover) and (pointer:fine) {
+  #homeView .home-mode:hover {transform: translateY(-4px); border-color: #8ba99b; box-shadow: 0 12px 24px #1e3b2d12;}
+  #homeView .home-mode:hover .home-mode-photo img {transform: scale(1.045);}
+  #homeView .home-mode:hover .home-arrow {transform: translateX(4px);}
+}
+#homeView .home-recent {margin: clamp(27px, 3.5vw, 46px) 0 0;}
+#homeView .home-recent-head {margin-bottom: 10px;}
+#homeView .home-recent-head h2 {margin: 0; font-size: clamp(20px, 1.9vw, 26px); font-weight: 730; letter-spacing: -.03em;}
+#homeView .home-all {font-size: 13px;}
+#homeView #recentCount {font-size: .9em; font-variant-numeric: tabular-nums;}
+#homeView .recent-projects {display: grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap: 13px;}
+#homeView .project-tile {color: var(--home-ink); background: #fff; border-color: var(--home-line); border-radius:12px; padding: 15px; gap: 12px;}
+#homeView .project-tile > i {width: 42px; height: 45px; border-radius: 9px; color: #386551; background: #e7efe9; font-size: 14px;}
+#homeView .project-tile b {font-size: 14px; font-weight: 650;}
+#homeView .project-tile small {color: #5b685e; font-size: 12px; line-height: 1.55;}
+#homeView .project-tile > em {color: #60786a;}
+#homeView .project-tile:hover {border-color:#83a492; background:#fcfdfb;}
+#homeView .empty-projects {
+  grid-column: 1/-1; margin:0; padding:17px 20px; border-radius:12px;
+  border: 1px dashed #c7d2c9; color: var(--home-muted); background: #fcfdfb; font-size:14px;
+}
+@media (max-width:810px) {
+  #homeView {padding-bottom: 84px;}
+  #homeView .recent-projects {grid-template-columns: 1fr;}
+  #homeView .recent-projects .project-tile:nth-child(n+3) {display:flex;}
+  #homeView .project-tile {padding:12px 16px;}
+}
+@media (max-width:640px) {
+  #homeView {padding: 25px 16px 88px;}
+  #homeView .home-heading {margin-bottom: 17px; gap: 6px;}
+  #homeView .home-heading h1 {font-size: clamp(23px, 6.1vw, 32px);}
+  #homeView .home-guide {font-size: 12px; gap: 5px;}
+  #homeView .home-modes {grid-template-columns:1fr; gap:12px;}
+  #homeView .home-mode {display:grid; grid-template-columns: minmax(0,1fr) 35%; min-height: 146px; border-radius: 15px;}
+  #homeView .home-mode-photo {grid-column:2; grid-row:1; aspect-ratio:auto; min-height:100%;}
+  #homeView .home-mode-body {grid-column:1; grid-row:1; padding:15px 12px 15px 16px; align-self:center;}
+  #homeView .home-mode h2 {font-size: 23px;}
+  #homeView .home-mode-body p {margin:4px 0 12px; font-size:13px; line-height:1.6;}
+  #homeView .home-mode-action {padding: 0; gap:7px; color:var(--home-green); background:none; font-size:13px;}
+  #homeView .home-mode-talk .home-mode-action {background:none;}
+  #homeView .home-mode-talk .home-mode-photo img {object-position:50% 46%;}
+  #homeView .home-recent {margin-top: 23px;}
+  #homeView .home-recent-head {margin-bottom: 7px;}
+  #homeView .recent-projects {gap:8px;}
+}
+@media (prefers-reduced-motion: reduce) {
+  #homeView .home-mode,#homeView .home-mode-photo img,#homeView .home-arrow {transition:none;}
+  #homeView .home-mode:hover,#homeView .home-mode:hover img,#homeView .home-mode:hover .home-arrow {transform:none;}
+}

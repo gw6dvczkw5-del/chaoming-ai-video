@@ -1,0 +1,50 @@
+/* Delivery is optional. Keep all fields and actions inside this panel or its own dialog. */
+#studioBrand,.sd-card{--sd-ink:#102f28;--sd-accent:#08644d;--sd-line:#d6e6df;color:var(--sd-ink);font-size:14px;line-height:1.55;box-sizing:border-box;text-align:left;overflow-wrap:anywhere}
+#studioBrand [hidden],.sd-card [hidden],.sd-card[hidden]{display:none!important}
+#studioBrand{width:min(580px,94vw);margin:auto;max-height:90dvh;overflow:auto;border:0;border-radius:19px;padding:0;background:white;box-shadow:0 22px 90px #0b302642}
+#studioBrand::backdrop{background:#082a2566;backdrop-filter:blur(4px)}
+#studioBrand #sdForm{padding:clamp(16px,3vw,26px);display:grid;gap:14px}
+#studioBrand header,#studioBrand footer,.sd-card .sd-line{display:flex;position:static;width:auto;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;background:none;padding:0;border:0;box-shadow:none}
+#studioBrand header h2{font-size:21px;font-weight:750;margin:0;letter-spacing:0}
+#studioBrand footer{justify-content:flex-end}
+#studioBrand label{display:grid;gap:6px;font-size:14px;font-weight:600;color:var(--sd-ink);margin:0}
+#studioBrand :is(input,select),.sd-card select{margin:0;min-height:38px;height:auto;border:1px solid var(--sd-line);border-radius:9px;background:#fff;color:#183e33;min-width:0;max-width:100%;font-size:13px;padding:8px;box-sizing:border-box}
+#studioBrand fieldset{min-width:0;padding:0;margin:0;border:0}
+#studioBrand fieldset:disabled{display:none}
+#studioBrand .sd-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+#studioBrand .sd-grid>div{min-width:0;border-radius:13px;padding:14px;border:1px solid var(--sd-line);background:#f9fcfa;display:flex;gap:10px;flex-direction:column}
+#studioBrand .sd-grid>div>label:last-child{margin-top:auto}
+#studioBrand input[type=file]{width:100%;padding:4px;background:#fff;font-size:12px}
+#studioBrand input[type=file]::file-selector-button{border:0;border-radius:6px;padding:7px 8px;color:white;background:var(--sd-accent);cursor:pointer}
+#studioBrand .sd-thumb{display:flex;align-items:center;justify-content:center;gap:6px;min-height:84px;flex-flow:column nowrap;color:#516960;font-size:12px;border-radius:8px;background:#e8efeb;padding:6px}
+#studioBrand .sd-thumb img{display:block;max-width:100%;max-height:76px;object-fit:contain}
+#studioBrand .sd-thumb span:empty{display:none}
+#studioBrand .sd-rm{display:flex;align-items:center;font-weight:500;font-size:12px}
+#studioBrand input[type=checkbox]{min-height:0;width:16px;height:16px;accent-color:var(--sd-accent)}
+#studioBrand p,.sd-card p{margin:10px 0 0;color:#4e685d;font-size:13px;line-height:1.55}
+#studioBrand #sdStatus{margin:0;font-weight:600}
+#studioBrand #sdStatus:empty{display:none}
+#studioBrand button,:is(#talkWorkspace,#promoResultLinks) .sd-card :is(button,.sd-link){display:inline-flex;justify-content:center;align-items:center;min-height:38px;height:auto;width:auto;min-width:0;max-width:100%;margin:0;padding:8px 14px;border-radius:9px;box-sizing:border-box;white-space:normal;cursor:pointer;border:1px solid #b9d7ca;background:#f2faf6;color:var(--sd-accent);font-size:13px;font-weight:650;line-height:1.4;text-decoration:none;transition:background .15s,box-shadow .15s}
+#studioBrand #sdClose{padding:0;width:34px;min-height:34px;border:0;border-radius:50%;font-size:23px}
+#studioBrand :is(#sdRender,.sd-primary),:is(#talkWorkspace,#promoResultLinks) .sd-card .sd-link{background:var(--sd-accent);color:white;border-color:transparent}
+#studioBrand button:hover:not(:disabled),:is(#talkWorkspace,#promoResultLinks) .sd-card :is(button,.sd-link):hover{box-shadow:0 3px 10px #054e3b24;background:#0c7359;color:white}
+#studioBrand button:disabled{cursor:wait;opacity:.55}
+#studioBrand :focus-visible,.sd-card :focus-visible{outline:3px solid #249574;outline-offset:2px}
+.sd-card{flex:1 0 100%;width:100%;min-width:0;grid-column:1/-1;border-radius:14px;padding:14px 16px;background:#f7fbf9;border:1px solid var(--sd-line);margin:16px 0;line-height:1.6}
+.sd-card .sd-line>strong{font-size:16px}
+.sd-card .sd-check{font-size:13px;display:flex;align-items:baseline;gap:6px 12px;flex-wrap:wrap;margin-top:7px}
+.sd-card .sd-check details{padding:0;margin:0;border:0;box-shadow:none;background:transparent;color:#4c6a5f;font-size:12px}
+.sd-card .sd-check summary{font-size:12px;font-weight:500;cursor:pointer;color:var(--sd-accent);padding:0;margin:0;background:none;min-height:0}
+.sd-card .sd-history:not(:empty){display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:14px;padding-top:14px;border-top:1px solid var(--sd-line)}
+.sd-card .sd-history select{flex:1 1 190px;min-width:0}
+.sd-card .sd-history .sd-check{flex:1 1 100%;margin:0}
+.sd-card .sd-history video{width:100%;max-width:100%;max-height:62vh;display:block;object-fit:contain;background:#102019;border-radius:12px;margin:4px 0}
+.sd-card .sd-info{color:#456354;font-variant-numeric:tabular-nums}
+.sd-card .sd-good{color:var(--sd-accent)}
+.sd-card .sd-warn,#studioBrand .sd-warn{color:#98530b}
+@media(max-width:530px){
+  #studioBrand .sd-grid{grid-template-columns:minmax(0,1fr)}
+  #studioBrand .sd-grid>div{gap:8px;padding:10px}
+  #studioBrand .sd-thumb{min-height:35px}
+  .sd-card{padding:12px}
+}

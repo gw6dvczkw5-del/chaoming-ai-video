@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>朝明AI · 照片口播</title>
+  <link rel="stylesheet" href="/static/styles.css">
+  <link rel="stylesheet" href="/static/media-playback.css">
+  <link rel="stylesheet" href="/static/photo-studio.css">
+  <script src="/static/media-playback.js"></script>
+</head>
+<body data-workflow="talk">
+  <main class="shell">
+    <header class="topbar"><h1>照片口播</h1><a href="/">返回工作台</a></header>
+    <section class="grid">
+      <form id="form" class="card" novalidate>
+        <div id="talkingFields">
+          <label class="field"><span>口播台词</span>
+            <textarea id="prompt" rows="5" maxlength="1200" placeholder="只填写需要朗读的内容"></textarea>
+          </label>
+          <label class="source-upload">
+            <span class="photo-symbol" aria-hidden="true">＋</span>
+            <strong>人物照片</strong><span class="photo-choose">选择照片</span>
+            <small id="photoName">可拖入 1～4 张，保留完整头肩</small>
+            <input id="photo" type="file" multiple accept=".jpg,.jpeg,.png,.webp,.heic,.heif,.mpo">
+          </label>
+          <section id="photoShotBoard">
+            <ol id="photoShotList"></ol>
+            <div class="photo-shot-heading">
+              <button class="secondary" type="button" id="matchPhotos" hidden>按台词智能排镜</button>
+              <button class="secondary" type="button" id="undoMatch" hidden>恢复顺序</button>
+            </div>
+            <div id="matchHelp" hidden><small>拖动照片换位。智能排镜会发送照片和台词，可能消耗看图额度。</small></div>
+            <div id="matchInfo" role="status"></div><div id="photoShotAlert" role="alert" hidden></div>
+          </section>
+          <details class="smile-ref"><summary id="faceReferenceTitle">添加笑脸参考图 <span>可选</span></summary>
+            <input type="file" id="faceReferencePhoto" accept=".jpg,.jpeg,.png,.webp" aria-label="笑脸参考图">
+          </details>
+          <section class="photo-voice">
+            <h2>参考声音</h2>
+            <p>选择本人或已获授权的清晰录音或视频。</p>
+            <input id="voice" type="file" accept="audio/*,video/*" aria-label="上传参考声音">
+            <audio id="selectedReference" controls hidden></audio>
+            <div class="photo-voice-actions">
+              <button id="recBtn" type="button" class="rec-btn">开始录音</button>
+              <button id="openVoiceLibrary" type="button" aria-expanded="false">声音说明</button>
+            </div>
+            <p id="recInfo" role="status"></p>
+            <details id="voiceLibrary"><summary>声音说明</summary>
+              <p>建议在安静环境自然说话，避免配乐、混响和多人交谈。新录音会替换本次选择。</p>
+            </details>
+            <audio id="recAudio" hidden></audio>
+          </section>
+          <div class="shoot-options">
+            <label class="field"><span>画质</span><select id="resolution">
+              <option value="2K">2K · 每镜 4～15 秒</option><option value="1080P">1080P · 单镜最长 30 秒</option>
+              <option value="768P">768P · 可续拍</option>
+            </select></label>
+            <label class="field"><span>总时长（秒）</span><input id="duration" type="number" min="4" max="60" step="1" value="10"></label>
+          </div>
+          <strong id="photoFormatCost"></strong><small class="rate-note" id="photoRatesInfo"></small>
+          <div id="photoProposal" hidden><span id="photoSuggestText"></span><button type="button" id="usePhotoPlan"></button></div>
+          <details class="tool-details"><summary>拍摄设置　<span id="shootBrief"></span></summary>
+            <div class="settings">
+              <label class="field"><span>画幅</span><select id="ratio"><option value="9:16">竖屏 · 9:16</option><option value="16:9">横屏 · 16:9</option><option value="1:1">方形 · 1:1</option><option value="adaptive">跟随原图</option></select></label>
+              <label class="field"><span>语气</span><select id="performance"><option value="lively">生动</option><option value="natural">自然</option><option value="steady">沉稳</option></select></label>
+              <label class="field"><span>人物动作</span><select id="actorMotion"><option value="present">原地讲述</option><option value="walk">边走边说</option><option value="auto">智能安排</option></select></label>
+              <label class="field"><span>背景</span><select id="backgroundMotion"><option value="still">稳定</option><option value="subtle">轻微动态</option><option value="auto">智能安排</option></select><small>动态背景需看图服务</small></label>
+            </div>
+            <label class="field"><span>环境动作说明</span><textarea id="motionNotes" rows="2" maxlength="200" placeholder="动态背景时生效"></textarea></label>
+          </details>
+          <details id="actingPlan" hidden><summary id="actingCount"></summary><div id="actingCues"></div></details>
+          <div id="photoPaceDecision" hidden><button type="button" id="photoPaceCancel">返回</button></div>
+          <p id="photoPreparation" class="photo-preparation" role="status"></p>
+          <button id="submit" type="submit">核对并生成</button>
+        </div>
+      </form>
+      <div class="results-column">
+        <section class="result card" aria-live="polite">
+          <h2><span id="state">准备拍摄</span> <small id="percent">0%</small></h2>
+          <progress id="jobProgress" max="100" value="0"></progress>
+          <p id="message">提交前请核对台词、素材授权和费用。</p>
+          <div class="preview" hidden><video id="video" controls playsinline preload="metadata"></video></div>
+          <div id="photoSeriesFiles"><a id="saveVideo" download hidden>下载原片</a> <a id="saveParts" download hidden>下载分镜包</a></div>
+        </section>
+        <section class="card promo-studio" hidden></section>
+      </div>
+    </section>
+  </main>
+  <script src="/static/h3-duration-plan.js"></script>
+  <script src="/static/app.js"></script>
+  <script src="/static/photo-studio.js"></script>
+</body>
+</html>

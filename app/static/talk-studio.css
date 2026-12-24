@@ -1,0 +1,216 @@
+/* Scope desktop layout and controls to the spoken-video editor only. */
+body:has(#talkWorkspace:not([hidden])){background:#f2f5f4;color:#162f29}
+body:has(#talkWorkspace:not([hidden])) .app-header{height:60px;padding-inline:max(22px,calc(50vw - 770px));background:white}
+#talkProjectBar:not([hidden]){max-width:1580px;margin:auto;display:flex;align-items:center;gap:15px;padding:11px 20px;border:0;background:transparent;flex-wrap:nowrap}
+#talkProjectBar #talkBackHome{width:auto;min-width:auto;flex:0 0 auto;font-size:13px;padding:7px 10px;background:none;border:none;box-shadow:none;color:#41655a}
+#talkProjectBar>div:not(#projectInternals){display:flex;align-items:center;gap:10px;max-width:none;min-width:0;flex:1;border-left:1px solid #cadbd5;padding-inline-start:16px}
+#talkProjectBar label{white-space:nowrap;color:#677b73;font-size:12px;margin:0}
+#talkProjectBar #projectName{margin:0;min-width:80px;padding:5px 7px;font-size:16px;color:#183c31}
+#talkProjectBar #saveStatus{flex:0 1 auto;order:1;font-size:12px;color:#567168;margin:0;max-width:32%}
+#talkProjectBar #saveProject{order:2;min-height:38px;padding:8px 18px;flex:none}
+#talkWorkspace[hidden],#talkWorkspace [hidden],#talkWorkspace>#talkStepNavigator,
+#talkWorkspace #photoFields>.notice,#talkWorkspace #adoptPhoto,#talkWorkspace #projectNote,#talkWorkspace #previewExpandStatus:empty,
+#talkWorkspace #operationStatus:empty,#talkWorkspace #talkRefStatus:empty{display:none!important}
+#talkWorkspace:not([hidden]){--tk-line:#dce6e2;--tk-green:#0b6351;--tk-pad:clamp(18px,2vw,30px);
+  display:grid;grid-template-columns:194px minmax(0,1fr) clamp(328px,29vw,465px);align-items:start;
+  max-width:1580px;width:100%;padding:6px 20px 36px;gap:18px;scroll-margin-top:12px}
+#talkWorkspace>*{min-width:0;max-width:100%}
+#talkWorkspace>main{grid-column:2;min-width:0;display:block;margin:0;padding:0;position:relative}
+#talkWorkspace #tkSteps,#talkWorkspace>#talkDock,#talkWorkspace .step,#talkPackTabs {
+  background:#fff;border:1px solid var(--tk-line);border-radius:18px;box-shadow:0 3px 9px #1d423505,0 12px 30px #14362d04}
+#talkWorkspace #tkSteps,#talkWorkspace>#talkDock{position:sticky;inset:14px auto auto;max-width:100%;width:100%;margin:0;align-self:start;height:auto}
+#talkWorkspace #tkSteps{padding:10px;display:grid;gap:6px}
+#talkWorkspace .tk-column-title{font-size:14px;letter-spacing:.06em;font-weight:750;color:#365a50;padding:9px 12px 13px;border-bottom:1px solid #e5eee9;margin:0 0 3px}
+#talkWorkspace #tkSteps button{
+  text-align:left;display:flex;align-items:center;gap:10px;min-height:72px;padding:10px;width:100%;margin:0;border-radius:12px;
+  background:transparent;color:#29443c;border:1px solid transparent;box-shadow:none;font-size:15px;line-height:1.6;font-weight:650}
+#talkWorkspace #tkSteps small{display:block;color:#647971;font-size:11px;font-weight:500;white-space:normal;margin:1px 0 0}
+#talkWorkspace #tkSteps i{display:grid;place-items:center;border-radius:50%;background:#f0f4f2;color:#56776b;font-size:12px;font-weight:700;font-style:normal;height:30px;width:30px;flex:none}
+#talkWorkspace #tkSteps .done i{color:#026b51;background:#dbf3e8}
+#talkWorkspace #tkSteps button:hover{background:#edf6f2}
+#talkWorkspace #tkSteps button[aria-current=step]{background:#0e5848;color:white;box-shadow:0 3px 8px #17493717}
+#talkWorkspace #tkSteps [aria-current=step] i{background:#c8f4dc;color:#0a523e}
+#talkWorkspace #tkSteps [aria-current=step] small{color:#cae5dc}
+#talkWorkspace .step{padding:var(--tk-pad);overflow:visible;margin:0}
+#talkWorkspace .step .section-head{margin:0 0 17px}
+#talkWorkspace .step .section-head :is(small,p){display:none}
+#talkWorkspace .step .section-head h1{font-size:clamp(20px,1.6vw,25px);letter-spacing:0;line-height:1.4;font-weight:750;margin:0}
+#talkWorkspace .step label{font-size:14px;line-height:1.65;font-weight:550;margin:0 0 15px}
+#talkWorkspace .step :is(input:not([type=range],[type=checkbox],[type=radio]),textarea,select){
+  border:1px solid #cddbd5;background:#fbfdfc;padding:10px 12px;border-radius:10px;margin-top:5px;
+  color:#193931;font-size:14px;line-height:1.55;min-width:0;max-width:100%;font-weight:400}
+#talkWorkspace .step :is(input,textarea,select):focus{border-color:#198361;outline:3px solid #0f8e6220;box-shadow:none}
+#talkWorkspace .row{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr));gap:14px;align-items:start}
+#talkWorkspace .row>*{min-width:0}
+#talkWorkspace .step :is(.hint,small),#talkDock .hint{font-size:13px;color:#587066;line-height:1.65;white-space:normal;overflow-wrap:anywhere}
+#talkWorkspace .step summary{font-size:14px;color:#214f43;font-weight:600}
+#talkWorkspace .step details{padding:12px 14px;border-radius:12px;background:#f7faf8;border-color:var(--tk-line)}
+#talkWorkspace .step details[open] summary{margin-bottom:12px}
+#talkWorkspace :is(button,a.download){cursor:pointer;border-radius:10px;box-shadow:none;min-height:39px;padding:8px 14px;line-height:1.5;
+  font-size:14px;font-weight:600;transition:background .15s ease,box-shadow .15s ease,border-color .15s ease,transform .15s ease}
+#talkWorkspace :is(button,a.download):not(.primary,[aria-pressed=true],[data-template],.selected){color:#104e3f;background:#f3f9f6;border:1px solid #bcd4c9}
+#talkWorkspace :is(.primary,#talkApplyLook,#talkRefUse,#talkAnalyze,button[aria-pressed=true]){color:white;background:#0c614e;border:1px solid #0c614e}
+#talkWorkspace :is(button:enabled,a.download):hover{box-shadow:0 3px 9px #1547351a;transform:translateY(-1px);border-color:#307c61}
+#talkWorkspace .primary:hover:enabled{background:#074a3d}
+#talkWorkspace button:disabled{cursor:not-allowed;opacity:.55}
+#talkWorkspace button:focus-visible{outline:3px solid #168364;outline-offset:2px}
+#talkWorkspace .tk-store,#talkWorkspace .tk-dock-head,#talkWorkspace .monitor-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
+#talkWorkspace .tk-store{padding:8px 10px 8px 14px;border-radius:12px;background:#eff7f3;color:#245843;margin:0 0 18px;overflow-wrap:anywhere}
+#talkWorkspace :is(.tk-store,.tk-dock-head,.monitor-head) button{min-height:32px;flex:none;padding:5px 9px;font-size:12px;background:white}
+#talkWorkspace .step #speech{font-size:16px;line-height:1.95;min-height:185px;padding:14px 16px;resize:vertical}
+#talkWorkspace #scriptCount{margin:-8px 0 14px}
+#talkWorkspace .step .actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:10px 0}
+#talkWorkspace .step .actions button{font-size:13px}
+#talkWorkspace #llmState{display:block;margin-top:10px;font-size:12px}
+#talkWorkspace :is(#tkBrief,#talkReference){margin-top:20px;border-top:1px solid var(--tk-line);padding-top:18px}
+#talkWorkspace #talkReference h3{font-size:17px;margin:0 0 13px}
+#talkWorkspace #talkRefRhythm{font-size:13px;padding:8px 14px;background:#f4f8f5;border-radius:12px;margin-bottom:16px}
+#talkWorkspace #talkRefRhythm p{margin:6px 0}
+#talkWorkspace #photoFrame{display:block;min-height:420px;max-height:none!important;width:100%;margin:0;padding:0;border:0;border-radius:0;background:white}
+#talkWorkspace #talkPackTabs:not([hidden]){display:flex;padding:5px;gap:5px;margin:0 0 12px;border-radius:14px}
+#talkWorkspace #talkPackTabs button{margin:0;border:none;flex:1;background:none;font-size:14px;padding:9px 6px;color:#4f6c61;box-shadow:none}
+#talkWorkspace #talkPackTabs [aria-pressed=true]{background:#dbf2e6;color:#09513e}
+#talkWorkspace #talkPackTabs button:hover{background:#e9f4ef}
+#talkWorkspace .title-assist{background:#f3f8f5;border-color:var(--tk-line)}
+#talkWorkspace .step .notice{background:#f4f8f6;color:#2c5448;border:1px solid var(--tk-line);font-size:13px}
+#talkWorkspace #cueEditor{max-height:none;overflow:visible;margin:14px 0}
+#talkWorkspace #cueEditor :is(.cue-head,.cue-row){display:grid;grid-template-columns:20px 76px 76px minmax(0,1fr) 30px;gap:6px;align-items:center;margin-bottom:6px}
+#talkWorkspace #cueEditor .cue-row :is(textarea,input[type=number]){margin:0;padding:8px;font-size:13px}
+#talkWorkspace #cueEditor .cue-row textarea{min-height:42px;resize:vertical}
+#talkWorkspace #cueEditor .cue-row button{padding:0;min-height:30px;margin:0;width:30px}
+#talkWorkspace #cueEditor label{margin:0}
+/* Keep the manual style choice visible even when the cue editor grows. */
+#talkWorkspace #tkStylePicker{margin:14px 0 18px;container-type:inline-size}
+#talkWorkspace #tkStyleToggle{
+  display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:center;width:100%;height:auto;
+  text-align:left;white-space:normal;padding:13px 15px;color:#103f32;border:1px solid #91bcaa;border-radius:14px;
+  background:linear-gradient(105deg,#ebf7ef,#f7fbf8);box-shadow:0 3px 10px #1547350c}
+#talkWorkspace #tkStyleToggle:is(:hover,:focus-visible){border-color:#107259;box-shadow:0 3px 13px #15473523}
+#talkWorkspace #tkStyleDemo{display:grid;place-items:center;width:88px;height:62px;padding:7px 0;color:white;
+  background:linear-gradient(145deg,#305a50,#112823);border-radius:9px;text-shadow:0 1px 3px #071f19}
+#tkStyleDemo b{font-size:15px;font-weight:800}
+#tkStyleDemo em{font-size:12px;font-style:normal}
+#tkStyleToggle .tk-style-meta{display:grid;gap:3px;overflow-wrap:anywhere}
+#tkStyleToggle .tk-style-meta strong{font-size:17px;font-weight:750}
+#tkStyleCurrent{font-size:13px;font-weight:500;color:#406256}
+#tkStyleToggle .tk-style-cta{display:flex;align-items:center;justify-content:center;gap:6px;color:white;
+  background:#09604a;border-radius:10px;padding:10px 14px;box-shadow:0 3px 7px #104e3f26}
+#tkStyleToggle:hover .tk-style-cta{background:#064937}
+#tkStyleToggle[aria-expanded="true"] svg{transform:rotate(180deg)}
+#tkStyleOptions[hidden]{display:none!important}
+#tkStyleOptions{padding:12px 0 0}
+#talkWorkspace #tkStyleOptions .hint{margin:0}
+#talkWorkspace #templateCards{position:relative;grid-template-columns:repeat(auto-fit,minmax(min(175px,100%),1fr));gap:10px;max-height:310px;padding:3px;margin-bottom:12px}
+#talkWorkspace #templateCards button{height:auto;white-space:normal;overflow-wrap:anywhere;padding:7px;text-align:center;color:#163b32;background:#fff;border:1px solid #c6d8d0}
+#talkWorkspace #templateCards button.selected{background:#e9f7ef;color:#08503c;border-color:#117256;box-shadow:inset 0 0 0 1px #117256}
+#talkWorkspace #templateCards button.selected strong:before{content:"✓ ";color:#09604a}
+#talkWorkspace #templateCards strong{font-size:14px}
+#talkWorkspace #templateCards .template-demo{min-height:94px;padding:9px 3px;justify-content:flex-start}
+#talkWorkspace #templateCards .template-demo span{font-size:11px;margin-top:auto;text-shadow:0 1px 2px #000}
+#talkWorkspace #templateCards .template-demo b{font-size:14px}
+#talkWorkspace #templateCards .template-demo em{font-size:12px}
+@container (max-width:415px){
+  #talkWorkspace #tkStyleToggle{grid-template-columns:auto minmax(0,1fr);gap:10px;padding:11px}
+  #tkStyleToggle .tk-style-cta{grid-column:1/-1}
+}
+#talkWorkspace #coverPreview{object-fit:contain;height:auto;max-height:45vh;margin:14px auto}
+#talkWorkspace .flow-footer{display:flex;position:static;margin:14px 0 0;padding:0 1px;gap:12px;align-items:center;background:none}
+#talkWorkspace #stepCount{margin-left:auto;font-size:13px;font-weight:600;color:#657b71}
+#talkWorkspace #operationStatus{margin:12px 0;background:#e0f2eb;border:1px solid #c8e2d6;padding:10px 14px;color:#104d3e;border-radius:10px}
+#talkWorkspace>#talkDock{display:flex;flex-direction:column;gap:14px;padding:18px;grid-column:3;overflow-wrap:anywhere}
+#talkWorkspace #talkDock h2,#talkWorkspace #talkDock h3{font-size:17px;line-height:1.5;margin:0}
+#talkWorkspace #talkEstimate{background:linear-gradient(110deg,#113d34,#135444);padding:15px 16px;border-radius:13px;color:white;display:grid;gap:4px}
+#talkWorkspace #talkTiming{font-size:17px;letter-spacing:.02em}
+#talkWorkspace #talkNeed{font-size:13px;color:#d2e8de}
+#talkWorkspace #talkBudget{font-size:14px;font-weight:650;line-height:1.6;color:#80551c;background:#fff7e8;border:1px solid #f0dfbe;border-radius:10px;padding:10px}
+#talkWorkspace #talkJobInfo{font-size:13px;color:#3b6052}
+#talkWorkspace #talkProduce{width:100%;min-height:48px;font-size:15px}
+#talkWorkspace #projectPreview{position:static;padding:0;width:100%;border:0;border-radius:0;box-shadow:none;background:transparent;max-height:none}
+#talkWorkspace .monitor-head{padding:0;margin:0 0 8px}
+#talkWorkspace .monitor-head span{display:none}
+#talkWorkspace .monitor-head b{color:var(--tk-green);font-size:13px}
+#talkWorkspace #mainPreview,#talkWorkspace #talkPhotoThumb,#talkWorkspace #talkCompare video{display:block;object-fit:contain;width:100%;height:auto;max-height:clamp(200px,43vh,600px);min-height:0;aspect-ratio:auto;background:#0b1714;border-radius:12px;margin:0}
+#talkWorkspace #mainPreview{max-height:48vh}
+#talkWorkspace #talkPhotoThumb{max-height:32vh;background:#f1f5f4}
+#talkWorkspace :is(.result-preview-choices,.result-downloads,.tk-pair){display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:10px 0}
+#talkWorkspace :is(.result-preview-choices,.result-downloads,.tk-pair)>*{flex:auto;min-width:0;text-align:center;margin:0;font-size:13px;min-height:36px;padding:7px 10px}
+#talkWorkspace #talkDock .talk-duration{display:none}
+#talkWorkspace[data-stage="0"] #talkDock .talk-duration{display:grid;gap:8px}
+#talkWorkspace #talkDock .talk-duration label{margin:0;font-size:13px}
+#talkWorkspace #tkCuePanel{margin-block:8px 16px}
+#talkWorkspace #takeDecide{border-top:1px solid var(--tk-line);padding-top:12px;display:grid;gap:6px}
+#talkWorkspace #talkAudit{padding-top:12px;border-top:1px solid var(--tk-line)}
+#talkWorkspace #talkAudit h3{font-size:15px}
+#talkWorkspace #talkAudit p{margin:5px 0 0;font-size:12px;color:#5a7469}
+#talkWorkspace #talkCheckList details{margin:7px 0 0;padding:6px 8px;border:0;border-radius:8px;background:#eff7f2;font-size:13px}
+#talkWorkspace #talkCheckList details:not([data-state="normal"]){background:#fcf4e6;color:#855f1a}
+#talkWorkspace #talkCheckList button{padding:5px 10px;font-size:12px;margin:5px 4px 0 0;min-height:28px}
+#talkWorkspace[data-stage="6"] #projectPreview{display:none!important}
+#talkWorkspace #talkCompare{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:0 0 20px}
+#talkWorkspace #talkCompare:is(.one,.wide){grid-template-columns:minmax(0,1fr)}
+#talkWorkspace #talkCompare.wide>div:last-child{order:-1}
+#talkWorkspace #talkCompare.wide video{max-height:68vh}
+#talkWorkspace #tkCompareSize[hidden],#talkWorkspace #tkCaptionTools[hidden],#talkWorkspace #tkCorrections[hidden]{display:none}
+#talkWorkspace #tkCaptionTools{display:flex;align-items:center;gap:8px 12px;margin-top:12px;flex-wrap:wrap}
+#talkWorkspace #tkCaptionTools label,#talkWorkspace #tkCaptionTools select{margin:0}
+#talkWorkspace #tkCaptionTools select{flex:1 1 175px;min-width:0}
+#talkWorkspace #tkMatchScript{background:#0c614e;color:white;border-color:#0c614e}
+#tkCorrections{border-top:1px solid #c4dbd0;margin-top:14px;padding-top:14px;font-size:14px}
+#tkCorrectionList{max-height:260px;overflow:auto;margin-top:8px;background:white;border-radius:8px}
+#tkCorrectionList div{display:grid;grid-template-columns:60px minmax(0,1fr);padding:10px 8px;gap:5px;border-bottom:1px solid #e7efea;overflow-wrap:anywhere}
+#tkCorrectionList span:first-child{grid-row:span 2}
+#tkCorrectionList span:nth-child(2){color:#65766c}
+#tkCorrectionList span:last-child{color:#076043;font-weight:600}
+#talkWorkspace #talkCompare b{display:block;margin:0 0 8px;color:#36594f}
+#talkWorkspace [data-panel="6"] :is(.download,button){display:inline-block;margin:8px 6px 8px 0}
+#talkWorkspace [data-panel="6"] #talkExport{display:block;min-height:47px;width:100%;margin:16px 0 10px}
+#talkHistoryDialog{width:min(590px,95vw);max-height:80dvh;overflow:auto;padding:24px}
+#talkVersions article{padding:15px 0;border-top:1px solid #d9e4de;overflow-wrap:anywhere}
+#talkVersions article p{margin:5px 0}
+#talkVersions article button{font-size:13px;margin:4px}
+#talkVersions a{color:#0c5c47;margin-right:12px}
+@media(max-width:1200px){
+ #talkWorkspace:not([hidden]){grid-template-columns:158px minmax(0,1fr) 305px;padding:6px 12px 30px;gap:12px;--tk-pad:18px}
+ #talkWorkspace #tkSteps{padding:7px}
+ #talkWorkspace #tkSteps button{font-size:14px;gap:7px;padding:9px 5px}
+ #talkWorkspace #tkSteps small{font-size:10px}
+ #talkWorkspace>#talkDock{padding:14px}
+}
+@media(max-width:1000px){
+ #talkWorkspace:not([hidden]){grid-template-columns:minmax(0,1fr) minmax(265px,33%);gap:12px;padding:5px 14px 28px}
+ #talkWorkspace>main{grid-column:1}
+ #talkWorkspace>#talkDock{grid-column:2}
+ #talkWorkspace #tkSteps{grid-column:1/-1;display:flex;position:static;padding:5px;border-radius:13px}
+ #talkWorkspace #tkSteps :is(small,.tk-column-title){display:none}
+ #talkWorkspace #tkSteps button{min-height:39px;flex:1;justify-content:center;font-size:13px;gap:6px;white-space:nowrap;padding:5px 0}
+ #talkWorkspace #tkSteps i{height:22px;width:22px;font-size:11px}
+ #talkProjectBar #saveStatus{max-width:25%}
+}
+@media(max-width:760px){
+ body:has(#talkWorkspace:not([hidden])) .app-header{padding-inline:12px}
+ #talkWorkspace:not([hidden]){grid-template-columns:minmax(0,1fr);padding:0 9px 30px;--tk-pad:16px}
+ #talkWorkspace>#talkDock{grid-column:1;position:static;order:3}
+ #talkProjectBar:not([hidden]){padding:10px;gap:5px;flex-wrap:wrap}
+ #talkProjectBar>div:not(#projectInternals){padding-left:6px}
+ #talkProjectBar label{display:none}
+ #talkProjectBar #talkBackHome{padding:6px 4px;font-size:12px}
+ #talkProjectBar #projectName{font-size:14px}
+ #talkProjectBar #saveStatus{max-width:100%;order:3;margin:0;text-align:left;flex-basis:100%;font-size:11px}
+ #talkWorkspace #talkPackTabs button{font-size:13px}
+ #talkWorkspace #tkSteps{gap:3px}
+ #talkWorkspace #tkSteps button{font-size:12px}
+ #talkWorkspace #tkSteps i{display:none}
+ #talkWorkspace #cueEditor :is(.cue-head,.cue-row){grid-template-columns:18px 60px 60px minmax(0,1fr) 26px;gap:4px}
+ #talkWorkspace #cueEditor .cue-row :is(textarea,input[type=number]){padding:5px}
+ #talkWorkspace .row{gap:8px}
+ #talkWorkspace .flow-footer #next{min-width:0;margin-left:auto}
+ #talkWorkspace #stepCount{display:none}
+}
+@media(max-width:490px){
+ #talkWorkspace #talkCompare{grid-template-columns:minmax(0,1fr)}
+ #talkWorkspace #tkSteps button{font-size:12px;padding:6px 0;letter-spacing:-.03em}
+ #talkWorkspace .step .actions button{padding:7px 9px}
+ #talkWorkspace .step :is(button,.download){white-space:normal;overflow-wrap:anywhere}
+ #talkWorkspace .flow-footer button{font-size:13px;min-width:0;padding:8px 11px}
+}
+@media(prefers-reduced-motion:reduce){#talkWorkspace :is(button,a.download){transition:none!important;transform:none!important}}

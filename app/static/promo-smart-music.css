@@ -1,0 +1,16 @@
+#promoMusicArea [hidden] {display:none !important}
+#promoMusicArea .promo-score-modes {display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}
+#promoMusicArea .promo-score-modes button {width:auto;min-height:38px;padding:7px 15px}
+#promoMusicArea .promo-score-modes [aria-pressed=true] {color:#fff;background:#145743;border-color:#145743}
+#promoMusicArea .promo-score-modes [aria-pressed=true]::before {content:"";display:inline-block;width:10px;height:6px;margin:0 8px 3px 0;border:solid currentColor;border-width:0 0 2px 2px;transform:rotate(-45deg)}
+#promoSmartMusic {margin:0 0 14px}
+#promoScoreHint,#promoScoreSegments li {scroll-margin-block:80px 112px}
+#promoScoreSegments {display:grid;gap:8px;margin:0;padding:0;list-style:none}
+#promoScoreSegments li {display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px 14px;padding:12px;border:1px solid #c7dacd;border-radius:10px;background:#fff}
+#promoScoreSegments strong,#promoScoreSegments small {display:block}
+#promoScoreSegments small {margin-top:4px;color:#435b50;font-variant-numeric:tabular-nums}
+#promoScoreSegments .promo-score-actions {display:flex;gap:6px}
+#promoScoreSegments .promo-score-actions button {width:auto;min-height:34px;padding:5px 10px;white-space:nowrap}
+#promoScoreSegments .promo-score-actions button[data-listen]:enabled {color:#104f3d;background:#e5f5eb;border-color:#78ad97}
+#promoScoreSegments button[data-listen]::before {content:"";display:inline-block;border:5px solid transparent;border-left:7px solid currentColor;vertical-align:middle;margin-bottom:2px}
+#promoScoreSegments button[data-listen][aria-pressed=true]::before {border:0;width:9px;height:9px;background:currentColor;margin-right:6px}

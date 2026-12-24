@@ -1,0 +1,133 @@
+/* Talk-specific surface. No edits to reference footage, exports, or the promo preview. */
+@font-face{font-family:LeSans;src:url(/api/creator/caption-font/sans-bold?v=otf1);font-display:swap}
+@font-face{font-family:LeSerif;src:url(/api/creator/caption-font/serif-heavy?v=otf1);font-display:swap}
+@font-face{font-family:LePuHeavy;src:url(/api/creator/caption-font/puhui-heavy?v=otf1);font-display:swap}
+@font-face{font-family:LePuBold;src:url(/api/creator/caption-font/puhui-bold?v=otf1);font-display:swap}
+#talkWorkspace #projectPreview:not([data-live]) .le-text,
+#talkWorkspace #projectPreview[data-live] :is(#previewExpand,#projectNote),
+#talkWorkspace .le-text[hidden],#talkWorkspace .le-controls[hidden],#talkWorkspace #leCue[hidden],
+#talkWorkspace #leLive[hidden],#talkWorkspace #leBrowse[hidden],#leGallery #leSaveForm[hidden]{display:none!important}
+#talkWorkspace.live-editing:not([hidden]){
+ grid-template-columns:176px minmax(0,1.2fr) minmax(423px,.9fr);grid-template-areas:"steps frame tools";
+ align-items:start;--tk-pad:20px;gap:16px
+}
+#talkWorkspace.live-editing #tkSteps{grid-area:steps}
+#talkWorkspace.live-editing>main{grid-area:tools}
+#talkWorkspace.live-editing>#talkDock{grid-area:frame;gap:6px;min-width:0;top:12px!important;padding:16px;max-height:calc(100dvh - 24px);overflow-y:auto;scrollbar-width:thin}
+#talkWorkspace.live-editing #talkEstimate,#talkWorkspace.live-editing .monitor-head{display:none}
+#talkWorkspace.live-editing #talkAudit{order:5}
+#talkWorkspace.live-editing [data-panel="1"] .title-assist{margin-top:16px}
+#talkWorkspace.live-editing #talkDock .tk-dock-head{gap:8px;margin:0}
+#talkWorkspace.live-editing #talkDockTitle{margin-right:auto}
+#talkWorkspace.live-editing #talkDock #leBrowse{background:#11604c;color:#fff;border:1px solid #11604c;min-height:34px;font-size:13px;padding:7px 13px;border-radius:9px}
+#talkWorkspace.live-editing #talkDock #leBrowse:hover{background:#0a4738}
+#talkWorkspace.live-editing #projectPreview{overflow:visible;min-width:0}
+#talkWorkspace.live-editing #resultPreviewChoices{display:flex;gap:3px;margin:7px 0 10px;padding:3px;border-radius:10px;background:#f0f5f2}
+#talkWorkspace.live-editing #resultPreviewChoices>button{background:transparent;border:0;box-shadow:none;color:#47655b;min-height:30px;line-height:1.25;border-radius:8px;font-size:13px;padding:6px}
+#talkWorkspace.live-editing #resultPreviewChoices>button[aria-pressed=true]{background:white;color:#09583f;box-shadow:0 1px 4px #20342c22}
+#talkWorkspace.live-editing #talkPackTabs button{white-space:normal}
+#talkWorkspace.live-editing :is(.title-methods,.title-assist){min-width:0}
+#talkWorkspace.live-editing #tkCuePanel .cue-row textarea{min-height:4.8em}
+#talkWorkspace.live-editing #talkDock #projectPreview[data-live] #leStage{display:grid;place-items:center;overflow:hidden;border-radius:12px;background:radial-gradient(ellipse at top,#273933,#0c1915)}
+#talkWorkspace #projectPreview[data-live] #leFrame{position:relative;max-width:100%;overflow:hidden;background:black;user-select:none}
+#talkWorkspace #projectPreview[data-live] #mainPreview{display:block;max-height:none;width:100%;height:100%;margin:0;border:0;object-fit:contain;cursor:pointer;background:black;border-radius:0}
+#talkWorkspace #projectPreview .le-text{position:absolute;line-height:1;transform:translateX(-50%);white-space:pre;touch-action:none;cursor:move;border-radius:3px;outline-offset:3px;font-weight:normal;font-synthesis:none}
+#talkWorkspace #projectPreview #leCaption{transform:translate(-50%,-50%)}
+#talkWorkspace #projectPreview .le-text:hover,#talkWorkspace #projectPreview .le-text:focus-visible,#talkWorkspace #projectPreview .le-text.moving{outline:1.5px dashed #93ffd1;background:#02382f47}
+#talkWorkspace #projectPreview .le-text span{display:block;white-space:pre;paint-order:stroke fill;-webkit-text-stroke-color:var(--le-outline);text-shadow:0 1px 1px #0006;color:white}
+#talkWorkspace #projectPreview .le-transport,#talkWorkspace #projectPreview .le-tools,#talkWorkspace #projectPreview .le-cue{display:flex;align-items:center;gap:10px;font-size:12px;line-height:1.4;margin:6px 0 0;color:#547064}
+#talkWorkspace .le-transport output{color:#153c31;font-size:12px;font-variant-numeric:tabular-nums;white-space:nowrap}
+#talkWorkspace #leControls button{padding:3px 7px;min-height:28px;border-radius:7px;font-size:12px;line-height:1.25;color:#125640;background:#ecf5f0;box-shadow:none;margin:0;border:0}
+#talkWorkspace #leControls button:enabled:hover{background:#cce8da}
+#talkWorkspace #leControls button:disabled{cursor:default;opacity:.58}
+#talkWorkspace #leControls #lePlay{font-size:13px;background:#115b48;color:white;min-width:30px}
+#talkWorkspace #leControls #leFull{font-size:19px}
+#talkWorkspace #leControls #leMute{white-space:nowrap}
+#talkWorkspace #leControls #leMute[aria-pressed=true]{background:#f6e8da;color:#84432c}
+#talkWorkspace #leControls #leReset{margin-left:auto;flex:none}
+#talkWorkspace #leControls input[type=range]{min-width:0;flex:1;display:block;width:100%;height:18px;padding:0;margin:0;border:0;outline-offset:1px;cursor:pointer;accent-color:#137758;background:none;box-shadow:none}
+#talkWorkspace #leControls input[type=range]:disabled{cursor:default;opacity:.46}
+#talkWorkspace #leControls .le-sizes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin:10px 0 0}
+#talkWorkspace #leControls .le-sizes label{display:block;margin:0;font-size:13px;line-height:1.5;font-weight:600;color:#18392f;min-width:0}
+#talkWorkspace #leControls .le-sizes label:has(input:disabled){color:#61756e}
+#talkWorkspace #leControls .le-sizes output{float:right;font-size:12px;font-weight:500;font-variant-numeric:tabular-nums}
+#talkWorkspace #leControls .le-cue{padding:4px;background:#edf6f1;border-radius:10px}
+#talkWorkspace #leControls .le-cue button{font-size:21px;color:#175747;min-width:28px}
+#talkWorkspace #leControls .le-cue #leLine{font-size:13px;white-space:nowrap;text-overflow:ellipsis;overflow:hidden;flex:1}
+#talkWorkspace.live-editing #projectPreview:fullscreen{display:flex;flex-direction:column;justify-content:center;background:#fff;overflow:auto;padding:12px 4vw}
+#talkWorkspace.live-editing #projectPreview:fullscreen #leStage{flex:none;width:100%}
+#talkWorkspace.live-editing #projectPreview:fullscreen :is(#resultPreviewChoices,.result-downloads,#previewExpandStatus){display:none}
+#talkWorkspace .template-demo{position:relative;overflow:hidden;isolation:isolate;background-size:cover;background-position:center}
+#talkWorkspace .template-demo :is(b,em,span){z-index:1;max-width:100%;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+#leGallery{font-family:inherit;box-sizing:border-box;width:min(1100px,95vw);height:auto;max-width:none;max-height:92dvh;border:1px solid #d2e3d9;padding:0;border-radius:22px;background:#fff;color:#11372e;box-shadow:0 24px 90px #011b1440}
+#leGallery[open]{display:flex;flex-direction:column}
+#leGallery::backdrop{background:#10251e73;backdrop-filter:blur(5px)}
+#leGallery .le-gallery-top,#leGallery .le-filter,#leGallery .le-gallery-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:18px 24px}
+#leGallery .le-gallery-top>div{flex:1}
+#leGallery h2{font-size:22px;margin:0;font-weight:760;color:#0d352a}
+#leGallery p,#leGallery #leStatus{font-size:13px;color:#526e62;line-height:1.6;margin:5px 0 0}
+#leGallery .le-filter{padding:0 24px 14px;border-bottom:1px solid #e2ebe6}
+#leGallery nav,#leGallery form{display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+#leGallery button{display:inline-flex;align-items:center;justify-content:center;min-height:34px;line-height:1.2;padding:7px 14px;font-size:13px;font-weight:600;color:#264b40;background:#f0f6f2;border:1px solid transparent;box-shadow:none;cursor:pointer;margin:0;border-radius:9px}
+#leGallery button:focus-visible{outline:2px solid #108467;outline-offset:2px}
+#leGallery button:hover{background:#dceedf}
+#leGallery nav button[aria-pressed=true],#leGallery #leSaveForm button{background:#0e5d48;color:#fff}
+#leGallery input{border-radius:9px;border:1px solid #c9dbd1;padding:8px 12px;min-width:0;max-width:100%;margin:0;font-size:13px;background:#fff;color:#12362a;width:172px;min-height:36px}
+#leGallery #leClose{border-radius:100px;min-height:36px;width:36px;padding:0;font-size:22px}
+#leGallery #leList{padding:18px 24px;min-height:135px;overflow:auto;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;scrollbar-width:thin;overscroll-behavior:contain}
+#leGallery #leList .le-empty{grid-column:1/-1;margin:auto;padding:18px;text-align:center}
+#leGallery .le-card{position:relative;display:grid;min-width:0}
+#leGallery .le-use{display:block;width:100%;text-align:left;padding:4px;min-width:0;background:white;border:1px solid #dce6df;box-shadow:0 2px 6px #05291e08;border-radius:14px;transition:box-shadow .15s ease,border-color .15s ease}
+#leGallery .current .le-use,#leGallery .le-use:hover{border-color:#0f7154;box-shadow:0 0 0 1px #0f7154,0 6px 16px #23463914}
+#leGallery .le-meta{display:grid;gap:4px;margin:12px 38px 7px 8px}
+#leGallery .le-card:has(.le-remove) .le-meta{margin-right:78px}
+#leGallery .le-meta strong{font-size:14px;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#leGallery .le-meta small{font-size:12px;font-weight:500;line-height:1.4;color:#537167}
+#leGallery .le-card .le-star,#leGallery .le-card .le-remove{position:absolute;bottom:14px;right:10px;width:32px;min-height:32px;font-size:21px;border-radius:9px;padding:0}
+#leGallery .le-card .le-star[aria-pressed=true]{background:#fff4db;color:#916210}
+#leGallery .le-card .le-remove{right:45px;font-size:12px;width:38px;color:#9c322b;background:white}
+#leGallery .le-art{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;position:relative;isolation:isolate;aspect-ratio:2/1;min-height:116px;overflow:hidden;border-radius:10px;background:#12271e url(/static/cafe.svg) center 46%/cover;padding:14px 8px 12px;gap:4px;font-family:LeSans,"Microsoft YaHei",sans-serif;color:#fff}
+#leGallery .le-art.serif{font-family:LeSerif,SimSun,serif}
+#leGallery .le-art:before{content:'';position:absolute;inset:0;background:linear-gradient(#0a141587,#0a120b22,#0b181b77);z-index:-1}
+#leGallery .le-art :is(b,em,span){display:block;max-width:97%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.25;text-shadow:0 1px 2px #000;font-weight:normal;font-style:normal;-webkit-text-stroke:1.6px #141515;paint-order:stroke fill}
+#leGallery .le-art span{margin-top:auto;letter-spacing:.5px}
+#leGallery .le-gallery-foot{padding-block:14px;border-top:1px solid #e2ebe6}
+#leGallery video.le-roll,#talkWorkspace .template-demo video.le-roll{position:absolute;inset:0;z-index:-2;display:block;object-fit:cover;width:100%;height:100%;border:0;border-radius:0;margin:0;min-height:0;max-height:none;background:transparent}
+@media(prefers-reduced-motion:no-preference){
+ .le-moving :is(b,em,span){animation:le-fade .4s ease-out both}
+ .le-moving em{animation-delay:.09s}
+ .le-moving span{animation-delay:.17s}
+ @keyframes le-fade{from{opacity:0;transform:translateY(5px) scale(.95)}to{opacity:1;transform:none}}
+}
+@media(max-width:1180px){
+ #talkWorkspace.live-editing:not([hidden]){grid-template-columns:minmax(0,1fr) minmax(395px, .94fr);grid-template-areas:"steps steps" "frame tools";gap:12px;--tk-pad:16px}
+ #talkWorkspace.live-editing #tkSteps{display:flex;position:static;gap:4px;padding:5px}
+ #talkWorkspace.live-editing #tkSteps :is(small,.tk-column-title){display:none}
+ #talkWorkspace.live-editing #tkSteps button{flex:1;justify-content:center;min-height:40px;white-space:nowrap}
+}
+@media(max-width:850px){
+ #leGallery #leList{grid-template-columns:repeat(2,minmax(0,1fr));padding:14px;gap:11px}
+ #leGallery .le-gallery-top,#leGallery .le-filter,#leGallery .le-gallery-foot{padding:12px 14px}
+ #talkWorkspace.live-editing #leControls .le-sizes{gap:7px}
+ #talkWorkspace.live-editing>#talkDock{padding:12px}
+}
+@media(max-width:760px){
+ #talkWorkspace.live-editing:not([hidden]){grid-template-columns:minmax(0,1fr);grid-template-areas:"steps" "frame" "tools";--tk-pad:14px}
+ #talkWorkspace.live-editing>#talkDock{max-height:none;overflow:visible;position:static;order:0}
+ #talkWorkspace.live-editing #tkSteps button{font-size:12px;white-space:normal;padding:5px 0}
+ #talkWorkspace.live-editing #tkSteps i{display:none}
+ #talkWorkspace.live-editing #talkDockTitle{font-size:15px}
+ #talkWorkspace.live-editing #talkDock .tk-dock-head button{font-size:12px;padding:5px 9px}
+ #leGallery nav{gap:4px}
+ #leGallery button{font-size:12px;min-height:32px;padding:6px 8px}
+ #leGallery #leQuery{width:100%}
+ #leGallery #leStatus{font-size:12px}
+}
+@media(max-width:560px){
+ #leGallery #leList{grid-template-columns:minmax(0,1fr)}
+ #leGallery .le-gallery-foot{padding-block:9px}
+ #leGallery #leSaveForm{width:100%;flex-wrap:nowrap}
+ #leGallery #leName{flex:1;width:auto}
+ #leGallery .le-gallery-top p{display:none}
+ #leGallery nav button{font-size:12px;padding:5px}
+}

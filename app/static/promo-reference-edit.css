@@ -1,0 +1,18 @@
+.promo-reference { background: #f3f8f5; border: 1px solid #b5cfbf; border-radius: 12px; margin: 0 0 10px; overflow: hidden; }
+.promo-reference summary { cursor: pointer; padding: 13px 16px; color: #104c37; }
+.promo-reference summary span { font-size: .85em; margin-inline-start: .8em; font-weight: 450; }
+.promo-reference .reference-body { padding: 2px 16px 16px; display: grid; gap: 9px; }
+.promo-reference .reference-body textarea { width: 100%; resize: vertical; min-height: 3.8em; }
+.promo-reference .reference-file { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 12px; }
+.promo-reference .reference-file input { max-width: 100%; width: auto; }
+.promo-reference .reference-ai { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; }
+.promo-reference .reference-ai input { width: auto; min-height: auto; }
+.promo-reference small, .promo-reference p { color: #435d51; }
+.promo-reference p { margin: 0; font-size: .89em; }
+.promo-reference button { justify-self: start; }
+#promoReferenceResult { border-top: 1px solid #c4d7ca; padding-top: 12px; }
+#promoReferenceShots { display: grid; gap: 5px; padding-inline-start: 2em; }
+#promoReferenceShots li { overflow-wrap:anywhere; }
+#promoReferenceShots li small, #promoReferenceShots li span { display: block; }
+#promoReferenceStoryboardShots { margin: 0 0 .7em; padding-inline-start: 2.5em; }
+#promoReferenceStoryboardShots li { padding-block: .3em; overflow-wrap: anywhere; }
