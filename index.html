@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>朝明AI · 商家视频工作台</title>
+  <link rel="stylesheet" href="/style.css">
+  <script defer src="/app.js"></script>
+</head>
+<body>
+  <header><div class="bar">
+    <span class="mark" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 26 26" fill="none">
+      <circle cx="13" cy="13" r="9" stroke="currentColor" stroke-width="2"/>
+      <path d="M11 8.5v9l7-4.5Z" fill="currentColor"/></svg></span>
+    <strong>朝明AI</strong><span class="product">商家视频工作台</span>
+    <small class="badge">免费基础版</small>
+    <span class="local">本机剪辑</span>
+  </div></header>
+  <main>
+    <form id="editor">
+      <fieldset id="panel">
+        <div class="workspace">
+          <section class="cut">
+            <div class="watch">
+              <div class="watchbar"><strong id="mode">画面预览</strong><span id="format">1280 × 720</span></div>
+              <div id="screen">
+                <div id="intro">
+                  <svg viewBox="0 0 86 62" width="86" height="62" fill="none" aria-hidden="true">
+                    <g stroke="currentColor" stroke-width="2"><rect x="9" y="4" width="63" height="44" rx="7" transform="rotate(-7 40 26)"/>
+                    <rect x="16" y="12" width="61" height="45" rx="7" fill="#202b2c"/></g>
+                    <path d="M41 24v20l16-10Z" fill="currentColor"/></svg>
+                  <h1>从第一段实拍开始</h1>
+                  <p>拖入视频，或从电脑选择多个文件</p>
+                  <button type="button" id="addFirst" class="mint">选择视频</button>
+                </div>
+                <video id="player" controls playsinline hidden></video>
+              </div>
+            </div>
+            <div class="strip">
+              <div class="row">
+                <h2>片段顺序</h2><span id="stats" class="muted">0 段</span>
+                <button type="button" id="add" class="light">＋ 添加视频</button>
+                <input type="file" hidden multiple id="files" accept=".mp4,.mov,.m4v,.webm,.mkv">
+              </div>
+              <p id="hint">支持 MP4、MOV、M4V、WebM、MKV，最多 12 段。</p>
+              <div id="clips"></div>
+            </div>
+          </section>
+          <section class="settings">
+            <h2>画面与标题</h2>
+            <div class="options">
+              <label><input type="radio" name="layout" value="wide" checked><span>横屏 16∶9</span></label>
+              <label><input type="radio" name="layout" value="tall"><span>竖屏 9∶16</span></label>
+            </div>
+            <label for="fit">画面适配</label>
+            <select id="fit">
+              <option value="pad">完整显示 · 空白处补黑</option>
+              <option value="crop">铺满画面 · 从中心裁切</option>
+            </select>
+            <label for="title">片头标题 <small>前 3 秒</small></label>
+            <input type="text" id="title" maxlength="24" placeholder="选填，最多 24 字">
+            <hr>
+            <h2>声音</h2>
+            <label for="sound">视频原声 <output id="soundOut">100%</output></label>
+            <input type="range" min="0" max="100" value="100" id="sound">
+            <div class="row">
+              <button type="button" id="pickMusic" class="light">＋ 添加自己的配乐</button>
+              <input type="file" hidden id="music" accept=".wav,.mp3,.m4a,.aac,.ogg,.flac">
+              <button type="button" id="removeMusic" hidden>移除</button>
+            </div>
+            <p id="musicName">请使用有权使用的音频。</p>
+            <label for="volume">配乐音量 <output id="volumeOut">25%</output></label>
+            <input type="range" min="0" max="100" value="25" id="volume" disabled>
+            <hr>
+            <div class="row"><h2>导出</h2><span class="muted">MP4 · 30 帧/秒</span></div>
+            <p id="status" aria-live="polite">添加视频后即可合成预览。</p>
+            <button id="render" type="submit" disabled>合成预览</button>
+            <a id="save" hidden download="朝明AI-实拍剪辑.mp4">下载 MP4</a>
+          </section>
+        </div>
+      </fieldset>
+    </form>
+    <footer>仅在本机处理 · 本页不保存草稿，请在刷新或关闭前下载成片。</footer>
+  </main>
+  <template id="clipTemplate">
+    <article>
+      <div class="row">
+        <button class="clipName" type="button"></button>
+        <button class="up" type="button" aria-label="上移" title="上移">↑</button>
+        <button class="down" type="button" aria-label="下移" title="下移">↓</button>
+        <button class="remove" type="button">移除</button>
+      </div>
+      <div class="fields">
+        <label>起点（秒）<input class="start" type="number" required step="any" min="0"></label>
+        <label>终点（秒）<input class="end" type="number" required step="any" min="0.1"></label>
+        <label>本段字幕<input class="caption" type="text" maxlength="42" placeholder="选填，最多 42 字"></label>
+      </div>
+    </article>
+  </template>
+</body>
+</html>
